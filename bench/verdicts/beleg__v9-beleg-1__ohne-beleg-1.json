@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v9-beleg-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links erfindet eine eigene Welt: Die zerknitterte Eisenwaren-Quittung steckt in der Jeanstasche mit rosa Naht, der Auslöser sitzt auf dem Stoff, und am Quartalsende wird ein Gebirge aus Quittungen per Knopf zur sauberen Excel-Tabelle. Rechts ist klar und freundlich, bleibt aber mit Text links, Zettel rechts, gelber Streifentextur und nackter Tabelle eine ordentliche Vorlage, die man nach dem ersten Bildschirm kaum weitererzählt.",
+  "v9-beleg-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm mit der zerknüllten Quittung in der Jeanstasche, dicht gefolgt vom Quittungsgebirge, das sich in «Beleg 4. Quartal.xlsx» verwandelt",
+   "schwaechen": [
+    "Auf dem Handy stösst die Zeile «iPhone-App für Selbständige in der Schweiz» an die Oberkante der Quittung und wird dort schlecht lesbar",
+    "Die Schlagzeile «Quittung … fertig» ist auf dem Desktop weit auseinandergerissen und erschliesst sich erst mit dem Auslöser, rechts bleibt viel leerer Stoff",
+    "Der Abschnitt «Schreinerstochter, früher Treuhänderin, in Solothurn» ist riesig gesetzt, erzählt aber fast nichts, und das Quittungsgebirge hat einen leicht künstlichen Schein um die Kanten"
+   ]
+  },
+  "ohne-beleg-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Der erste Bildschirm mit Sucherecken, blauem Auslöser und den Kontoregistern am rechten Rand, die den Ablauf sofort erklären",
+   "schwaechen": [
+    "Die gelbe Holztextur wirkt wie verwischte Streifen und bleibt als Material unglaubwürdig und billig",
+    "Nach dem ersten Bildschirm folgen nur noch Titel, Text und eine statische Tabelle, das Versprechen «ein Knopf» wird nicht erlebbar",
+    "Der blaue Abschnitt zur Macherin ist leer und bildlos, die App selbst ist auf der ganzen Seite nie auf einem Handy zu sehen"
+   ]
+  }
+ },
+ {
+  "sieger": "v9-beleg-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts steckt die zerknitterte Eisenwaren-Quittung in einer Jeanstasche mit rosa Naht, und der Berg aus Zetteln wird per Knopf «Quartal abschliessen» zur sauberen Excel-Liste: Das Problem und die Einfachheit der App sieht man, ohne zu lesen. Links hat mit Auslöser, Sucherrahmen und Ablage-Registern eine gute, klare Idee, bleibt danach aber bei flachen Farbflächen, einer statischen Tabelle und einem leeren gestrichelten Kasten.",
+  "ohne-beleg-1": {
+   "studio": 6,
+   "ki_look": 5,
+   "beste_stelle": "Der erste Bildschirm: Quittung im Sucherrahmen, blauer Auslöser und die Register Material, Reise, Verpflegung, Büro am Rand erklären die App sofort, dazu die klare Zeile «Quittung fotografieren, fertig.»",
+   "schwaechen": [
+    "Die gelbe Holzmaserung wirkt wie ein verwischter, digitaler Streifenfilter und nicht wie eine Werkbank",
+    "Nach dem Einstieg fällt die Spannung ab: nüchterne Tabelle, leerer gestrichelter Kasten und eine blaue Fläche nur mit Text",
+    "Die App selbst ist nirgends zu sehen, kein Handy und kein Screen, und die Quittung bleibt ein flaches weisses Rechteck"
+   ]
+  },
+  "v9-beleg-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Das Quartalsende: ein Gebirge aus zerknüllten Quittungen, das sich auf Knopfdruck Zettel für Zettel in die Datei für den Treuhänder einsortiert; dicht gefolgt von der Jeanstasche im ersten Bildschirm und dem Strichcode als Preisregler",
+   "schwaechen": [
+    "Auf dem Handy stösst die Zeile «iPhone-App für Selbständige in der Schweiz» an die Oberkante der Quittung und wird dort angeschnitten",
+    "Die Überschrift ist zerrissen: «Quittung» links und «fertig» weit rechts lesen sich nicht sofort als ein Satz, und der Download-Knopf sitzt im ersten Bildschirm nur klein in der Navigation",
+    "Die Knitterfalten und der harte Schatten der Quittung wirken stellenweise gerendert, und die Seite ist mit Fragen und Riesenschrift-Abschnitt eher lang"
+   ]
+  }
+ },
+ {
+  "sieger": "v9-beleg-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links zieht eine zerknitterte Quittung aus der Jeanstasche, macht den Auslöser zum Bedienelement und trägt diese Welt durch: das Quittungsgebirge wird auf Knopfdruck zur Excel-Tabelle, der Strichcode wird zum Preisregler, der Name ist als Naht gestickt. Rechts hat dieselbe Auslöser-Idee sauber und verständlich umgesetzt, bleibt aber nach dem ersten Schirm bei flachen Farbflächen, einer nackten Tabelle und einem gelben Streifenmuster, das kaum als Holz lesbar ist.",
+  "v9-beleg-1": {
+   "studio": 8.3,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm mit der zerknitterten Eisenwaren-Quittung in der Jeanstasche samt Auslöser, dicht gefolgt vom Quittungsgebirge, das sich zur Quartalsdatei ordnet",
+   "schwaechen": [
+    "Auf dem Handy stösst die Zeile «iPhone-App für Selbständige in der Schweiz» an die Oberkante der Quittung und wird dort schlecht lesbar",
+    "«Quittung … fertig» ist auf dem Desktop weit auseinandergerissen und liest sich erst auf den zweiten Blick als ein Satz, rechts darunter bleibt viel leerer Stoff",
+    "Die Sektion «Schreinerstochter, früher Treuhänderin, in Solothurn» ist riesig gesetzt, erzählt aber kaum etwas und wirkt neben den Bildwelten abgehackt"
+   ]
+  },
+  "ohne-beleg-1": {
+   "studio": 5.3,
+   "ki_look": 5,
+   "beste_stelle": "Der erste Bildschirm mit Sucherecken, blauem Auslöser und den Kontoregistern am rechten Rand, die sofort erklären, wohin der Beleg wandert",
+   "schwaechen": [
+    "Der gelbe Hintergrund mit verwaschenen Querstreifen wirkt wie ein billiger Filter statt wie eine Werkbank",
+    "Nach dem Einstieg fehlt das Bild: Quartalsende ist eine nackte Tabelle, die blaue Sektion nur Text auf leerer Fläche",
+    "Klassischer Aufbau mit Titel links, Objekt rechts und Knopf darunter, also nahe an der typischen Startup-Seite, die der Kunde nicht wollte"
+   ]
+  }
+ }
+]

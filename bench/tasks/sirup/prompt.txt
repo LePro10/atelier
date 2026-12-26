@@ -1,0 +1,1 @@
+Wir brauchen eine Webseite für unsere Limonade Wildwuchs, Infos sind im Ordner produkt/. Soll richtig Lust machen und den 12er-Karton verkaufen. Speichere sie im Ordner ausgabe/ (index.html), direkt im Browser zu öffnen.

@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v6-huette-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links macht den gelben Schweizer Wanderwegweiser zum Erzähler der ganzen Seite: «Handyempfang im Tal» zeigt zurück, «Sterne» kippt in den Nachthimmel, und das Formular ist selbst ein riesiger Wegweiser, dazu machen Bergpanorama, Nebelmeer und Brot echte Lust auf die Hütte. Rechts ist sauber, freundlich und mit den 34 gezeichneten Betten klug, aber die flache Vektorlandschaft und die gestapelten Farbbänder wirken wie eine nette Illustration statt wie ein Ort, an den man sofort hinwill.",
+  "v6-huette-1": {
+   "studio": 7.5,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm mit dem grossen Wegweiser vor dem Bergpanorama und dem Schild «Handyempfang im Tal», das in die Gegenrichtung zeigt; dicht gefolgt vom «Sterne»-Schild, das in den Nachthimmel kippt.",
+   "schwaechen": [
+    "Pfosten und Schilder wirken leicht gerendert und sitzen ohne passendes Licht wie aufgeklebt vor den Fotos",
+    "Die Hütte selbst ist nie zu sehen, und der trockene Grashang bei «2h15» sieht nicht nach Berner Oberland aus",
+    "«Anfrage zusammenstellen» mit Text zum Durchgeben am Telefon ist umständlich, und eine Navigation fehlt"
+   ]
+  },
+  "ohne-huette-1": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Die 34 einzeln gezeichneten roten Betten, nach Zimmern gruppiert, unter «Kein Empfang. Kein Strom im Zimmer. Gute Nacht.»",
+   "schwaechen": [
+    "Die flache Vektorlandschaft mit Zackenbergen und Dreieckstannen erinnert an Stock-Illustration und weckt kaum Sehnsucht",
+    "Nach dem Einstieg folgen nur noch Farbbänder mit Titel und Text; der Brot-Abschnitt ist ein bildloses Dreispalten-Raster",
+    "Kein einziges Foto von Berg, Essen oder Hütte, dazu viel leere Fläche im Nacht- und im Formularteil"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-huette-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Rechts trägt der gelbe Schweizer Wegweiser die ganze Seite: Er schwingt im ersten Bild mit «Handyempfang im Tal» ein, kippt nachts zu «Sterne» hoch, wird zur Preistafel und am Schluss zum Formular, dazu machen Wolkenmeer und Brotlaib sofort Lust auf eine Nacht oben. Links ist sauber und charmant erzählt (gedeckter Tisch, 34 gezählte Betten), aber die flache Vektorlandschaft wirkt wie eine Stock-Illustration und weckt weniger Sehnsucht nach dem echten Ort.",
+  "ohne-huette-1": {
+   "studio": 6,
+   "ki_look": 5,
+   "beste_stelle": "Das riesige «18:30» über dem langen gedeckten Tisch, gefolgt von den 34 einzeln gezeichneten roten Betten auf Nachtblau",
+   "schwaechen": [
+    "Flache Vektorberge und Tannen im ersten Bild sehen nach generischer Stock-Illustration aus, man sieht nie etwas Echtes",
+    "Der Abschnitt «Am Morgen kommt das Brot aus dem Holzofen» ist nur Text in drei Spalten auf Hellblau, ausgerechnet das Brot fehlt im Bild",
+    "Gestapelte Farbbänder mit immer gleicher fetter Überschrift links, kaum Bewegung und wenig Steigerung"
+   ]
+  },
+  "v6-huette-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der Wegweiser im ersten Bild mit «Abendessen 18:30» und «Handyempfang im Tal», der nachts als «Sterne» schräg in den Himmel zeigt",
+   "schwaechen": [
+    "Die Fotos sind Stockbilder aus verschiedenen Gegenden, der trockene Grashang bei «2h15» sieht nicht nach Adelboden aus, und die Hütte selbst ist nie zu sehen",
+    "Pfosten und Schilder wirken leicht gerendert und aufgesetzt, Licht und Schatten passen nicht ganz zum Foto",
+    "«Anfrage zusammenstellen» mit Text zum Durchgeben am Telefon ist umständlich, und auf dem Handy schneidet ein hellblauer Balken oben die Zeile «Zu Fuss ab Bergstation» an"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-huette-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links macht den gelben Schweizer Wanderwegweiser zum Erzähler der ganzen Seite: «Handyempfang im Tal» zeigt nach links weg, «Sterne» kippt in den Nachthimmel, die Zimmerpreise hängen als Schilder am Pfosten und das Formular ist selbst ein riesiger Wegweiser. Rechts ist sauber, freundlich und besser getextet, aber die flache Vektorlandschaft mit Hüttchen und die farbigen Textblöcke darunter wirken wie eine nette Illustration und wecken weniger Sehnsucht als Nebelmeer, Grat und Brotlaib.",
+  "v6-huette-1": {
+   "studio": 7.5,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm mit den einschwenkenden Wegweisern vor dem Berggrat, vor allem «Handyempfang im Tal», das in die Gegenrichtung zeigt; dazu das nach oben gekippte Schild «Sterne» in der Nacht.",
+   "schwaechen": [
+    "Die Hütte selbst ist nie zu sehen, und die Stockfotos (trockener Grashang bei «2h15», Nebelmeer, Brot) passen in Licht und Landschaft nicht ganz zusammen und wirken nicht nach Adelboden",
+    "Pfosten und Schilder sehen mit Verläufen und Schatten leicht nach Rendering aus und sitzen aufgesetzt vor dem Foto; das Schild «Abendessen 18:30» kommt zweimal",
+    "Der Abschluss «Anfrage zusammenstellen» und den Text am Telefon durchgeben ist umständlich, zudem fehlt eine Navigation und im Formularbereich ist keine Telefonnummer sichtbar"
+   ]
+  },
+  "ohne-huette-1": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Die 34 Schlafplätze als kleine rote Betten nach Zimmern aufgereiht unter «Kein Empfang. Kein Strom im Zimmer. Gute Nacht.», dazu der lange gedeckte Tisch unter der grossen 18:30.",
+   "schwaechen": [
+    "Die flache Vektorlandschaft mit Zickzackweg, Dreieckstannen und simplen Bergen sieht nach Stock-Illustration aus und zeigt nichts Echtes, das Lust auf die Nacht oben macht",
+    "Nach dem ersten Bildschirm folgen gestapelte Farbflächen mit Titel und kleinem Text; der Brot-Abschnitt ist ein generisches Dreispalten-Raster ganz ohne Bild",
+    "Viel leere Fläche in den Abschnitten Grün, Nachtblau und Gelb, kaum Bewegung ausser dem Rauch, dadurch bleibt nach dem Einstieg wenig hängen"
+   ]
+  }
+ }
+]

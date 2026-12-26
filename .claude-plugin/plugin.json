@@ -1,0 +1,10 @@
+{
+  "name": "atelier",
+  "description": "A design studio as a Claude Code skill: web pages, landing pages, product ads and app screens with their own idea, real images and real motion instead of the usual AI look.",
+  "version": "1.0.0",
+  "author": { "name": "Leandro Probst", "url": "https://github.com/LePro10" },
+  "homepage": "https://github.com/LePro10/atelier",
+  "repository": "https://github.com/LePro10/atelier",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "landing-page", "web-design", "blender", "motion"]
+}

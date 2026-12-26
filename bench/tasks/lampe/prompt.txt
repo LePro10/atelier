@@ -1,0 +1,1 @@
+Mach eine Landingpage für unsere neue Lampe Glim, die Infos stehen im Ordner produkt/. Die Leute sollen sie vorbestellen wollen. Speichere die fertige Seite im Ordner ausgabe/ (index.html), so dass man sie direkt im Browser öffnen kann.

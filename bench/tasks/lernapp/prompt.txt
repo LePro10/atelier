@@ -1,0 +1,1 @@
+Mach mir zwei Screens für die Lern-App fürs Handy, die Infos stehen im Ordner app/. Den Startscreen und die Einstellungen. Speichere beides als fertige Seiten im Ordner ausgabe/ (index.html und einstellungen.html), die man direkt im Browser öffnen kann.

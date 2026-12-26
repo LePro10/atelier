@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v1-schreinerei-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts macht aus dem Einbauschrank unter der Dachschräge die ganze Seite: Die Türen gehen beim Laden auf, «Passt unter jede Schräge.» läuft auf der Dachlinie, und dieselbe Schräge schneidet Hobelfoto, Holztafeln und Offertenskizze. Links hat mit der massstäblichen Möbelzeile samt Holzwahl einen klugen, sauberen Einstieg, fällt danach aber in weisse Textblöcke ohne Bild zurück und weckt kaum Lust auf echtes Holz.",
+  "ohne-schreinerei-1": {
+   "studio": 5.5,
+   "ki_look": 4,
+   "beste_stelle": "Die fünf Möbel im gleichen Massstab auf einer Bodenlinie, mit blauen Masslinien, Umschalter Eiche/Esche/Nussbaum und dem gestrichelten fehlenden Feld am Reparaturschrank.",
+   "schwaechen": [
+    "Nach dem ersten Bildschirm nur noch Text: «Darauf können Sie sich verlassen» und «Seit 1987» sind austauschbare Standardblöcke mit viel leerem Weiss",
+    "Kein einziges Foto und kein echtes Material, die Vektormöbel wirken eher wie eine Anleitung als wie begehrenswertes Handwerk",
+    "Die Offertenskizze mit Piktogramm-Figur und schlichter Kiste wirkt unbeholfen, die Küche ist als solche kaum erkennbar"
+   ]
+  },
+  "v1-schreinerei-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: raumfüllender Schrank unter blauer Dachschräge, dessen Türen sich öffnen und Geschirr und Kleider zeigen, dazu die Schlagzeile parallel zur Dachlinie; am Schluss steht der Schrank wieder geschlossen da.",
+   "schwaechen": [
+    "Die geöffnete Tür schiebt sich hinter das «S» von «Schräge», weisse Schrift auf hellem Holz verliert dort kurz an Kontrast",
+    "Die gerenderten Kleider sehen aus wie gefaltete Stoffstreifen, und die Streifenmaserung der Fronten verrät das 3D-Bild",
+    "Leere Flächen rechts neben «5 Arbeitstage» und über dem Schrankfach in der Leistungsliste, der rote Knopf hängt dort etwas verloren"
+   ]
+  }
+ },
+ {
+  "sieger": "v1-schreinerei-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links macht die Dachschräge zum Prinzip der ganzen Seite: Der Titel «Passt unter jede Schräge.» liegt auf der Schrankkante, die Türen öffnen sich beim Laden auf Töpfe und Kleider, und dieselbe Schräge schneidet Hobelfoto, Holztafeln und die vermasste Zeichnung im Offertformular. Rechts hat mit der Möbelreihe im gleichen Massstab und dem Holzwechsler eine kluge, nützliche Idee, fällt danach aber in weisse Textblöcke mit blauem Fuss zurück und zeigt kein einziges echtes Stück Holz.",
+  "v1-schreinerei-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: Einbauschrank unter blauer Dachschräge, Titel exakt im Winkel der Kante, Türen öffnen sich und dienen zugleich als Navigation; am Schluss kehrt der Schrank geschlossen beim Kontakt wieder.",
+   "schwaechen": [
+    "Die geöffnete Küchentür schiebt sich hinter das «S» von «Schräge», dort verliert der weisse Titel auf hellem Holz an Kontrast",
+    "Die Kleider am Bügel wirken wie gefaltete Stoffstreifen und die Holzmaserung der Fronten streifig, der Schrank ist als Rendering erkennbar",
+    "Viel Leerraum rechts neben der Leistungsliste und bei «5 Arbeitstage», die Seite verliert dort kurz an Spannung"
+   ]
+  },
+  "ohne-schreinerei-1": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Die Reihe aus Küche, Dachschrägenschrank, Tür, Tisch und altem Schrank auf einer Bodenlinie, mit Masslinien, umschaltbarem Holz und gestrichelter Fehlstelle für die Reparatur.",
+   "schwaechen": [
+    "Nur flache Vektorzeichnungen, kein Foto, kein Material, keine Werkstatt: Lust auf ein Möbel entsteht kaum",
+    "Unter der Möbelreihe folgt Standardaufbau mit «Darauf können Sie sich verlassen», zwei Zitaten und blauem Kontaktblock",
+    "Königsblau auf Weiss und der sachliche Titel könnten zu jeder Software oder Versicherung gehören, die Skizze mit Piktogramm-Figur im Formular wirkt klobig"
+   ]
+  }
+ },
+ {
+  "sieger": "v1-schreinerei-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts macht aus der Dachschräge die ganze Marke: Die Schlagzeile «Passt unter jede Schräge.» liegt auf der Schrankkante, die Türen öffnen sich beim Laden, und derselbe Winkel schneidet Hobelfoto, Holztafeln, Kontaktbild und die Live-Zeichnung im Formular. Links ist mit der massstäblichen Möbelreihe und dem Holzwähler klug und sauber, fällt aber nach dem ersten Schirm in weisse Textblöcke zurück und zeigt nie echtes Holz oder die Werkstatt.",
+  "ohne-schreinerei-1": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Die Möbelreihe im gleichen Massstab auf einer gemeinsamen Bodenlinie, mit Masslinien, Umschalter Eiche/Esche/Nussbaum und dem gestrichelten fehlenden Feld beim Reparaturschrank.",
+   "schwaechen": [
+    "Nach dem ersten Schirm nur noch Standardblöcke: Versprechen-Liste, zwei Zitate und ein Über-uns-Text ohne ein einziges Bild",
+    "Die Vektormöbel wirken wie ein Erklärbild und wecken kein Verlangen nach Holz und Handwerk; Fotos fehlen ganz",
+    "Königsblau auf Weiss mit neutraler Grotesk könnte auch einer Versicherung oder Software gehören, und die Skizze im Formular mit der grauen Piktogrammfigur wirkt grob"
+   ]
+  },
+  "v1-schreinerei-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Schirm: Der Einbauschrank füllt die Dachschräge, die Schlagzeile läuft auf der Kante mit, und die Türen öffnen sich auf Geschirr und Kleider, während die fünf Fronten zugleich die Navigation sind.",
+   "schwaechen": [
+    "Die geöffnete Tür schiebt sich hinter das «S» von «Schräge», dort verliert die weisse Schrift auf hellem Holz kurz an Kontrast",
+    "Der Schrank ist als Rendering erkennbar: streifige Furnier-Textur, Kleider wie gefaltete Stoffstreifen, Türspitzen ragen in die Decke",
+    "Rund um «5 Arbeitstage» und neben der Leistungsliste bleibt viel leere Fläche, und die eigenwillige Schrift mit den zerschnittenen e wird im Fliesstext etwas unruhig"
+   ]
+  }
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v5-server-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts steht das echte Kellergestell des Kunden im Bild: Platte 3 ragt orange aus dem NAS, das Kabel zu den Eltern hängt lose, und die Meldekarten greifen dieselbe orange Einschubkante auf, sodass man den Zustand sieht, bevor man liest. Links beantwortet die gelbe Fläche mit «Nicht ganz. Zwei Sachen brauchen dich.» die Frage ebenso schnell und sehr klar, darunter folgt aber ein braves Kachelraster ohne Bild, das man niemandem zeigen würde.",
+  "ohne-server-1": {
+   "studio": 5.5,
+   "ki_look": 4,
+   "beste_stelle": "Der vollflächig gelbe Kopf mit «Nicht ganz. Zwei Sachen brauchen dich.» und zwei nummerierten Aufgaben samt klarer Handlung",
+   "schwaechen": [
+    "Das Gestell ist nur ein dunkler Rahmen um graue Kacheln, die Idee bleibt angedeutet",
+    "Die rechte Spalte mit Balken, Standardregler und viel Kleintext wirkt wie ein Formular und endet unten im Leeren",
+    "Kein Bild, kein Verlauf und keine sichtbare Bewegung, nach dem ersten Schirm bleibt nichts hängen"
+   ]
+  },
+  "v5-server-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Das gerenderte Regal mit der orange herausgezogenen Platte 3 und dem losen Kabel, dessen Orange in den Karten und im abgebrochenen Sicherungsbalken wiederkehrt",
+   "schwaechen": [
+    "Die Kennzahlen im unteren Regalfach stehen dunkel auf Grün, die kleinen Beschriftungen sind kontrastarm",
+    "Der Dienste-Block mit zehnmal «Protokoll» und Neustart-Knopf ist schwer und konventioneller als der Rest",
+    "Die Seite ist für ein Dashboard lang, Temperatur und Strom bekommen sehr viel Fläche für wenig Dringlichkeit"
+   ]
+  }
+ },
+ {
+  "sieger": "v5-server-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links steht das echte Kellergestell des Kunden im Bild: Die kaputte Platte 3 ragt orange aus dem NAS, das abgerissene Kabel hängt daneben, und dieselbe orange Kante kehrt an den Meldungskarten und am abgebrochenen Sicherungsbalken wieder. Rechts sagt die gelbe Fläche mit «Nicht ganz. Zwei Sachen brauchen dich.» zwar sofort und sehr klar, was los ist, darunter folgt aber ein braves Kachelraster mit Standardbalken, das man niemandem zeigen würde.",
+  "v5-server-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm mit dem gerenderten Gestell, in dem die orange Platte 3 aus dem NAS ragt und das lose Kabel mit orangem Stecker für die abgebrochene Sicherung steht; dazu das riesige «November 2028» über der randlosen Speicherkurve.",
+   "schwaechen": [
+    "Die Kennzahlen unten im Gestell (10 von 10, 68 %, 24 °C, 95 W) stehen dunkel auf mittlerem Grün, die kleinen Beschriftungen sind kontrastarm",
+    "Das Gestell läuft unten in einem weichen Verlauf ins Grün aus, das wirkt abgeschnitten statt gebaut",
+    "Der Dienste-Block mit zehnmal «Protokoll» und Neustart-Knopf ist schwer und eintönig und fällt gegen den Einstieg ab"
+   ]
+  },
+  "ohne-server-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Der vollflächig gelbe Kopf mit «Nicht ganz. Zwei Sachen brauchen dich.» und den zwei nummerierten Aufgaben samt klarer Handlung: Der Zustand ist aus drei Metern Entfernung lesbar.",
+   "schwaechen": [
+    "Das «Gestell» ist nur ein dunkler Rahmen um weisse Zeilen mit grauen Kacheln, die Idee bleibt behauptet",
+    "Die rechte Spalte mit dünnen Balken, Standardregler und viel kleinem grauem Text wirkt wie eine Einstellungsseite",
+    "Kein Bild und kein Verlauf über die Zeit, dazu leere Flächen bei mini-2, pi-garten und unten rechts; nach dem gelben Kopf bleibt nichts hängen"
+   ]
+  }
+ },
+ {
+  "sieger": "v5-server-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts steht das Kellergestell des Kunden als Bild da: Platte 3 ragt orange aus dem NAS, das abgezogene Kabel steht für die abgebrochene Sicherung, und die Meldekarten greifen dieselbe orange Einschubkante auf. Links sagt die gelbe Fläche mit «Nicht ganz. Zwei Sachen brauchen dich.» den Zustand ebenso schnell und sehr klar, darunter folgt aber ein braves Kachelraster mit Häkchen und Standardbalken, das man niemandem zeigen würde.",
+  "ohne-server-1": {
+   "studio": 5.5,
+   "ki_look": 4,
+   "beste_stelle": "Der vollflächig gelbe Kopf mit «Nicht ganz. Zwei Sachen brauchen dich.» und den zwei nummerierten Aufgaben samt klarer Handlung: Zustand und nächster Schritt sind in einer Sekunde erfasst.",
+   "schwaechen": [
+    "Das «Gestell» ist nur ein dunkler Rahmen um graue Kacheln, die Idee bleibt behauptet statt gezeigt",
+    "Die rechte Spalte mit dünnen Balken, Standardregler und viel kleinem grauem Text wirkt wie eine Einstellungsseite",
+    "Kein Bild, keine Verläufe und kein sichtbarer Auftritt; bei mini-2, pi-garten und router bleiben grosse leere Flächen"
+   ]
+  },
+  "v5-server-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: das gerenderte Regal mit beschrifteten Geräten, leuchtenden LEDs und der orange herausgezogenen Platte 3, deren Form in den Meldekarten links wiederkehrt.",
+   "schwaechen": [
+    "Die Kennzahlen im untersten Regalfach stehen dunkel auf Graugrün, die kleinen Beschriftungen haben wenig Kontrast",
+    "Der Dienste-Block mit zehnmal «Protokoll» und Neustart-Knopf ist schwer und gleichförmig und fällt gegenüber dem Einstieg ab",
+    "Auf dem Handy läuft die Zeile «Geprüft vor 2 Minuten» über Kabel und Regalpfosten, und die schwebende Navigation schneidet Text an"
+   ]
+  }
+ }
+]

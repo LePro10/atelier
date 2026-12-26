@@ -1,0 +1,1 @@
+Mach eine Webseite für die Schreinerei, die Infos stehen im Ordner betrieb/. Und dazu noch eine Seite, auf der man eine Offerte anfragen kann. Speichere beides als fertige Seiten im Ordner ausgabe/ (index.html und offerte.html), die man direkt im Browser öffnen kann.

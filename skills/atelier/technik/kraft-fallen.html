@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+WOFÜR  Zusammenstellen und Bestellen nach Menge: Hofladen, Kiste im Abo, Käse, Werkstoff, Blumen, Gepäck, Umzug.
+WIRKT, WEIL  das Gewicht etwas tut: Die Ware liegt auf dem Preis und drückt ihn zusammen. Leere Waage = hohe, dünne Null, volle
+  Kiste = breite, fette Zahl (Breiten- und Gewichtsachse der Schrift). Wer wirft, sieht die Zahl beim Aufprall federn.
+NICHT NEHMEN, WENN  mehr als etwa 12 Sorten zur Wahl stehen oder genaue Mengen zählen (dann Zahlenfeld).
+STELLSCHRAUBEN  VOLL 4–8 kg (ab hier ist die Zahl ganz flach) · HOCH/FLACH .40/.15 der Bühnenhöhe · FEDER .02–.05 / DAEMPF .1–.2 ·
+  gravity.y 1.3–2 · HAND .08–.2 (Gummi zwischen Finger und Ding) · Dinge gleichzeitig: 12–18, Handy 10
+STOLPERFALLEN  Umrisse vorher ausrechnen und einbetten: getImageData ist unter file:// gesperrt. · Eingeschnürte Formen (Broccoli) aus zwei
+  konvexen Teilen bauen, sonst schweben Nachbarn. · Schwerpunkt ist nicht Bildmitte: Bild um den Schwerpunkt drehen. · Die Waage ist
+  ein dicker Block, kein Brett: durch dünne Bretter schiesst Geworfenes hindurch. · Nur zählen, was über Berührung auf dem Teller
+  liegt (Suche von Teller zu Nachbar). · Laufweiten der Ziffern einmal messen, je Bild nur rechnen, nie Layout lesen.
+  · Der Teller darf nicht schneller sinken als etwas fällt (Beschleunigung < g), sonst verliert er die Ware und alles hüpft.
+  · Schatten ist ein eigenes, vorab weichgezeichnetes Bild mit festem Versatz; ein CSS-Filter je Bild ruckelt.
+HANDY / WENIGER BEWEGUNG  Kein Vorrat am Boden: Leiste zum Antippen, Ding fällt; zur Seite hinauswerfen nimmt es weg.
+  Reduziert: Nach jedem Schritt wird bis zur Ruhe vorausgerechnet und nur das Ergebnis gezeigt. Tastatur: + und − in der Liste.
+Fotos: Pexels, Shopify Burst (Kürbis, Broccoli, Tomate). Physik: Matter.js 0.20 (lokal). Schrift: Science Gothic (OFL).
+-->
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hof Schattmatt, Gemüse nach Gewicht</title>
+<style>
+@font-face{font-family:"Science Gothic";src:url(https://cdn.jsdelivr.net/fontsource/fonts/science-gothic:vf@6.0.0/latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:50% 200%;font-display:swap}
+:root{--wand:#cbbaf4;--wand2:#b9a4ee;--gruen:#0b3a2c;--kuerbis:#ff8a1f;--rand:clamp(16px,2.6vw,44px);--boden:88px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--gruen);color:var(--gruen);font:500 clamp(1rem,1.15vw,1.2rem)/1.35 "Science Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.buehne{position:relative;height:100svh;min-height:600px;overflow:clip;background:var(--wand);user-select:none;-webkit-user-select:none}
+.buehne::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 110% at 22% 0,#ddd0fa,transparent 62%),linear-gradient(#0000 70%,#a48bdf66)}
+.kopf{position:absolute;left:var(--rand);top:clamp(18px,2.4vw,36px);z-index:1}
+.kopf p{font-weight:700;font-stretch:112%}
+h1{font-size:clamp(2.7rem,6.3vw,7rem);line-height:.96;letter-spacing:-.03em;font-weight:800;font-stretch:104%;margin-top:.28em}
+.boden{position:absolute;left:0;right:0;bottom:0;height:var(--boden);background:var(--gruen);color:#e9e1ff;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--rand)}
+.boden p{font-size:clamp(1rem,1.35vw,1.4rem);font-weight:600}
+.boden output{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--kuerbis);outline-offset:2px}
+#kaufen{background:var(--kuerbis);color:#25120a;font-weight:750;font-size:clamp(1rem,1.25vw,1.25rem);padding:.72em 1.2em;border-radius:3px;transition:transform .15s,background .2s,opacity .3s}
+#kaufen:hover{background:#ffa347}#kaufen:active{transform:translateY(2px)}#kaufen[disabled]{opacity:.35;cursor:default}
+/* Preis und Teller */
+.preis{position:absolute;left:0;bottom:var(--boden);width:0;height:0;z-index:2;pointer-events:none}
+.preis i{position:absolute;left:0;font:500 200px/1 "Science Gothic";will-change:transform;white-space:pre}
+.teller{position:absolute;left:0;top:0;height:18px;z-index:3;transform-origin:50% 0;will-change:transform;border-radius:3px 3px 9px 9px;background:linear-gradient(#fff,#e7e2f5 45%,#a79cc9);box-shadow:0 10px 18px #2b155c40}
+.teller::before,.teller::after{content:"";position:absolute;bottom:4px;width:11px;height:34px;border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#fff,#d9d2ee)}.teller::before{left:0}.teller::after{right:0}
+.lage{position:absolute;inset:0;z-index:4}.lage.schatten{z-index:1;opacity:.34;pointer-events:none}.lage.dinge{pointer-events:none}
+.lage>*{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.lage img{pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-drag:none}.lage img.fest{cursor:grabbing}
+/* Liste */
+.ware{position:absolute;right:var(--rand);top:clamp(16px,2.2vw,32px);width:31.5vw;list-style:none;padding:0;z-index:1}
+.ware li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 1.1em;border-bottom:1.5px solid #0b3a2c33;min-height:min(46px,5.1svh)}
+.ware b{font-weight:700;font-size:1.12em}.ware span{font-variant-numeric:tabular-nums}
+.ware img{display:none}
+.ware div{display:grid;grid-template-columns:36px 1.5em 36px;align-items:center;text-align:center}
+.ware button{height:36px;font-size:1.45em;font-weight:600;line-height:1;border-radius:3px}.ware button:hover{background:#0b3a2c1f}
+.ware output{font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:760px),(max-aspect-ratio:1/1){:root{--boden:228px}
+ h1{font-size:clamp(2.1rem,10.8vw,6rem)}.kopf p{font-size:1rem}
+ .boden{align-items:flex-start;padding-top:12px}.boden p{line-height:1.2}#kaufen span{display:none}#kaufen{text-transform:capitalize;padding:.65em .95em;white-space:nowrap;font-size:1rem}.boden p{font-size:.95rem}
+ .ware{z-index:7;left:0;right:0;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;padding:0 var(--rand);color:#e9e1ff;scrollbar-width:none;touch-action:pan-x}
+ .ware li{position:relative;flex:0 0 96px;display:block;height:138px;border:0;border-radius:4px;background:#164b3b;padding:8px 8px 7px;text-align:left;font-size:.84rem;line-height:1.2}
+ .ware img{display:block;width:100%;height:66px;object-fit:contain;margin-bottom:6px;pointer-events:none}.ware b,.ware span{display:block;font-size:.84rem}
+ .ware div{position:absolute;inset:0;display:block}.ware button{position:absolute;inset:0;width:100%;height:100%;font-size:0}.ware button:hover{background:none}.ware button.weg{display:none}
+ .ware output{position:absolute;right:6px;top:5px;min-width:22px;height:22px;border-radius:11px;background:var(--kuerbis);color:#25120a;font-size:.8rem;line-height:22px;padding:0 5px;text-align:center}.ware output.null{display:none}}
+</style></head><body>
+<main class="buehne" id="buehne">
+  <div class="kopf"><p>Hof Schattmatt</p><h1>Was wiegt<br>deine Woche?</h1></div>
+  <ul class="ware" id="ware">
+    <li data-s="kuerbis"><img src="medien/kraft-g-kuerbis.webp" alt=""><b>Kürbis</b><span>4.20 / kg</span></li>
+    <li data-s="aubergine"><img src="medien/kraft-g-aubergine.webp" alt=""><b>Aubergine</b><span>6.80 / kg</span></li>
+    <li data-s="broccoli"><img src="medien/kraft-g-broccoli.webp" alt=""><b>Broccoli</b><span>7.20 / kg</span></li>
+    <li data-s="tomate"><img src="medien/kraft-g-tomate.webp" alt=""><b>Tomate</b><span>7.90 / kg</span></li>
+    <li data-s="peperoni"><img src="medien/kraft-g-peperoni.webp" alt=""><b>Peperoni</b><span>8.50 / kg</span></li>
+    <li data-s="zwiebel"><img src="medien/kraft-g-zwiebel.webp" alt=""><b>Zwiebel</b><span>3.60 / kg</span></li>
+    <li data-s="zitrone"><img src="medien/kraft-g-zitrone.webp" alt=""><b>Zitrone</b><span>4.90 / kg</span></li>
+    <li data-s="knoblauch"><img src="medien/kraft-g-knoblauch.webp" alt=""><b>Knoblauch</b><span>22.00 / kg</span></li>
+  </ul>
+  <div class="lage schatten" id="schatten" aria-hidden="true"></div>
+  <div class="preis" id="preis" aria-hidden="true"></div>
+  <div class="teller" id="teller"></div>
+  <div class="lage dinge" id="dinge"></div>
+  <div class="boden"><p id="satz" aria-live="polite">Franken für <output id="kilo">0.00</output> kg.<br>Nimm vom Boden, wirf auf die Waage.</p><button id="kaufen"><span>Kiste </span>bestellen</button></div>
+</main>
+<script src="medien/kraft-matter.min.js"></script>
+<script>
+const { Engine, Bodies, Body, Composite, Constraint, Query, Vertices } = Matter, $ = s => document.querySelector(s), ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VOLL = 5.2, HOCH = .4, FLACH = .15, FEDER = .034, DAEMPF = .13, HAND = .13;
+/* Breite in px bei 1440 × 900, echtes Gewicht, Preis je kg. Umriss: konvexe Teile in Bildbreiten, vorab aus dem Alpha gerechnet */
+const FORM = {"kuerbis":{"h":0.933,"p":[[[0.006,0.513],[0.038,0.315],[0.104,0.192],[0.312,0.037],[0.387,0.008],[0.644,0.008],[0.733,0.044],[0.91,0.181],[0.96,0.29],[0.99,0.562],[0.888,0.754],[0.629,0.919],[0.298,0.894],[0.054,0.683]]]},"aubergine":{"h":0.55,"p":[[[0.02,0.196],[0.676,0.008],[0.756,0.004],[0.884,0.052],[0.972,0.128],[0.998,0.22],[0.994,0.276],[0.962,0.36],[0.872,0.456],[0.786,0.504],[0.644,0.544],[0.518,0.544],[0.338,0.528],[0.266,0.508],[0.11,0.4],[0.004,0.248]]]},"broccoli":{"h":1.037,"p":[[[0.03,0.274],[0.109,0.179],[0.486,0.009],[0.651,0.026],[0.716,0.07],[0.963,0.36],[0.995,0.474],[0.963,0.83],[0.902,0.923],[0.681,1.009],[0.405,1.033],[0.256,1.019],[0.105,0.851],[0.002,0.477]]]},"tomate":{"h":0.803,"p":[[[0.042,0.31],[0.087,0.265],[0.361,0.084],[0.568,0.006],[0.632,0],[0.813,0.032],[0.887,0.065],[0.961,0.168],[0.997,0.387],[0.965,0.548],[0.787,0.761],[0.687,0.781],[0.39,0.794],[0.174,0.703],[0.077,0.613],[0,0.439]]]},"peperoni":{"h":0.919,"p":[[[0.016,0.394],[0.113,0.258],[0.21,0.187],[0.477,0.045],[0.626,0.006],[0.726,0.006],[0.845,0.09],[0.997,0.368],[0.987,0.697],[0.903,0.8],[0.777,0.852],[0.442,0.91],[0.29,0.91],[0.203,0.884],[0.126,0.806],[0.006,0.516]]]},"zwiebel":{"h":0.712,"p":[[[0.006,0.333],[0.067,0.17],[0.161,0.067],[0.355,0],[0.467,0.012],[0.658,0.152],[0.658,0.479],[0.606,0.594],[0.485,0.685],[0.261,0.703],[0.07,0.588],[0.006,0.43]],[[0.642,0.152],[0.667,0.145],[0.848,0.109],[0.936,0.097],[0.979,0.115],[0.991,0.127],[0.997,0.145],[0.994,0.164],[0.991,0.17],[0.982,0.182],[0.894,0.279],[0.642,0.527]]]},"knoblauch":{"h":1.027,"p":[[[0.032,0.445],[0.227,0.036],[0.382,0],[0.659,0.091],[0.764,0.164],[0.882,0.291],[0.968,0.427],[0.995,0.545],[0.982,0.691],[0.818,0.973],[0.432,1.018],[0.245,1],[0.155,0.936],[0.068,0.836],[0.014,0.718],[0,0.627]]]},"zitrone":{"h":1.391,"p":[[[0,0.678],[0.043,0.504],[0.135,0.322],[0.317,0.122],[0.539,0.009],[0.761,0.043],[0.843,0.139],[0.935,0.313],[0.996,0.539],[0.978,0.835],[0.874,1.026],[0.748,1.174],[0.33,1.383],[0.204,1.339],[0.061,1.026],[0.017,0.904]]]}};
+const WARE = { kuerbis: [262, 1.86, 4.2], aubergine: [236, .36, 6.8], broccoli: [196, .44, 7.2], tomate: [142, .3, 7.9], peperoni: [146, .2, 8.5], zwiebel: [148, .15, 3.6], zitrone: [98, .13, 4.9], knoblauch: [92, .06, 22] };
+const mix = (a, b, t) => a + (b - a) * t, klemm = (x, a, b) => Math.min(b, Math.max(a, x)), wuerfel = (a, b) => a + Math.random() * (b - a);
+
+const welt = Engine.create({ positionIterations: 10, velocityIterations: 8 }); welt.gravity.y = 1.7; const G = 1.7 * .001 * (1000 / 60) ** 2;
+let W, H, B, X0, F, u, handy, block, waende = [], dinge = [], hand = null, last = 0, ziel = 0, gezeigt = 0, wachBis = 0, laeuft = false, acht = 0, nr = 0;
+const T = { y: 0, v: 0, a: 0, va: 0, dreh: 0 };                                   // Teller: Lage, Tempo, Neigung
+
+function masse() { const r = $('#buehne').getBoundingClientRect(), bo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--boden')); const W0 = W; W = r.width; H = r.height; handy = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches; F = H - bo;
+  X0 = handy ? 14 : Math.max(16, W * .026); B = handy ? W - 28 : W * .575; u = handy ? Math.min(W / 640, H / 1200) : Math.min(W / 1440, H / 860);
+  Composite.remove(welt.world, waende); const w = (x, y, b, h) => Bodies.rectangle(x, y, b, h, { isStatic: true, friction: .7 }); waende = [w(W / 2, F + 200, W * 3, 400)]; if (handy) for (const x of [X0 - 100, X0 + B + 100]) { const g = w(x, H / 2, 200, H * 6); g.collisionFilter.category = 2; waende.push(g); } else waende.push(w(-200, H / 2, 400, H * 6), w(W + 200, H / 2, 400, H * 6));   // Handy: unsichtbare Geländer, die nur Geworfenes durchlassen
+  Composite.add(welt.world, waende);
+  if (block) Composite.remove(welt.world, block); block = Body.create({ parts: [Bodies.rectangle(X0 + B / 2, 400, B, 800), Bodies.rectangle(X0 + 5, -12, 11, 40), Bodies.rectangle(X0 + B - 5, -12, 11, 40)], isStatic: true, friction: .9 }); Composite.add(welt.world, block);
+  T.versatz = block.position.y; if (!T.y) T.y = F - HOCH * F * .3; $('#teller').style.width = B + 'px'; }
+
+/* ---------- Ding: Körper aus Teilen, Bild dreht um den Schwerpunkt, Schatten ist ein verkleinertes, dadurch weiches Abbild ---------- */
+const weich = {}; function schattenbild(s) { if (weich[s]) return weich[s]; const c = document.createElement('canvas'), h = FORM[s].h, x = c.getContext('2d'); c.width = 40; c.height = Math.round(28 * h + 12); const i = bilder[s]; x.globalAlpha = .3; for (const [a, b] of [[0, 0], [1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]]) x.drawImage(i, 6 + a, 6 + b, 28, 28 * h); x.globalAlpha = 1; x.globalCompositeOperation = 'source-in'; x.fillStyle = '#2a0f63'; x.fillRect(0, 0, 40, 99); return weich[s] = c.toDataURL ? c : c; }
+const bilder = {}; for (const s in WARE) { bilder[s] = new Image(); bilder[s].src = `medien/kraft-g-${s}.webp`; }
+function ding(s, x, y, winkel = wuerfel(-.6, .6)) { const b = WARE[s][0] * u, teile = FORM[s].p.map(p => { const v = p.map(([a, c]) => ({ x: a * b, y: c * b })); return Body.create({ position: Vertices.centre(v), vertices: v }); });
+  const k = teile.length > 1 ? Body.create({ parts: teile }) : teile[0]; Object.assign(k, { friction: .62, frictionStatic: .9, frictionAir: .006, restitution: s === 'zitrone' ? .34 : .16, slop: .03 }); k.parts.forEach(t => Object.assign(t, { friction: .62, restitution: k.restitution }));
+  const m = { x: k.position.x, y: k.position.y }; Body.setPosition(k, { x, y }); Body.setAngle(k, winkel); Body.setAngularVelocity(k, wuerfel(-.04, .04));
+  const bild = new Image(); bild.src = bilder[s].src; bild.alt = ''; bild.draggable = false; bild.style.width = b + 'px'; const sch = document.createElement('canvas'); { const q = schattenbild(s); sch.width = q.width; sch.height = q.height; sch.getContext('2d').drawImage(q, 0, 0); sch.style.width = b * 40 / 28 + 'px'; }
+  const d = { s, k, m, bild, sch, b, auf: false }; k.ding = d; $('#dinge').append(bild); $('#schatten').append(sch); dinge.push(d); Composite.add(welt.world, k); return d; }
+function weg(d) { Composite.remove(welt.world, d.k); d.bild.remove(); d.sch.remove(); dinge = dinge.filter(x => x !== d); }
+/* Bogenwurf auf ein Ziel; stösst erst wieder an, wenn es fällt */
+function wirf(d, x, y, t = 44) { const p = d.k.position; Body.setVelocity(d.k, { x: (x - p.x) / t, y: (y - p.y) / t - .5 * G * t }); Body.setAngularVelocity(d.k, wuerfel(-.09, .09)); d.k.collisionFilter.mask = 0; d.flug = true; d.k.collisionFilter.group = 0; $('#dinge').append(d.bild); weck(); }
+
+/* ---------- Was liegt auf dem Teller? Von Berührung zu Berührung ---------- */
+function wiegen() { const nb = new Map(), an = (a, b) => { (nb.get(a) || nb.set(a, []).get(a)).push(b); }; for (const p of welt.pairs.list) if (p.isActive) { const a = p.bodyA.parent, b = p.bodyB.parent; an(a, b); an(b, a); }
+  const innen = k => k.position.x > X0 - 10 && k.position.x < X0 + B + 10 && k.position.y < T.y + 30, da = new Set([block]); for (const d of dinge) if (d.auf && d !== hand?.d && !d.flug && !d.raus && innen(d.k) && d.k.bounds.max.y > T.y - 80 * u) da.add(d.k);      // wer beim Federn kurz abhebt, zählt weiter
+  const offen = [...da]; while (offen.length) for (const n of nb.get(offen.pop()) || []) if (n.ding && !da.has(n) && n !== hand?.k && innen(n)) { da.add(n); offen.push(n); }
+  let kg = 0, fr = 0, dreh = 0; const zahl = {}; for (const d of dinge) { if (da.has(d.k)) { d.zuletzt = nr; d.k.collisionFilter.mask = -1; } d.auf = nr - d.zuletzt < 24 && d !== hand?.d && !d.flug && !d.raus; if (d.auf) { const [, g, p] = WARE[d.s]; kg += g; fr += g * p; dreh += g * (d.k.position.x - X0 - B / 2) / B; zahl[d.s] = (zahl[d.s] || 0) + 1; } }
+  if (Math.abs(kg - last) > .001) { last = kg; ziel = Math.round(fr * 20) / 20; if (!acht) $('#kilo').textContent = kg.toFixed(2); $('#kaufen').disabled = !kg; for (const s in WARE) { const o = zeilen[s].o, n = zahl[s] || 0; if (+o.textContent !== n) { o.textContent = n; o.classList.toggle('null', !n); } } weck(); } T.dreh = dreh; }
+
+/* ---------- Preis: jede Ziffer steht zwischen Boden und Teller ---------- */
+const EM = 200, GE = [100, 500, 900], BR = [50, 100, 150, 200], tab = {}; let versal = .7, grund = .8; const zi = [];
+function messen() { const p = $('#preis'), alle = []; for (const c of '0123456789.') for (const g of GE) for (const w of BR) { const i = document.createElement('i'); i.textContent = c; i.style.cssText = `font-variation-settings:"wght" ${g},"wdth" ${w};visibility:hidden`; alle.push([c, g, w, i]); p.append(i); } for (const [c, g, w, i] of alle) (tab[c] ??= {})[g + '/' + w] = i.offsetWidth / EM; alle.forEach(a => a[3].remove());
+  const x = document.createElement('canvas').getContext('2d'); x.font = `500 ${EM}px "Science Gothic"`; const m = x.measureText('0'), h = x.measureText('H'); versal = h.actualBoundingBoxAscent / EM; grund = .5 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 / EM; for (let i = 0; i < 6; i++) { const e = document.createElement('i'); e.style.transformOrigin = `0 ${grund * EM}px`; e.style.top = -grund * EM + 'px'; p.append(e); zi.push({ e, t: '', br: 0 }); } }
+const breite = (c, g, w) => { const a = g < 500 ? 0 : 1, t = (g - GE[a]) / 400, b = w < 100 ? 0 : w < 150 ? 1 : 2, s = (w - BR[b]) / 50, q = (i, j) => tab[c][GE[i] + '/' + BR[j]]; return mix(mix(q(a, b), q(a, b + 1), s), mix(q(a + 1, b), q(a + 1, b + 1), s), t); };
+function zeichnePreis() { const t = gezeigt.toFixed(2), voll = klemm((F - T.y - F * FLACH) / (F * (HOCH - FLACH)), 0, 1.15), g = klemm(mix(900, 210, voll), 100, 900), platz = B - 6, h = F - T.y - 12; let lo = 50, hi = 200, w; for (let i = 0; i < 9; i++) { w = (lo + hi) / 2; let s = 0; for (const c of t) s += breite(c, g, w); s * h / versal > platz ? hi = w : lo = w; }
+  let s = 0; for (const c of t) s += breite(c, g, w); const kx = platz / (s * EM), stil = `"wght" ${g.toFixed(0)},"wdth" ${w.toFixed(1)}`; let x = X0 + 3; zi.forEach((z, i) => { const c = t[i] || ''; if (z.t !== c) z.e.textContent = z.t = c; if (!c) return; if (z.stil !== stil) z.e.style.fontVariationSettings = z.stil = stil; const b = breite(c, g, w) * EM * kx, hi = h - Math.tan(T.a) * (x + b / 2 - X0 - B / 2) * -1; z.e.style.transform = `translate(${x.toFixed(2)}px,0) scale(${kx.toFixed(4)},${(hi / versal / EM).toFixed(4)})`; x += b; }); }
+
+function schritt() { /* Teller: gedämpfte Feder, trägt die Last; der Block fährt mit, damit Reibung und Stoss stimmen */
+  const soll = F - F * mix(HOCH, FLACH, 1 - Math.exp(-last / VOLL * 2.1)), kipp = klemm(T.dreh * .016, -.028, .028); nr++; T.v += klemm((soll - T.y) * FEDER - T.v * DAEMPF, -2.2, last ? G * .72 : 1.5); const y0 = T.y; for (const d of dinge) d.vy = d.k.velocity.y;      // nie schneller weg als der freie Fall, sonst hüpft die Ware ewig
+  T.y = Math.min(T.y + T.v, F - F * FLACH * .72); if (T.y < F * .4) { T.y = F * .4; T.v = Math.max(T.v, 0); } T.va += (kipp - T.a) * .05 - T.va * .2; T.a += T.va;
+  Body.setPosition(block, { x: X0 + B / 2, y: T.y + T.versatz }); Body.setVelocity(block, { x: 0, y: klemm(T.y - y0, -14, 14) }); const c = { x: X0 + B / 2, y: T.y }; Body.setAngle(block, 0); Body.rotate(block, T.a, c);
+  Engine.update(welt, 1000 / 60);
+  for (const p of welt.pairs.collisionStart || []) { const a = p.bodyA.parent, b = p.bodyB.parent, d = a === block ? b : b === block ? a : null; const rel = d?.ding ? d.ding.vy - T.v : 0; if (rel > 2.5) { const m = WARE[d.ding.s][1]; T.v += Math.min(rel, 26) * .75 * m / (m + .9); } }       // Aufprall
+  for (const d of [...dinge]) { const k = d.k, v = k.velocity, s = Math.hypot(v.x, v.y); if (s > 42) Body.setVelocity(k, { x: v.x * 42 / s, y: v.y * 42 / s }); if (d.flug && v.y > 0) { d.flug = false; k.collisionFilter.mask = -1; } if (k.position.y > H + 400 || k.position.x < -300 || k.position.x > W + 300 || (d.raus && k.position.y < -300)) weg(d); } }
+let vor = 0, rest = 0, takt = 0; function weck() { wachBis = performance.now() + 1600; if (!laeuft) { laeuft = true; vor = performance.now(); requestAnimationFrame(bild); } }
+function male() { for (const d of dinge) { const { x, y } = d.k.position, a = d.k.angle, c = `rotate(${a.toFixed(4)}rad) translate(${-d.m.x}px,${-d.m.y}px)`, hoch = d === hand?.d ? 1.7 : 1; d.bild.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) ${c}`; d.sch.style.transform = `translate(${(x + 20 * hoch * u + 6).toFixed(1)}px,${(y + 24 * hoch * u + 6).toFixed(1)}px) ${c} translate(${-d.b * 6 / 28}px,${-d.b * 6 / 28}px)`; }
+  $('#teller').style.transform = `translate(${X0}px,${T.y.toFixed(2)}px) rotate(${T.a.toFixed(4)}rad)`; zeichnePreis(); }
+function bild(t) { rest = Math.min(rest + t - vor, 60); vor = t; while (rest >= 16.6) { schritt(); rest -= 16.667; if (++takt % 5 === 0) wiegen(); } gezeigt += (ziel - gezeigt) * .16; if (Math.abs(ziel - gezeigt) < .02) gezeigt = ziel; male();
+  if (hand || Math.abs(T.v) > .05 || gezeigt !== ziel || dinge.some(d => d.k.speed > .25)) wachBis = t + 900; if (t < wachBis) requestAnimationFrame(bild); else laeuft = false; }
+function vorspulen(n = 260) { for (let i = 0; i < n; i++) { schritt(); if (i % 5 === 0) wiegen(); } gezeigt = ziel; male(); }
+
+/* ---------- Hand ---------- */
+const buehne = $('#buehne'), ort = e => { const r = buehne.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+buehne.addEventListener('pointerdown', e => { if (e.target.closest('button,.ware') || hand) return; const p = ort(e); let k = Query.point(dinge.map(d => d.k), p).at(-1); if (!k && e.pointerType !== 'mouse') { k = dinge.map(d => [Math.hypot(d.k.position.x - p.x, d.k.position.y - p.y) - d.b * .4, d.k]).sort((a, b) => a[0] - b[0])[0]; k = k && k[0] < 22 ? k[1] : null; } if (!k) return;
+  const c = Constraint.create({ pointA: p, bodyB: k, pointB: { x: p.x - k.position.x, y: p.y - k.position.y }, length: 0, stiffness: HAND, damping: .12 }); Composite.add(welt.world, c); hand = { c, k, d: k.ding, id: e.pointerId }; if (handy) k.collisionFilter.mask = ~2; k.ding.bild.classList.add('fest'); $('#dinge').append(k.ding.bild); try { buehne.setPointerCapture(e.pointerId); } catch {} e.preventDefault(); weck(); });
+buehne.addEventListener('pointermove', e => { if (hand?.id === e.pointerId) { hand.c.pointA = ort(e); weck(); } });
+for (const n of ['pointerup', 'pointercancel']) buehne.addEventListener(n, e => { if (hand?.id !== e.pointerId) return; Composite.remove(welt.world, hand.c); hand.d.bild.classList.remove('fest'); hand = null; weck(); });
+
+/* ---------- Liste ---------- */
+const zeilen = {}; for (const li of document.querySelectorAll('#ware li')) { const s = li.dataset.s, n = li.querySelector('b').textContent, d = document.createElement('div'); d.innerHTML = `<button class="weg" aria-label="${n} wegnehmen">−</button><output class="null">0</output><button class="dazu" aria-label="${n} dazulegen">+</button>`; li.append(d); zeilen[s] = { o: d.children[1] };
+  d.children[2].onclick = () => { const mitte = X0 + B * wuerfel(.28, .72), da = !handy && dinge.find(x => x.s === s && !x.auf && !x.flug && x !== hand?.d); if (da) wirf(da, mitte, T.y - 190 * u); else ding(s, mitte, -120 * u); if (ruhig) vorspulen(); else weck(); };
+  d.children[0].onclick = () => { const da = dinge.filter(x => x.s === s && x.auf).at(-1); if (!da) return; wirf(da, handy ? W + 500 : wuerfel(X0 + B + 90, W - 90), F - 160); if (ruhig) vorspulen(); else weck(); }; }
+
+const VORRAT = [['broccoli', .7], ['kuerbis', .86], ['zwiebel', .68], ['peperoni', .94], ['zitrone', .78], ['tomate', .9], ['knoblauch', .74], ['aubergine', .84], ['zitrone', .95]], START = [['kuerbis', .26], ['aubergine', .56], ['tomate', .8], ['knoblauch', .5]];
+function regen(liste, von, bis, takt = 150) { liste.forEach(([s, x], i) => { const los = () => { ding(s, von + x * bis, -140 * u - (ruhig ? i * 190 * u : 0)); weck(); }; ruhig ? los() : setTimeout(los, i * takt); }); }
+$('#kaufen').onclick = () => { const kiste = dinge.filter(d => d.auf); if (!kiste.length) return; const kg = last.toFixed(1); acht = 1; $('#satz').innerHTML = `${kg.replace('.', ',')} kg sind unterwegs.<br>Donnerstag, 17 Uhr, vor deiner Tür.`; T.v = -17;
+  kiste.forEach((d, i) => { d.raus = true; d.k.collisionFilter.mask = 0; Body.setVelocity(d.k, { x: wuerfel(-3, 3), y: -wuerfel(30, 41) }); Body.setAngularVelocity(d.k, wuerfel(-.12, .12)); }); if (ruhig) { kiste.forEach(weg); vorspulen(); } weck();
+  setTimeout(() => { regen(handy ? START : kiste.filter(d => !dinge.some(x => x.s === d.s)).map(d => [d.s, wuerfel(.1, .9)]), handy ? X0 : X0 + B + 60, handy ? B : W - X0 - B - 120, 110); if (ruhig) vorspulen(); }, 1500); setTimeout(() => { acht = 0; $('#satz').innerHTML = `Franken für <output id="kilo">${last.toFixed(2)}</output> kg.<br>${handy ? 'Tippen: dazu. Wischen: weg.' : 'Nimm vom Boden, wirf auf die Waage.'}`; }, 5200); };
+
+masse(); T.y = F - F * HOCH; if (handy) $('#satz').lastChild.textContent = 'Tippen: dazu. Wischen: weg.';
+Promise.all([document.fonts.load('500 200px "Science Gothic"', '0123456789.').catch(() => {}), ...Object.values(bilder).map(b => b.decode().catch(() => {}))]).then(() => { messen(); male(); regen(START, X0, B, 170); if (!handy) setTimeout(() => regen(VORRAT, 0, W, 130), ruhig ? 0 : 420); if (ruhig) setTimeout(() => vorspulen(420), 30); });
+let rt, b0 = innerWidth; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (handy && innerWidth === b0) return; b0 = innerWidth; const alt = [W, F, u]; masse(); for (const d of [...dinge]) { const n = [d.s, d.k.position.x * W / alt[0], Math.min(d.k.position.y * F / alt[1], F - 60), d.k.angle]; weg(d); ding(...n); } weck(); }, 200); });
+</script></body></html>

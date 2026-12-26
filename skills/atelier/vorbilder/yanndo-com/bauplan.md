@@ -1,0 +1,13 @@
+# Studio Yann Do – Portfolio auf Förderbändern
+**Warum es wirkt:** Eine Spielregel bestimmt alles: Dinge fallen auf Bänder und werden transportiert. Buchstaben, Vorschaubilder und Projekte folgen derselben Schwerkraft, dadurch ist Navigation zugleich Charakter.
+**Erster Bildschirm:** Creme-Fläche, mittig gestapelte Buchstaben: «Yann Do» extrafett (1008 px breit, 190 px hoch), «STUDIO» klein und verrutscht obenauf (T gekippt, O in die Lücke gefallen), darunter «JUNGLE» geometrisch mit gespiegeltem J. Dazwischen zwei Bänder: Kontur 1 px, 14 px hoch, voll gerundet, Punktreihe innen; das untere 1325 px (92 vw). Rund 75 % leer. Blick: fettes Wort → verrutschtes O → Band.
+**Schrift:** Einzige Textschrift Styrene B 400, 12 px, versal, Zeile 1,3, +0,07 em. Alles Grosse ist gezeichnet. Frei: Schibsted Grotesk 12 px; für die Buchstaben Libre Franklin 900 und Outfit 600 als SVG-Pfade.
+**Farbe:** Creme #f5f3ee ca. 50–75 %, Tinte #2e2e36 ca. 10 %, Hellgrau #e7e5e1 für Schilder, Rosa #ff78bc nur für Aktives und Projektname, Zahlen in dunklerem Magenta. Rest aus den Arbeiten.
+**Bildsprache:** Arbeiten als kräftige Einzelfotos mit einem klaren Gegenstand: Kartenhaus vor Blau, Frau in Lachsrosa vor Nachtblau, Buch auf altem Schulstuhl im harten Sonnenlicht. Selbst: ein Objekt, eine gesättigte Wand, eine harte Lampe von der Seite; keine Mockup-Vorlagen.
+**Abfolge:** Auftakt mit Buchstaben → Arbeitsansicht: Filterschilder mit Anzahl (All 31, Editorial 09), oben Miniaturband (60 px hoch), unten Hauptband bei y 842 mit einem Projekt (579 px hoch) und viel Leere. Kein Seitenscrollen, alles läuft quer.
+**Bewegung:** Buchstaben fallen schräg gestaffelt von oben (JUNGLE zuerst), das nächste Band schiebt sich darüber, dann folgt das nächste Wort (auftritt). Miniaturen kippen und ruckeln, wenn das Band anläuft (d2, d5); Rolle am Bandende dreht sich. Handy: «Tap to drop».
+**Nimm davon:**
+1. Bilder stehen auf einer Linie statt im Raster: Band als div (15 px hoch, 1 px #2e2e36, Radius 8 px, Punktmuster per radial-gradient alle 12 px), Bilder mit align-items:flex-end, ein grosses Bild pro Schirm.
+2. Bildlegende als Schilderstapel links unten am Bild: vier Etiketten je 28 px hoch, 2 px Abstand, rechtsbündig, 10 px vom Bild, dünne Linie zum Bild; Nummer dunkel («Fig. 12»), Name rosa Pille, Rest hellgrau.
+3. Schwerkraft beim Laden: Buchstaben als einzelne SVG, translateY(−120vh) mit 60 ms Versatz und rotate ±8°, Ende mit kleinem Nachfedern; ein bis zwei bleiben absichtlich schief.
+**Lass weg:** Zwei Zeilen Filter oben links wirken wie Werkzeug; Handy-Ansicht kurz leer, bis das Bild gefallen ist.

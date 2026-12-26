@@ -1,0 +1,13 @@
+# Analogue – Retro-Konsolen als ganzseitige 3D-Stillleben
+**Warum es wirkt:** Der erste Bildschirm ist nur ein Bild: Gerät, Röhrenmonitor, Kabel, kein Verkaufstext. Das Produkt läuft im Bild (gleiches Spiel auf Handheld und Monitor), damit ist der Nutzen gezeigt statt behauptet.
+**Erster Bildschirm:** Bild 100 % der Fläche, randlos. Monitor oben angeschnitten (Rahmen von x 250 bis 1230, rund 68 vw), Handheld klein im Dock knapp links der Mitte (ca. 320 px breit), durchsichtiger Adapter rechts, Kabel laufen aus dem rechten Rand. Blick: rotes Spielbild → SONY-Schriftzug → Handheld → am Kabel entlang zum leuchtenden Adapter. Text liegt erst unter der Falz bei ca. y 1040, auf dem auslaufenden Boden desselben Bildes (Hero gesamt 1374 px hoch, höher als der Schirm). Navigation: drei zweizeilige Spalten in 13 px, bei x 290/636/983.
+**Schrift:** circularXx 500; Titel 47–53 px (3,3–3,7 vw), Zeile 0,9–1,11, Laufweite −0,05 bis −0,06 em; Produktname darüber 19–21 px; Links 19 px. Frei: Figtree 600 mit −0,05 em.
+**Farbe:** Hero fast schwarz #050505–#101010 ca. 55 %, Boden läuft nach Mittelgrau #8a8a8a aus; Farbe nur aus Bildschirmen (Dunkelrot, Knochengelb) und LED-Grün. Weitere Bühnen: #eaeaea, #adadad, Blau #00042d gegen Weiss.
+**Bildsprache:** 3D-Render mit Studiolicht, Kamera leicht von oben, matter Boden mit unscharfer, senkrecht gezogener Spiegelung der Bildschirme. Selbst: Blender Cycles, Boden Roughness 0,25–0,35, Bildschirm als Emission-Textur, 1 grosse Flächenleuchte von hinten, Brennweite 70–85 mm, ein einziges Farblicht aus dem Produkt.
+**Abfolge:** Dunkles Stillleben → schwarze Bildcollage zum Jubiläum (gedrehte Karten, 15-Jahre-Zeichen) → hellgraue Bühne mit Konsole und Modulen → schmales Laufband 47 px → mittelgraue Bühne mit zwei Handhelds → diagonal geteiltes Doppelprodukt → weisse Kooperation → schwarze Testnoten als Karten. Gleiches Raster (Name, Titel, Bild, Pille), aber jede Bühne hat eigenen Grauwert und eigenes Licht.
+**Bewegung:** Seite startet schwarz mit stehender Navigation, danach erscheint das Bild. Mehr ist nicht belegt.
+**Nimm davon:**
+1. Hero höher als der Schirm bauen (ca. 150 vh): oben nur Bild, Titel und Knopf erst auf der ruhigen unteren Zone desselben Bildes. Auf dem Handy passt dann alles in einen Schirm.
+2. Zwei Varianten in einem Bild: Fläche mit ca. 60°-Diagonale teilen (clip-path), Gehäuse genau auf der Linie, links dunkel und rechts hell, Namen in 47 px aussen an den Seiten.
+3. Jedes Produkt bekommt einen eigenen Bühnengrauwert (#050505, #eaeaea, #adadad, #f9f9f9), Text und Knopf (Pille 204×41 px) bleiben gleich.
+**Lass weg:** Navigation direkt auf dem hellen Spielbild (mittlere Spalte unlesbar); fremde Marken und Spielcover.

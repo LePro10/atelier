@@ -1,0 +1,206 @@
+<!doctype html>
+<!--
+RAUM-SCHNITT · Gerät öffnet sich beim Scrollen: Schnitt mit Schraffur, dann Explosion mit mitlaufender Beschriftung (Szene: Nabendynamo «N28»)
+Wofür        Technik erklären, die man sonst nicht sieht: Velo, Uhr, Lautsprecher, Kamera, Werkzeug, Pumpe, Haushaltgerät.
+Wirkt, weil  der Schnitt wie in der technischen Zeichnung schraffiert ist, jedes Teil echte Radien und ein eigenes Metall hat, die Teile gestaffelt
+             von aussen nach innen losfahren und die Beschriftung als scharfes HTML an projizierten Punkten hängt. Am Ende fährt alles wieder zusammen
+             und die Seite wird Nacht: das Gerät zeigt, wofür es da ist.
+Nicht nehmen, wenn  das Innere langweilig oder unbekannt ist. Erfundene Technik fällt auf: Aufbau und Zahlen vorher klären.
+Stellschrauben  TEILE[…] weg = Fahrstrecke auf der Achse, reihe = Staffelung · oeffnung .6–1.1 rad (halber Schnittwinkel) · ACHSE quer/hoch
+             · Höhe der Abschnitte = Tempo · Linienlänge 70–150 px · Schraffur 45°, eine Farbe
+Stolperfallen  clippingPlanes sind Weltkoordinaten: jedes Bild mit matrixWorld umrechnen · clipIntersection = true, sonst fehlt das halbe Gerät
+             · Schnittflächen zwischen die Speichenlöcher legen · Innenteile dunkler halten, solange sie innen sind, sonst wirkt alles flach
+             · Beschriftung nie ins 3D malen · Linien per transform und d aktualisieren, kein Layout-Lesen im Takt.
+Handy / weniger Bewegung  Achse steht senkrecht, Beschriftung links und rechts, nur Name und eine Zahl; bei prefers-reduced-motion springen
+             die Zustände ohne Nachlauf, nichts dreht von allein. Steht alles still, wird nicht gerendert. Rückfall: medien/raum-schnitt.jpg.
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N28 Nabendynamo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<style>
+:root { --papier: #cfdde4; --tinte: #10263b; background: var(--papier); color: var(--tinte); font: 400 17px/1.5 B612, sans-serif }
+* { box-sizing: border-box; margin: 0 }
+.buehne, .buehne > :not(picture), .ersatz { position: fixed; inset: 0; width: 100%; height: 100lvh } .buehne { background: radial-gradient(70vmax 50vmax at 62% 38%, #eef5f8, #0000), var(--papier) }
+.nacht { background: radial-gradient(46vmax 40vmax at 66% 46%, #f3b45a 0, #a5623f 24%, #3a4a63 58%, #0000 100%), #14253a; opacity: 0 } .ersatz { object-fit: cover; transition: opacity .4s } .ersatz.weg { opacity: 0 }
+canvas { opacity: 0; transition: opacity .4s } canvas.da { opacity: 1 } svg { fill: none; stroke: var(--tinte); stroke-width: 1.25; pointer-events: none } svg circle { fill: var(--tinte); stroke: var(--papier); stroke-width: 2 }
+.schilder { pointer-events: none } .schild { position: absolute; left: 0; top: 0; width: 158px; font-size: 13px; line-height: 1.32; opacity: 0; will-change: transform, opacity } .schild b { display: block; font-size: 15px; line-height: 1.25 }
+header { position: fixed; z-index: 4; inset: 0 0 auto; padding: 22px clamp(20px, 3.4vw, 50px); display: flex; justify-content: space-between; font-weight: 700 } header a { color: inherit; text-underline-offset: 5px } main, header { transition: color .25s } .dunkel { background: #14253a } .dunkel main, .dunkel header { color: #fff3e0 }
+main { position: relative; z-index: 3; pointer-events: none } main a { pointer-events: auto } section { padding: 0 clamp(20px, 3.4vw, 50px) } section > div { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 92px 0 44px; display: flex; flex-direction: column; align-items: flex-start }
+.eins { height: 100svh } .zwei { height: 190vh } .drei { height: 260vh } .vier { height: 130vh } .eins > div, .vier > div { justify-content: flex-end } .zwei > div { justify-content: center }
+h1, h2 { font-weight: 700; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance } h1 { font-size: clamp(38px, 5.2vw, 84px); max-width: 8.4em } h2 { font-size: clamp(30px, 3.5vw, 56px); max-width: 9.5em } p { max-width: 27em; margin-top: 18px }
+.knopf { margin-top: 26px; background: #ff7a2b; color: #1d0d02; font-weight: 700; text-decoration: none; padding: 15px 22px; border-radius: 4px; transition: background .25s } .knopf:hover { background: #ffa25c } :focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+@media (max-width: 760px) { body { font-size: 16px } p { margin-top: 12px } .zwei > div { justify-content: flex-end } .drei > div { padding-top: 62px } .drei p { display: none } .schild { width: 104px; font-size: 11.5px } .schild.s { width: 150px } .schild b { font-size: 13px } h2 { font-size: 29px } .drei h2 { font-size: 24px } }
+</style>
+</head>
+<body>
+<div class="buehne"><div class="nacht"></div><picture><source media="(max-width: 760px)" srcset="medien/raum-schnitt-hoch.jpg"><img class="ersatz" src="medien/raum-schnitt.jpg" alt="Nabendynamo N28, orange eloxiert"></picture><canvas aria-hidden="true"></canvas><svg aria-hidden="true"></svg><div class="schilder"></div></div>
+<header><span>N28 Nabendynamo</span><a href="#kauf">189 Franken</a></header>
+<main>
+  <section class="eins"><div><h1>Licht, das vom Fahren kommt.</h1><p>Der N28 sitzt im Vorderrad und macht aus 15 km/h drei Watt. Ohne Akku, ohne Laden, ohne Geräusch.</p></div></section>
+  <section class="zwei"><div><h2>Innen berührt sich nichts.</h2><p>Die Magnete kreisen mit dem Rad, die Spule steht fest auf der Achse. Dazwischen liegen sechs Zehntelmillimeter Luft.</p></div></section>
+  <section class="drei"><div><h2>Zehn Teile, jedes einzeln zu haben.</h2><p>Lager und Stecker wechselst du mit zwei Schlüsseln am Küchentisch.</p></div></section>
+  <section class="vier" id="kauf"><div><h2>Ab der Dämmerung weisst du, wofür.</h2><p>Ab 5 km/h leuchtet der Scheinwerfer ruhig, ab 15 km/h voll. Passt in Gabeln mit 100 mm, 32 Speichen.</p><a class="knopf" href="#kauf">N28 bestellen, 189 Franken</a></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+// ───────── Baukasten: in allen raum-Dateien gleich, einfach mitnehmen ─────────
+// Randpunkte: am Umriss kippen Normalen von der Kamera weg und ergeben dunkle Zähne. Eine Zeile für alle Materialien.
+THREE.ShaderChunk.normal_fragment_maps += '\n{ vec3 zurKamera=normalize(vViewPosition); normal=normalize(normal+zurKamera*max(0.,.08-dot(normal,zurKamera))); }';
+const V2 = (x, y) => new THREE.Vector2(x, y), V3 = (x, y, z) => new THREE.Vector3(x, y, z), klemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+// Eckige Punktliste [[x, y, radius], …] → feine Linie mit echten Radien und Stützpunkten (sonst wirken ebene Flächen «aufgeblasen»).
+function rund(p, zu = false, n = 9) {
+  const aus = [], L = p.length;
+  p.forEach(([x, y, r = 0], i) => {
+    if (!r || (!zu && (i === 0 || i === L - 1))) return aus.push(V2(x, y));
+    const a = p[(i - 1 + L) % L], b = p[(i + 1) % L], P = V2(x, y), u = V2(a[0] - x, a[1] - y), v = V2(b[0] - x, b[1] - y), lu = u.length(), lv = v.length(); u.normalize(); v.normalize();
+    const w = Math.acos(klemm(u.dot(v), -1, 1)); if (w > 3.12) return aus.push(P);
+    const t = Math.min(r / Math.tan(w / 2), lu * .48, lv * .48), R = t * Math.tan(w / 2), M = P.clone().add(u.clone().add(v).normalize().multiplyScalar(R / Math.sin(w / 2)));
+    const s = P.clone().addScaledVector(u, t), e = P.clone().addScaledVector(v, t), a0 = Math.atan2(s.y - M.y, s.x - M.x); let d = Math.atan2(e.y - M.y, e.x - M.x) - a0; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI;
+    aus.push(s.clone().addScaledVector(u, Math.min(.004, lu * .01))); for (let k = 0; k <= n; k++) aus.push(V2(M.x + Math.cos(a0 + d * k / n) * R, M.y + Math.sin(a0 + d * k / n) * R)); aus.push(e.clone().addScaledVector(v, Math.min(.004, lv * .01)));
+  });
+  return aus;
+}
+// Drehteil: Profil von unten Mitte → aussen → oben Mitte. uv.v folgt der Bogenlänge, damit Etiketten und Bürstung nicht verzerren.
+function drehteil(p, { seg = 128, n = 9, von = 0, bogen = Math.PI * 2 } = {}) {
+  const q = rund(p, false, n), g = new THREE.LatheGeometry(q, seg, von, bogen), s = [0]; for (let i = 1; i < q.length; i++) s.push(s[i - 1] + q[i].distanceTo(q[i - 1]));
+  for (let i = 0, k = 0; i <= seg; i++) for (let j = 0; j < q.length; j++, k++) g.attributes.uv.setY(k, s[j] / s.at(-1)); return g;
+}
+// Platte mit weicher Fase: wie ExtrudeGeometry mit bevel, aber mit gerechneten Normalen, daher ohne Facetten. Liegt in xy, Dicke in z.
+function platte(umriss, dicke, fase = .02, loecher = [], K = 6) {
+  const pos = [], nor = [], uv = [], idx = [], innen = [];
+  const rand = (q, loch) => { if (THREE.ShapeUtils.isClockWise(q) !== loch) q = q.slice().reverse(); const N = q.length, nn = q.map((_, i) => { const a = q[(i - 1 + N) % N], b = q[(i + 1) % N], t = V2(b.x - a.x, b.y - a.y).normalize(); return V2(t.y, -t.x); });
+    const reihen = []; for (let k = 0; k <= K; k++) reihen.push([k / K * Math.PI / 2, 1]); for (let k = K; k >= 0; k--) reihen.push([k / K * Math.PI / 2, -1]);
+    const start = pos.length / 3; let weg = 0; for (let i = 0; i <= N; i++) { const p = q[i % N], m = nn[i % N]; if (i) weg += p.distanceTo(q[i - 1]); for (const [w, z] of reihen) { const c = Math.sin(w), h = Math.cos(w), ein = fase * (1 - c); pos.push(p.x - m.x * ein, p.y - m.y * ein, z * (dicke / 2 - fase * (1 - h))); nor.push(m.x * c, m.y * c, z * h); uv.push(weg, pos.at(-1)); } }
+    const B = reihen.length; for (let i = 0; i < N; i++) for (let k = 0; k < B - 1; k++) { const a = start + i * B + k, b = a + B; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    innen.push(q.map((p, i) => V2(p.x - nn[i].x * fase, p.y - nn[i].y * fase))); };
+  rand(umriss, false); loecher.forEach(l => rand(l, true));
+  const form = new THREE.Shape(innen[0]); form.holes = innen.slice(1).map(l => new THREE.Path(l)); const d = new THREE.ShapeGeometry(form), dp = d.attributes.position, di = d.index.array;
+  for (const z of [1, -1]) { const o = pos.length / 3; for (let i = 0; i < dp.count; i++) { pos.push(dp.getX(i), dp.getY(i), z * dicke / 2); nor.push(0, 0, z); uv.push(dp.getX(i), dp.getY(i)); } for (let i = 0; i < di.length; i += 3) z > 0 ? idx.push(o + di[i], o + di[i + 1], o + di[i + 2]) : idx.push(o + di[i], o + di[i + 2], o + di[i + 1]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+}
+const kreis = (r, n = 96, x = 0, y = 0) => Array.from({ length: n }, (_, i) => V2(x + Math.cos(i / n * 2 * Math.PI) * r, y + Math.sin(i / n * 2 * Math.PI) * r));
+// Leinwand als Textur. farbe: true für Bilder und Etiketten, false für Daten (Bump, Rauheit, Normalen).
+function leinwand(b, h, malen, { farbe = false, wdh } = {}) {
+  const c = Object.assign(document.createElement('canvas'), { width: b, height: h }); malen(c.getContext('2d'), b, h); const t = new THREE.CanvasTexture(c);
+  if (farbe) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; t.wrapS = t.wrapT = THREE.RepeatWrapping; if (wdh) t.repeat.set(...wdh); return t;
+}
+// Bürstung: Striche laufen entlang uv.u. ganz = true: endlose Ringe (gedreht), sonst kurze Striche (geschliffen).
+const buerstung = (wdh, ganz) => leinwand(512, 512, (c, b, h) => { c.fillStyle = '#b4b4b4'; c.fillRect(0, 0, b, h); for (let i = 0; i < 2600; i++) { const g = 120 + Math.random() * 135 | 0; c.fillStyle = `rgba(${g},${g},${g},.28)`; const l = ganz ? b : 80 + Math.random() * 430, x = ganz ? 0 : Math.random() * b, y = Math.random() * h | 0; c.fillRect(x, y, l, 1); ganz || c.fillRect(x - b, y, l, 1); } }, { wdh });
+const korn = (wdh, g = 1) => leinwand(256, 256, (c, b, h) => { const d = c.createImageData(b, h); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = 128 + (Math.random() - .5) * 200 * g; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); }, { wdh });
+// Studio: farbige Kiste mit leuchtenden Flächen → PMREM. flaechen: { ort, mass, kraft, farbe }. Kraft 1 = Papierweiss, Softboxen 6–20.
+const verlauf = leinwand(128, 128, (c, b, h) => { c.fillStyle = '#9a9a9a'; c.fillRect(0, 0, b, h); const g = c.createRadialGradient(64, 64, 4, 64, 64, 84); g.addColorStop(0, '#fff'); g.addColorStop(.55, 'rgba(255,255,255,.72)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, b, h); }, { farbe: true });
+function studio(renderer, { decke, wand, boden, hinten = wand, flaechen, px = 512 }) {
+  const s = new THREE.Scene(), alt = [], F = f => new THREE.Color(f), roh = (f, side) => { const m = new THREE.MeshBasicMaterial({ color: f, side }); alt.push(m); return m; };
+  const kiste = new THREE.BoxGeometry(24, 16, 24); alt.push(kiste); const K = new THREE.Mesh(kiste, [wand, wand, decke, boden, wand, hinten].map(f => roh(F(f), THREE.BackSide))); K.position.y = 6; s.add(K);
+  for (const { ort, mass, kraft, farbe = '#fff', ziel = [0, 1.5, 0] } of flaechen) { const g = new THREE.PlaneGeometry(...mass), m = roh(F(farbe).multiplyScalar(kraft), THREE.DoubleSide); m.map = verlauf; alt.push(g); const e = new THREE.Mesh(g, m); e.position.set(...ort); e.lookAt(...ziel); s.add(e); }
+  const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(s, 0, .1, 60, { size: px, position: V3(0, 1.5, 0) }); pm.dispose(); alt.forEach(x => x.dispose()); return rt;
+}
+// Flächenschatten: viele Lichtproben über die Softbox (R) und den Himmel (G) werden im UV-Raum des Hintergrunds gemittelt.
+// Ergebnis: am Fuss scharf, nach aussen weich, wie im Foto. Bei Bewegung läuft das Mittel mit. Werfer: mesh.layers.enable(5).
+class Flaechenschatten {
+  constructor(renderer, szene, netz, { mitte, radius, feld, licht, streuung = .34, px = 1024 }) {
+    Object.assign(this, { renderer, szene, mitte, radius, licht: licht.clone().normalize(), streuung, n: 0, i: 0 });
+    this.ziel = new THREE.WebGLRenderTarget(px, px, { type: THREE.HalfFloatType, depthBuffer: false });
+    this.tiefen = [0, 1].map(() => { const t = new THREE.WebGLRenderTarget(512, 512); t.depthTexture = new THREE.DepthTexture(512, 512, THREE.UnsignedIntType); return t; });
+    this.kam = new THREE.OrthographicCamera(-radius, radius, radius, -radius, .1, radius * 6); this.kam.layers.set(5); this.stumm = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
+    this.mat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      uniforms: { a: { value: 1 }, feld: { value: new THREE.Vector4(...feld) }, t0: { value: this.tiefen[0].depthTexture }, t1: { value: this.tiefen[1].depthTexture }, m0: { value: new THREE.Matrix4() }, m1: { value: new THREE.Matrix4() } },
+      vertexShader: 'uniform vec4 feld; varying vec3 w; void main(){ w=(modelMatrix*vec4(position,1.)).xyz; gl_Position=vec4((uv-feld.xy)/feld.zw*2.-1.,0.,1.); }',
+      fragmentShader: `uniform float a; uniform sampler2D t0,t1; uniform mat4 m0,m1; varying vec3 w; float s(sampler2D t,mat4 m){ vec3 q=(m*vec4(w,1.)).xyz*.5+.5; if(q.x<0.||q.x>1.||q.y<0.||q.y>1.) return 1.; return step(q.z-.0016,texture2D(t,q.xy).r); } void main(){ gl_FragColor=vec4(s(t0,m0),s(t1,m1),1.,a); }` });
+    this.buehne = new THREE.Scene(); const m = new THREE.Mesh(netz.geometry, this.mat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.matrix.copy(netz.matrixWorld); m.matrixWorld.copy(netz.matrixWorld); this.buehne.add(m);
+  }
+  bewegt() { this.n = Math.min(this.n, 60); }
+  schritt(proben) {
+    const { renderer: r, szene, kam, mitte, radius } = this, alt = [szene.overrideMaterial, szene.background, r.autoClear, r.shadowMap.autoUpdate, r.getRenderTarget()], q = V3(), seit = V3().crossVectors(this.licht, V3(0, 1, 0)).normalize(), hoch = V3().crossVectors(seit, this.licht);
+    szene.overrideMaterial = this.stumm; szene.background = null; r.shadowMap.autoUpdate = false;
+    for (let k = 0; k < proben; k++) { const i = ++this.i, h = (x) => (i * x) % 1, w = h(.754877666) * 6.2832, l = Math.sqrt(h(.569840296));
+      for (const z of [0, 1]) { if (z === 0) q.copy(this.licht).addScaledVector(seit, (h(.754877666) - .5) * 2 * this.streuung).addScaledVector(hoch, (h(.569840296) - .5) * 2 * this.streuung).normalize(); else q.set(Math.cos(w) * l, Math.sqrt(1 - l * l) + .12, Math.sin(w) * l).normalize();
+        kam.position.copy(mitte).addScaledVector(q, radius * 3); kam.up.set(0, 0, 1); kam.lookAt(mitte); kam.updateMatrixWorld(); r.autoClear = true; r.setRenderTarget(this.tiefen[z]); r.render(szene, kam); this.mat.uniforms['m' + z].value.multiplyMatrices(kam.projectionMatrix, kam.matrixWorldInverse); }
+      this.mat.uniforms.a.value = 1 / (this.n + 1); this.n = Math.min(this.n + 1, 400); r.autoClear = false; r.setRenderTarget(this.ziel); r.render(this.buehne, kam2); }
+    [szene.overrideMaterial, szene.background, r.autoClear, r.shadowMap.autoUpdate] = alt; r.setRenderTarget(alt[4]);
+  }
+}
+const kam2 = new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1);
+// Bildschirmfüllendes Dreieck für Nachbearbeitung
+function filter(fragmentShader, uniforms, mehr = {}) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 u; void main(){ u=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: 'varying vec2 u; ' + fragmentShader, ...mehr })); m.frustumCulled = false; const s = new THREE.Scene(); s.add(m); return { u: uniforms, mal(r, ziel) { r.setRenderTarget(ziel); r.render(s, kam2); } }; }
+
+const standbild = new URLSearchParams(location.search).has('standbild'); if (standbild) document.head.insertAdjacentHTML('beforeend', '<style>main,header,.schilder,svg{visibility:hidden!important}</style>'); // Rückfallbild: Seite mit ?standbild öffnen und fotografieren
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, klein = matchMedia('(max-width: 760px)').matches, $ = s => document.querySelector(s), flaeche = $('canvas'); let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: flaeche, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { throw new Error('Kein WebGL: Standbild bleibt stehen'); }
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05; renderer.localClippingEnabled = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.setClearColor(0, 0);
+await Promise.race([document.fonts.load('700 40px B612', 'N28'), new Promise(r => setTimeout(r, 2500))]);
+const szene = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(22, 1, 1, 80), LICHT = V3(-4, 8, 5.5);
+
+// ───────── Material: fünf Metalle, die man unterscheiden kann, dazu Kunststoff und Gummi ─────────
+const schnittE = [new THREE.Plane(), new THREE.Plane()], ring = buerstung([1, 1], true), P = o => new THREE.MeshPhysicalMaterial(o), auf = m => Object.assign(m, { clippingPlanes: schnittE, clipIntersection: true, clipShadows: true, side: THREE.DoubleSide });
+const M = { elox: auf(P({ color: '#fb4a02', metalness: .95, roughness: .34, roughnessMap: ring, envMapIntensity: .74 })), schraube: auf(P({ color: '#2b3743', metalness: .8, roughness: .4 })), stahl: P({ color: '#c3c8ce', metalness: 1, roughness: .2 }), dreh: P({ color: '#b3b9c0', metalness: 1, roughness: .36, anisotropy: .7, anisotropyRotation: Math.PI / 2, roughnessMap: ring }), blech: P({ color: '#a9b0b8', metalness: 1, roughness: .42 }),
+  joch: auf(P({ color: '#7f8891', metalness: 1, roughness: .38 })), nickel: auf(P({ color: '#fff', metalness: .9, roughness: .3 })), kupfer: P({ color: '#e27a42', metalness: 1, roughness: .3 }), spule: P({ color: '#f1eee4', roughness: .45, clearcoat: .3 }), gummi: P({ color: '#27323d', roughness: .75, sheen: .4, sheenColor: '#7f93a5' }) };
+const schraffur = leinwand(256, 256, (c, b, h) => { c.fillStyle = '#fff6ea'; c.fillRect(0, 0, b, h); c.strokeStyle = '#10263b'; c.lineWidth = 7; for (let i = -4; i < 8; i++) { c.beginPath(); c.moveTo(i * 64, 0); c.lineTo(i * 64 + 256, 256); c.stroke(); } }, { farbe: true, wdh: [2.6, 2.6] }), M_schnitt = new THREE.MeshBasicMaterial({ map: schraffur, side: THREE.DoubleSide, toneMapped: false });
+
+// ───────── Teile. Alles um die y-Achse gebaut; das ganze Gerät wird danach in die Achsrichtung gedreht ─────────
+const geraet = new THREE.Group(), TEILE = {}; szene.add(geraet);
+function teil(name, weg, reihe, dreht) { const g = new THREE.Group(), r = new THREE.Group(); g.add(r); geraet.add(g); TEILE[name] = { g, r, weg, reihe, dreht }; return (geo, mat, y = 0, n = 0) => { const m = n ? new THREE.InstancedMesh(geo, mat, n) : new THREE.Mesh(geo, mat); m.position.y = y; m.castShadow = m.receiveShadow = true; m.layers.enable(5); m.frustumCulled = false; r.add(m); return m; }; }
+const flach = g => (g.rotateX(-Math.PI / 2), g), H0 = new THREE.Object3D(), streue = (m, n, f) => { for (let i = 0; i < n; i++) { H0.position.set(0, 0, 0); H0.rotation.set(0, 0, 0); H0.scale.set(1, 1, 1); f(i, H0); H0.updateMatrix(); m.setMatrixAt(i, H0.matrix); } return m; }, zu = p => [...p, p[0]];
+const PROFIL = [[.44, -1.2], [.66, -1.2, .04], [.72, -1.02, .1], [1.02, -.92, .1], [1.02, .95, .02], [.93, .95, .02], [.93, -.76, .05], [.44, -.92, .02]], LOCH = 16, FLANSCH = [-.8, .8];
+{ const t = teil('Nabenkörper', -3.4, 2, true); t(drehteil(zu(PROFIL), { seg: 180 }), M.elox); const loch = Array.from({ length: LOCH }, (_, i) => { const a = (i + .5) / LOCH * Math.PI * 2; return kreis(.056, 26, Math.cos(a) * 1.19, Math.sin(a) * 1.19); }); const fl = flach(platte(kreis(1.32, 180), .12, .028, [kreis(1.0, 140), ...loch])); for (const y of FLANSCH) t(fl, M.elox, y); { const d = leinwand(4096, 170, (c, b, h) => { c.fillStyle = '#10263b'; c.font = '700 104px B612'; c.textBaseline = 'middle'; for (let i = 0; i < 4; i++) c.fillText('N28   6 V  3 W', i * b / 4 + 60, h * .53); }, { farbe: true }); t(drehteil([[1.0335, -.13], [1.0335, .13]], { seg: 180 }), auf(P({ map: d, transparent: true, roughness: .5 }))); } t(drehteil(zu([[1.018, -.16], [1.032, -.16, .006], [1.032, .16, .006], [1.018, .16]]), { seg: 180 }), auf(P({ color: '#fff3e2', roughness: .5 }))); }
+{ const t = teil('Magnetring', -1.1, 1, true); t(drehteil(zu([[.84, -.58], [.92, -.58, .015], [.92, .58, .015], [.84, .58, .015]]), { seg: 160 }), M.joch); const g = flach(platte(rund([[-.078, -.035, .012], [.078, -.035, .012], [.078, .035, .012], [-.078, .035, .012]], true, 4), 1.06, .012)); const m = t(g, M.nickel, 0, 28), f = new THREE.Color(); streue(m, 28, (i, o) => { const a = i / 28 * Math.PI * 2; o.position.set(Math.sin(a) * .8, 0, Math.cos(a) * .8); o.rotation.y = a; }); for (let i = 0; i < 28; i++) m.setColorAt(i, f.set(i % 2 ? '#4a525c' : '#dcd8cc')); }
+for (const [n, weg, s] of [['Klauenblech links', .35, -1], ['Klauenblech rechts', 2.4, 1]]) { const t = teil(n, weg, s < 0 ? 0 : 1, false), um = []; for (let i = 0; i < 14; i++) for (const [d, r] of [[-.11, .60], [-.075, .725], [.075, .725], [.11, .60]]) { const a = (i + (s < 0 ? 0 : .5)) / 14 * Math.PI * 2 + d; um.push([Math.cos(a) * r, Math.sin(a) * r, .02]); } t(flach(platte(rund(um, true, 4), .07, .012, [kreis(.17, 50)])), M.blech, s * .5);
+  const kl = platte(rund([[-.066, 0, .015], [.066, 0, .015], [.042, .92, .03], [-.042, .92, .03]], true, 5), .045, .012); streue(t(kl, M.blech, s * .5, 14), 14, (i, o) => { const a = -(i + (s < 0 ? 0 : .5)) / 14 * Math.PI * 2 + Math.PI / 2; o.position.set(Math.sin(a) * .706, 0, Math.cos(a) * .706); o.rotation.set(0, a, 0); if (s > 0) o.rotateZ(Math.PI); }); }
+{ const t = teil('Spule', 1.4, 0, false); t(drehteil(zu([[.2, -.42], [.62, -.42, .015], [.62, -.36, .015], [.3, -.36], [.3, .36], [.62, .36, .015], [.62, .42, .015], [.2, .42, .01]]), { seg: 120 }), M.spule); const w = new THREE.TorusGeometry(.565, .0245, 14, 150); w.rotateX(Math.PI / 2); streue(t(w, M.kupfer, 0, 15), 15, (i, o) => o.position.y = -.336 + i * .048); const w2 = w.clone(); w2.scale(.965, 1, .965); streue(t(w2, M.kupfer, 0, 14), 14, (i, o) => o.position.y = -.312 + i * .048); }
+{ const t = teil('Achse', 1.4, 0, false), pr = [[0, -2.05], [.1, -2.05, .02], [.125, -2.02]]; for (let i = 0; i < 16; i++) pr.push([.125, -2.01 + i * .045, .004], [.148, -1.99 + i * .045, .006]); pr.push([.15, -1.27, .01], [.19, -1.26, .01], [.19, -.62, .01], [.165, -.6, .01], [.165, .6, .01], [.19, .62, .01], [.19, 1.26, .01], [.15, 1.27, .01]); for (let i = 0; i < 16; i++) pr.push([.148, 1.29 + i * .045, .006], [.125, 1.31 + i * .045, .004]); pr.push([.125, 2.02], [.1, 2.05, .02], [0, 2.05]); t(drehteil(pr, { seg: 90, n: 4 }), M.stahl); }
+{ const t = teil('Seitendeckel', 3.0, 1, true); t(drehteil(zu([[.44, .98], [.93, .98, .02], [.93, .88, .02], [1.03, .88, .01], [1.03, 1.0, .03], [.72, 1.1, .06], [.66, 1.26, .04], [.44, 1.26, .02]]), { seg: 160 }), M.elox); const n = 9, l = flach(platte(kreis(.05, 30), .06, .012)); streue(t(l, M.schraube, 1.03, n), n, (i, o) => { const a = i / n * Math.PI * 2; o.position.set(Math.sin(a) * .85, 0, Math.cos(a) * .85); }); }
+for (const [n, y, weg] of [['Lager links', -1.08, -4.3], ['Lager rechts', 1.14, 3.75]]) { const t = teil(n, weg, 3, false); t(drehteil(zu([[.375, -.12], [.44, -.12, .018], [.44, .12, .018], [.375, .12, .008], [.36, .05, .04], [.36, -.05, .04]]), { seg: 110 }), M.stahl, y); t(drehteil(zu([[.2, -.12, .01], [.262, -.12, .008], [.278, -.05, .04], [.278, .05, .04], [.262, .12, .008], [.2, .12, .01]]), { seg: 90 }), M.stahl, y); streue(t(new THREE.SphereGeometry(.058, 30, 22), M.stahl, y, 10), 10, (i, o) => { const a = i / 10 * Math.PI * 2; o.position.set(Math.sin(a) * .319, 0, Math.cos(a) * .319); }); const k = new THREE.TorusGeometry(.319, .016, 8, 90); k.rotateX(Math.PI / 2); t(k, M.kupfer, y + .035); t(k, M.kupfer, y - .035); }
+{ const t = teil('Kontermutter', -4.85, 4, false), um = Array.from({ length: 6 }, (_, i) => [Math.cos(i / 6 * Math.PI * 2) * .36, Math.sin(i / 6 * Math.PI * 2) * .36, .05]); t(flach(platte(rund(um, true, 8), .16, .025, [kreis(.15, 50)])), M.dreh, -1.42); t(drehteil(zu([[.15, -1.33], [.34, -1.33, .02], [.34, -1.27, .02], [.15, -1.27]]), { seg: 80 }), M.gummi); }
+{ const t = teil('Stecker', 4.3, 4, false); t(drehteil(zu([[.15, 1.32], [.36, 1.32, .03], [.33, 1.56, .05], [.15, 1.56, .02]]), { seg: 90 }), M.gummi); const b = platte(rund([[-.15, 0, .03], [.15, 0, .03], [.15, .46, .06], [-.15, .46, .06]], true, 8), .2, .03); b.rotateX(-Math.PI / 2); const m = t(b, M.gummi, 1.44); m.position.z = -.2;
+  for (const [x, f] of [[-.065, '#f4efe4'], [.065, '#ff6a1f']]) { const k = new THREE.CatmullRomCurve3([V3(x, 1.44, -.62), V3(x, 1.46, -.86), V3(x * 1.2, 1.66, -1.12), V3(x * 1.6, 2.05, -1.2), V3(x * 2.4, 2.7, -1.0), V3(x * 3, 4.4, -.2), V3(x * 3, 7.5, 1.4)]); t(new THREE.TubeGeometry(k, 140, .036, 14), P({ color: f, roughness: .45, clearcoat: .3 })); } }
+// Schnittflächen: dasselbe Profil als ebene Form, schraffiert
+const deckflaeche = (() => { const f = [new THREE.Shape(rund(PROFIL, true)), ...FLANSCH.map(y => new THREE.Shape(rund([[1.0, y - .06], [1.32, y - .06, .028], [1.32, y + .06, .028], [1.0, y + .06]], true))), new THREE.Shape(rund([[.44, .98], [.93, .98], [.93, .88], [1.03, .88], [1.03, 1.0, .03], [.72, 1.1, .06], [.66, 1.26, .04], [.44, 1.26]], true)), new THREE.Shape(rund([[.84, -.58], [.92, -.58], [.92, .58], [.84, .58]], true))]; return new THREE.ShapeGeometry(f); })(), kappen = [0, 1].map(() => { const m = new THREE.Mesh(deckflaeche, M_schnitt); geraet.add(m); return m; });
+
+// ───────── Licht: kühles Studio mit schwarzen Fahnen, damit Metall Zeichnung bekommt ─────────
+szene.environment = studio(renderer, { px: 512, decke: '#5c6b76', wand: '#66767f', hinten: '#a9bcc6', boden: '#8a9aa3', flaechen: [ { ort: [-7, 5, 4], mass: [6, 6], kraft: 6 }, { ort: [7, 4, -5], mass: [1.8, 9], kraft: 7 }, { ort: [10, 2.5, -1.2], mass: [8, 10], kraft: 1.5 }, { ort: [1, 9.5, 0], mass: [9, 3], kraft: 7 }, { ort: [3.4, 1.4, 9], mass: [2, 8], kraft: 1.6 }, { ort: [-1.6, 0, 10], mass: [2.6, 9], kraft: .03 }, { ort: [9, -1, 4], mass: [4, 6], kraft: .03 } ] }).texture;
+const key = new THREE.DirectionalLight('#fff7ee', 1.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 5, bottom: -5, near: 1, far: 30 }); key.position.copy(LICHT).multiplyScalar(1.4); key.shadow.normalBias = .02; key.shadow.radius = 4; szene.add(key); const warm = new THREE.PointLight('#ffb45c', 0, 0, 1.4); warm.position.set(4.5, 2.6, 2.5); szene.add(warm);
+const netz = new THREE.Mesh(new THREE.PlaneGeometry(20, 14), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: null }, k: { value: 1 } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 u; uniform sampler2D t; uniform float k; void main(){ vec2 s=texture2D(t,u).rg; vec2 r=smoothstep(0.,.16,u)*smoothstep(0.,.16,1.-u); gl_FragColor=vec4(.05,.12,.2,(.4*(1.-s.r)+.55*(1.-s.g))*r.x*r.y*k); }' })); netz.rotation.x = -Math.PI / 2; netz.position.y = -2.7; netz.updateMatrixWorld(); szene.add(netz);
+const schatten = new Flaechenschatten(renderer, szene, netz, { mitte: V3(0, 0, 0), radius: 7.5, feld: [0, 0, 1, 1], licht: LICHT, streuung: .16, px: 512 }); netz.material.uniforms.t.value = schatten.ziel.texture;
+
+// ───────── Beschriftung ─────────
+const svgNS = 'http://www.w3.org/2000/svg', SCHILDER = [ // art s: im Schnitt (Ziel als Bildschirmanteil), e: in der Explosion (oben/unten bzw. links/rechts)
+  // k = auf der Schnittkante, f = im Fenster, u = Unterseite
+  ['s', 'Magnetring', '28 Pole, dreht mit', 'k', .8, .25, [.565, .115], [.05, .15]], ['s', 'Spule', '330 Windungen Kupfer', 'f', .6, .2, [.79, .165], [.6, .118]], ['s', 'Klauenbleche', 'führen das Feld', 'f', .73, -.42, [.385, .2], [.05, .63]], ['s', 'Achse', 'steht still', 'f', .15, 1.8, [.85, .72], [.75, .605]], ['s', 'Nabenkörper', 'Aluminium, geschmiedet', 'u', 1.27, .8, [.76, .89], [.42, .665]],
+  ['e', 'Kontermutter', '17 mm', -1.42, .36, 1], ['e', 'Lager', '10 Kugeln, gedichtet', -1.08, .44, -1], ['e', 'Nabenkörper', '32 Speichenlöcher', -.8, 1.32, 1], ['e', 'Magnetring', '28 Pole, Neodym', 0, .92, -1], ['e', 'Klauenblech', '14 Finger, 0,8 mm', -.5, .72, 1], ['e', 'Spule', '330 Windungen Kupfer', 0, .62, -1], ['e', 'Klauenblech', 'greift ins erste', .5, .72, 1], ['e', 'Seitendeckel', 'verschraubt', 1.0, 1.03, -1], ['e', 'Lager', 'Edelstahl, baugleich', 1.14, .44, 1], ['e', 'Stecker', '6 V, verpolsicher', 1.45, .34, -1] ];
+const GEHOERT = ['Kontermutter', 'Lager links', 'Nabenkörper', 'Magnetring', 'Klauenblech links', 'Spule', 'Klauenblech rechts', 'Seitendeckel', 'Lager rechts', 'Stecker']; let eNr = 0;
+const schilder = SCHILDER.map(([art, name, fakt, ...z]) => { const d = document.createElement('div'); d.className = 'schild ' + art; d.innerHTML = `<b>${name}</b>${fakt}`; $('.schilder').append(d); const l = document.createElementNS(svgNS, 'path'), k = document.createElementNS(svgNS, 'circle'); l.setAttribute('pathLength', 1); l.setAttribute('stroke-dasharray', '1 1'); k.setAttribute('r', 3.5); $('svg').append(l, k); return { art, d, l, k, z, i: art === 'e' ? eNr++ : 0, teil: art === 'e' ? TEILE[GEHOERT[eNr - 1]] : null, zu: null }; }); schilder.filter(s => s.art === 's').forEach((s, i) => s.i = i);
+function zeige(s, q, ax, ay, bx, by, knick) { // q 0…1: Punkt, dann Linie, dann Text
+  if (q <= 0) { if (s.zu !== 0) { s.zu = 0; s.d.style.opacity = 0; s.l.style.opacity = s.k.style.opacity = 0; } return; } s.zu = 1; s.l.style.opacity = 1; s.k.style.opacity = klemm(q * 5); s.k.setAttribute('cx', ax); s.k.setAttribute('cy', ay); s.l.setAttribute('d', knick === null ? `M${ax} ${ay}L${bx} ${by}` : `M${ax} ${ay}L${knick} ${by}L${bx} ${by}`); s.l.setAttribute('stroke-dashoffset', 1 - klemm(q * 1.7)); s.d.style.opacity = klemm(q * 3 - 1.7); }
+
+// ───────── Ablauf ─────────
+let B, H, top_ = [], hoch, vh; function mass() { B = innerWidth; H = flaeche.clientHeight; vh = innerHeight; hoch = B / H < .9; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(B, H, false); kamera.aspect = B / H; $('svg').setAttribute('viewBox', `0 0 ${B} ${H}`); top_ = [...document.querySelectorAll('section')].map(s => s.offsetTop); neu = 3; }
+const glatt = x => x * x * x * (x * (x * 6 - 15) + 10), spanne = (y, a, b) => klemm((y - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t, Y = V3(0, 1, 0), a = V3(), v = V3(), w = V3(), q4 = new THREE.Quaternion(); let lauf = 0, rotor = 0, tempo = .5, vorher = 0, neu = 3, zahl = 0, letzteLage = '', vorlauf = -1;
+function bild(t) {
+  requestAnimationFrame(bild); const dt = klemm((t - vorher) / 1000, 0, .05); vorher = t; const soll = scrollY; lauf = ruhig ? soll : Math.abs(soll - lauf) < .3 ? soll : lauf + (soll - lauf) * (1 - Math.exp(-dt * 6));
+  const auf1 = glatt(spanne(lauf, top_[1] - .75 * vh, top_[1] + .15 * vh)), zu1 = glatt(spanne(lauf, top_[2] - .95 * vh, top_[2] - .4 * vh)), schnitt = auf1 * (1 - zu1), exRoh = spanne(lauf, top_[2] - .6 * vh, top_[2] + .55 * vh) * (1 - spanne(lauf, top_[3] - 1.05 * vh, top_[3] - .25 * vh)), ex = glatt(exRoh), nacht = glatt(spanne(lauf, top_[3] - .74 * vh, top_[3] - .3 * vh));
+  // Läufer: dreht frei, rastet für den Schnitt zwischen zwei Speichenlöchern ein, dreht nachts schnell
+  const zielTempo = ruhig ? 0 : schnitt > .001 || ex > .001 ? 0 : .5 + nacht * 4.5; tempo += (zielTempo - tempo) * (1 - Math.exp(-dt * 3)); rotor += tempo * dt; if (schnitt > .001 || ex > .001) { const r = Math.PI * 2 / LOCH, z = Math.round(rotor / r) * r; rotor += (z - rotor) * (1 - Math.exp(-dt * 8)); if (Math.abs(z - rotor) < 1e-4) { rotor = z; tempo = 0; } }
+  const lage = [lauf.toFixed(1), rotor.toFixed(4), B, H].join(); if (lage === letzteLage) { if (neu <= 0) return; neu--; } else { neu = 30; letzteLage = lage; } // ruht alles: nichts rendern
+  // Achsrichtung und Kamera
+  const az = hoch ? mix(mix(.62, .5, schnitt), .3, ex) : mix(mix(.72, .62, schnitt), .5, ex), nei = hoch ? mix(mix(.35, .3, schnitt), 1.36, ex) : mix(mix(.12, .1, schnitt), .33, ex); a.set(Math.cos(az) * Math.cos(nei), Math.sin(nei), Math.sin(az) * Math.cos(nei)); geraet.quaternion.setFromUnitVectors(Y, a);
+  const dq = mix(mix(12.2, 10.6, schnitt), 22.6, ex) * Math.max(1, 1.5 * H / B), dh = mix(mix(16.5, 15.4, schnitt), 36, ex) * Math.max(1, .5 * H / B), d = hoch ? dh : mix(dq, 13, nacht), vx = hoch ? 0 : mix(mix(.34, .2, schnitt), -.035, ex), vy = hoch ? mix(mix(.24, .24, schnitt), -.1, ex) : mix(mix(.08, .0, schnitt), -.13, ex);
+  kamera.position.set(0, d * .2, d * .98); kamera.lookAt(0, 0, 0); kamera.updateProjectionMatrix(); const e = kamera.projectionMatrix.elements; e[8] = -vx; e[9] = -vy; kamera.projectionMatrixInverse.copy(kamera.projectionMatrix).invert(); kamera.updateMatrixWorld();
+  for (const n in TEILE) { const T = TEILE[n], f = glatt(klemm(exRoh * 1.55 - (4 - T.reihe) * .13)); T.g.position.y = (T.weg + .15) * f; if (T.dreht) T.r.rotation.y = rotor; } if (hoch) for (const n in TEILE) TEILE[n].g.position.y *= .98; geraet.updateMatrixWorld();
+  // Schnittfenster zeigt immer zur Kamera
+  const oeffnung = .98 * schnitt; v.set(-.1, .62, .8); v.applyQuaternion(q4.copy(geraet.quaternion).invert()); const c = Math.atan2(v.x, v.z); [1, -1].forEach((s, i) => { const wi = c + s * (oeffnung + Math.PI / 2); w.set(Math.sin(wi), 0, Math.cos(wi)); schnittE[i].normal.copy(w).applyQuaternion(geraet.quaternion); schnittE[i].constant = 0; const k = kappen[i]; k.visible = schnitt > .004; k.rotation.y = c + s * oeffnung - Math.PI / 2; });
+  const innen = mix(.62, 1, ex); for (const m of [M.kupfer, M.blech, M.spule, M.stahl]) m.envMapIntensity = innen; szene.environmentIntensity = mix(1, .42, nacht); key.intensity = mix(1.6, .25, nacht); warm.intensity = nacht * 26; netz.material.uniforms.k.value = 1 - nacht * .3; $nacht.style.opacity = nacht; document.documentElement.classList.toggle('dunkel', nacht > .45);
+  if (!zahl) schatten.schritt(80); else if (lauf !== vorlauf) schatten.bewegt(); vorlauf = lauf; schatten.schritt(klein ? 3 : 6); renderer.setRenderTarget(null); renderer.render(szene, kamera);
+  // Beschriftung: Weltpunkt → Bildschirm
+  const drehe = (x, w) => x.clone().applyAxisAngle(a, w), punkt = p => { p.project(kamera); return [(p.x * .5 + .5) * B, (.5 - p.y * .5) * H]; }, quer = V3(0, 1, 0).addScaledVector(a, -a.y).normalize(), seit = V3(1, 0, 0).addScaledVector(a, -a.x).normalize(), fenster = V3(-.1, .62, .8).addScaledVector(a, -a.dot(V3(-.1, .62, .8))).normalize(), kante = [drehe(fenster, oeffnung), drehe(fenster, -oeffnung)].sort((x, y) => y.y - x.y)[0], unten = quer.clone().multiplyScalar(-1).lerp(fenster, .3).normalize();
+  for (const s of schilder) { if (s.art === 's') { const [wo, r, y, zq, zh] = s.z, q = klemm((schnitt - .5) * 2.9 - s.i * .1), [ax, ay] = punkt(a.clone().multiplyScalar(y).addScaledVector(wo === 'k' ? kante : wo === 'u' ? unten : fenster, r)), [tx, ty] = [(hoch ? zh : zq)[0] * B, (hoch ? zh : zq)[1] * H], rechts = tx > ax; zeige(s, q, ax, ay, rechts ? tx + 150 : tx, ty, rechts ? tx : tx + 150); s.d.style.transform = `translate(${tx}px,${ty + (hoch && ty < ay ? -40 : 7)}px)`; if (hoch) s.l.setAttribute('d', `M${ax} ${ay}L${tx + 8} ${ty}`); }
+    else { const [y, r, ob] = s.z, q = klemm((ex - .5) * 2.6 - Math.abs(s.i - 4.5) * .06), mitte = a.clone().multiplyScalar(y + s.teil.g.position.y); if (hoch) { const [ax, ay] = punkt(mitte.addScaledVector(seit, r * ob * .96)), bx = ob > 0 ? B - 12 : 12; zeige(s, q, ax, ay, bx, ay, null); s.d.style.transform = `translate(${ob > 0 ? B - 116 : 12}px,${ay + 4}px)`; s.d.style.textAlign = ob > 0 ? 'right' : 'left'; } else { const [ax, ay] = punkt(mitte.addScaledVector(quer, r * ob * .96)), L = (s.i % 4 < 2 ? 92 : 62) * H / 900, by = ay - ob * L; zeige(s, q, ax, ay, ax, by, null); s.d.style.transform = `translate(${ob > 0 ? ax - 167 : ax + 9}px,${ob > 0 ? by - 3 : by - 34}px)`; s.d.style.textAlign = ob > 0 ? 'right' : 'left'; } } }
+  INHALT.forEach((d, i) => { if (i < 3) d.style.opacity = klemm(1.1 - (scrollY - top_[i + 1] + vh) / (vh * .32)); });
+  if (++zahl === 2) { flaeche.classList.add('da'); $('.ersatz').classList.add('weg'); }
+}
+const $nacht = $('.nacht'), INHALT = [...document.querySelectorAll('section > div')]; let breite = innerWidth; mass(); lauf = scrollY; addEventListener('resize', () => { if (innerWidth !== breite || !klein) { breite = innerWidth; mass(); } }); requestAnimationFrame(bild);
+</script>
+</body>
+</html>

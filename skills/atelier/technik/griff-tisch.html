@@ -1,0 +1,145 @@
+<!doctype html>
+<!--
+WOFÜR  Herkunft, Zutaten, Handwerk, Über-uns: alles, wo Belege und Teile mehr sagen als ein Zeitstrahl.
+WIRKT, WEIL  die Dinge sich nach Material verhalten: Papier gleitet und bremst, Harte Teile stossen sich an, wer am Rand zieht,
+  dreht mit. Angehobenes wirft seinen Schatten weiter weg, und zwar immer in dieselbe Richtung, egal wie es gedreht ist.
+  Fotos und Zettel haben eine Rückseite. Ein Knopf räumt alles auf: Aus Chaos wird eine lesbare Erzählung.
+NICHT NEHMEN, WENN  der Inhalt schnell gefunden werden muss oder es weniger als 7 gute Dinge gibt.
+STELLSCHRAUBEN  Reibung (frictionAir) Papier 0.10–0.16, hart 0.04–0.08 · ZUG 0.05–0.2 (Gummi zwischen Hand und Ding) ·
+  HUB 14–34 px Schattenweg · Aufräumen 700–1000 ms, Versatz 35–60 ms je Ding · 9–13 Dinge am Schreibtisch, 8–11 am Handy.
+STOLPERFALLEN  Schatten als drop-shadow dreht mit dem Ding mit: eigene Ebene, Versatz um -Winkel zurückdrehen. · Papier darf
+  nicht mit allem kollidieren, sonst kann man nicht stapeln. · Startlage ins HTML/CSS, sonst ist der Tisch ohne JS leer. ·
+  Physik anhalten, wenn alles ruht (Akku). · Grösse ändern: Lagen neu rechnen. · Antippen und Ziehen trennen (6 px, 300 ms). ·
+  Alles muss per Tab, Pfeilen, R und Eingabe gehen.
+HANDY / WENIGER BEWEGUNG  Eigene Lagen und weniger Dinge, touch-action:none nur auf den Dingen. Reduziert: Der Tisch ist gleich
+  aufgeräumt, Greifen geht weiter, Umdrehen ohne Schwung.
+Teile: eigene 3D-Modelle (Blender). Foto: Johannes Plenio, Unsplash. Physik: Matter.js 0.20.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hagebuch Nr. 7 – ein Bleistift, zerlegt</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zilla-slab@5.2.5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zilla-slab@5.2.5/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/reenie-beanie@5.2.5/index.css">
+<style>
+:root{--matte:#1f7a5a;--linie:#d9e89a;--s:1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--matte);color:#f4f3d8;font:500 17px/1.4 "Zilla Slab",Georgia,serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:6px;border-radius:6px}
+/* Schneidematte: Raster, Rand, Masszahlen */
+.matte{position:fixed;inset:0;background:
+ radial-gradient(120% 90% at 18% 0,rgba(255,255,230,.22),transparent 55%),radial-gradient(120% 120% at 100% 100%,rgba(0,28,22,.5),transparent 60%),
+ linear-gradient(rgba(217,232,154,.34) 1.5px,transparent 1.5px) 0 0/120px 120px,linear-gradient(90deg,rgba(217,232,154,.34) 1.5px,transparent 1.5px) 0 0/120px 120px,
+ linear-gradient(rgba(217,232,154,.13) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(217,232,154,.13) 1px,transparent 1px) 0 0/24px 24px,var(--matte)}
+.matte svg{position:absolute;inset:0;width:100%;height:100%}
+header{position:fixed;z-index:900;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px clamp(16px,3vw,44px);pointer-events:none}
+header *{pointer-events:auto}.marke{font-weight:700;font-size:23px;line-height:1.05}.marke small{display:block;font-size:16px;font-weight:500}
+.knopf{white-space:nowrap;height:50px;padding:0 24px;border-radius:9px;font-weight:700;font-size:18px;transition:transform .15s,background .2s}.knopf:active{transform:translateY(2px)}
+#raeum{background:#0f4a37;color:#f4f3d8;min-width:166px}#raeum:hover{background:#0b3929}.kaufen{background:#ffc629;color:#1d1a10}.kaufen:hover{background:#ffd75e}
+header>div:last-child{display:flex;gap:10px}
+.titel{position:fixed;left:clamp(16px,3vw,44px);bottom:clamp(22px,4.4vh,44px);z-index:0;pointer-events:none}
+h1{font-weight:700;font-size:clamp(40px,5.7vw,92px);line-height:.94;letter-spacing:-.035em;white-space:nowrap}
+.titel p{margin-top:14px;font-size:19px}
+.band{position:fixed;z-index:899;right:clamp(16px,3vw,44px);bottom:clamp(22px,4.4vh,44px);max-width:min(620px,48vw);display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+.band span{background:linear-gradient(#e23a2a,#c42417 60%,#ad1c10);color:#fff;font:700 19px/1 ui-monospace,Menlo,monospace;padding:9px 13px 10px;text-shadow:0 1px 0 rgba(90,0,0,.8),0 0 5px rgba(255,255,255,.65);box-shadow:0 2px 3px rgba(0,0,0,.4);clip-path:inset(0 0 0 0);animation:druck .5s steps(22) backwards}
+@keyframes druck{from{clip-path:inset(0 100% 0 0)}}
+#tisch{position:fixed;inset:0;z-index:1}
+.ding{position:absolute;left:0;top:0;width:calc(var(--b)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px);margin:calc(var(--h)*var(--s)*-.5px) 0 0 calc(var(--b)*var(--s)*-.5px);transform:translate3d(calc(var(--x)*1vw),calc(var(--y)*1vh),0) rotate(calc(var(--w)*1deg));will-change:transform;touch-action:none;cursor:grab;perspective:900px}
+.ding.fest{cursor:grabbing}
+.schatten{position:absolute;inset:0;transform:translate(6px,9px);will-change:transform;pointer-events:none}
+.schatten img,.koerper>img{width:100%;height:100%;display:block;pointer-events:none}
+.schatten img{filter:brightness(0) blur(5px);opacity:.5}.papier .schatten i{position:absolute;inset:2px;background:#00130d;filter:blur(7px);opacity:.5}
+.koerper{position:absolute;inset:0;will-change:transform;transform-style:preserve-3d}
+.seite{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#20221f}
+.rueck{transform:rotateY(180deg);background:#f1efe6;padding:9%;font:calc(27px*var(--s)) /.98 "Reenie Beanie",cursive;color:#22337a}
+.foto .vorn{background:#fbfaf5;padding:4.4%}.foto .vorn img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.schein .vorn{background:repeating-linear-gradient(transparent 0 calc(23px*var(--s)),rgba(40,80,150,.28) calc(23px*var(--s)) calc(24px*var(--s))) 0 calc(72px*var(--s)),#fdf3a7;padding:8%;font-size:calc(15px*var(--s));line-height:calc(24px*var(--s))}
+.schein .vorn b{font-size:calc(23px*var(--s));display:block;margin-bottom:calc(16px*var(--s));letter-spacing:-.02em}.schein .vorn em{font:calc(27px*var(--s))/calc(24px*var(--s)) "Reenie Beanie";color:#22337a}
+.schein .vorn u{position:absolute;right:7%;bottom:8%;transform:rotate(-13deg);border:calc(3px*var(--s)) solid #c42417;color:#c42417;border-radius:6px;padding:2px 9px;font-weight:700;text-decoration:none;mix-blend-mode:multiply;font-size:calc(17px*var(--s))}
+.haerte .vorn{background:#fff;padding:6%;display:grid;grid-template-columns:repeat(4,1fr);gap:5% 5%;font-size:calc(14px*var(--s));line-height:1;font-weight:700}.haerte svg{width:100%;height:74%;display:block;margin-bottom:4%}
+.notiz .vorn{background:linear-gradient(#ffb8cf,#ff9fbf);padding:9% 10%;font:calc(31px*var(--s))/.95 "Reenie Beanie";color:#3b1020}
+.zettel .vorn,.zettel .rueck{background:#c99b63;clip-path:polygon(9% 0,100% 0,100% 100%,9% 100%,0 74%,0 26%)}.zettel .vorn{padding:9% 6% 6% 16%;color:#2a1a08;font-size:calc(16px*var(--s));line-height:1.2}.zettel .vorn b{font-size:calc(36px*var(--s));line-height:.95;display:block;letter-spacing:-.03em}.zettel .vorn:before,.zettel .rueck:before{content:"";position:absolute;left:5.4%;top:50%;width:6%;aspect-ratio:1;margin-top:-3%;border-radius:50%;background:var(--matte);box-shadow:0 0 0 3px #b3834a}
+.legende{position:absolute;font-size:15.5px;line-height:1.25;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;transform:translateX(-50%);color:#fbf7cf}
+.ordnung .legende{opacity:1;transition-delay:.75s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){h1{font-size:min(44px,11.4vw)}.titel p,.nurbreit,.legende{display:none}.marke small{display:none}.marke{font-size:20px}.knopf{height:46px;padding:0 15px;font-size:16px}#raeum{min-width:112px}header{padding:14px 16px}
+ .band{left:16px;right:16px;max-width:none;align-items:flex-start;bottom:122px}.band span{font-size:14px;padding:7px 9px 8px}.titel{bottom:26px}}
+</style></head><body>
+<div class="matte"><svg aria-hidden="true"></svg></div>
+<header><div class="marke">Hagebuch<small>Bleistifte aus Waldkirch</small></div><div><button class="knopf" id="raeum">Aufräumen</button><button class="knopf kaufen" id="kauf">12 Stück, 18 €</button></div></header>
+<div class="titel"><h1>Ein Bleistift,<br>vier Geburtsorte.</h1><p>Schieb, dreh, stapel. Zettel haben eine Rückseite.</p></div>
+<main id="tisch"></main>
+<div class="band" aria-live="polite"><span>NR. 7, ZERLEGT</span></div>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+<script>
+const bild=n=>`<div class="schatten"><img src="medien/griff-ding-${n}.webp" alt=""></div><div class="koerper"><img src="medien/griff-ding-${n}.webp" alt=""></div>`;
+const karte=(v,r)=>`<div class="schatten"><i></i></div><div class="koerper"><div class="seite vorn">${v}</div><div class="seite rueck">${r}</div></div>`;
+const strich=(d)=>`<svg viewBox="0 0 40 34" preserveAspectRatio="none"><path d="M2 30 8 4 10 31 15 3 18 31 22 4 26 31 29 3 33 30 37 5" fill="none" stroke="#26282c" stroke-width="${2+d*3.4}" opacity="${.22+d*.74}" stroke-linejoin="round"/></svg>`;
+// b,h: Masse bei 1440 px · s: Streulage (x%,y%,Grad) · o: Ordnung · hs/ho: Handy · hart: stösst an
+const D=[
+ {id:'schein',k:'papier schein',b:228,h:258,s:[33,33,9],o:[12.4,56],hs:[25,57,-8],ho:[23,68.5],t:['Lieferschein Nr. 0117','Linde, 3,2 Festmeter'],l:'Drei Festmeter Linde',i:karte('<b>Lieferschein</b>Linde, luftgetrocknet<br><em>3,2 Fm, Hotzenwald</em><br>gefällt <em>9. Februar</em><br>trocken seit <em>26 Mon.</em><u>geprüft</u>','Im Februar gefällt, wenn kein Saft steigt. Dann wirft sich das Holz später nicht. Reicht für 41000 Stifte.')},
+ {id:'foto',k:'papier foto',b:256,h:198,s:[15,27,-7],o:[12.4,24],hs:[24,19,-9],ho:[23,17.5],t:['Hotzenwald, 940 m','Hier steht er noch'],l:'Hotzenwald, 940 Meter',i:karte('<img src="medien/griff-tisch-wald.webp" alt="Fichten und Linden im Morgennebel" draggable="false">','Hotzenwald, 5 Uhr 40. Der dritte Baum von links ist inzwischen Nr. 7.')},
+ {id:'haerte',k:'papier haerte',b:262,h:158,s:[60,64,-5],o:[32.5,60],hs:[70,52,7],ho:[72,43.5],t:['Acht Härten','Nr. 7 ist 2B: weich, aber spitz'],l:'Acht Härten, Nr. 7 ist 2B',i:karte(['4H','2H','H','HB','B','2B','4B','6B'].map((n,i)=>`<div>${strich(i/7)}${n}</div>`).join(''),'Mehr Ton = härter. Mehr Graphit = schwärzer. Mehr ist es nicht.')},
+ {id:'notiz',k:'papier notiz nurbreit',b:168,h:168,s:[88,25,8],o:[89.5,30],t:['Ofen 2, Donnerstag','1050 Grad, acht Stunden'],l:'Ofen 2, jeden Donnerstag',i:karte('Ofen 2: 1050 Grad, 8 Std. NICHT öffnen!! Uta','War kurz offen. 900 Minen krumm. Tut mir leid, Jonas')},
+ {id:'zettel',k:'papier zettel',b:226,h:134,s:[86,57,-11],o:[90.6,74],hs:[73,69,9],ho:[72,67.5],t:['Schachtel, 12 Stück','18 Euro, Versand dabei'],l:'Zwölf Stück, 18 Euro',i:karte('<b>Nr. 7</b>Schachtel, 12 Stück<br>18 €, Versand dabei','Reicht ungefähr für 550 km Strich.')},
+ {id:'brett',b:410,h:142,hart:1,s:[59,24,-14],o:[60.5,25],hs:[36,33,-6],ho:[33,33],t:['Lindenbrettchen, 6 Nuten','Zwei davon werden ein Sandwich'],l:'Zwei Brettchen, sechs Nuten, Leim',i:bild('brett')},
+ {id:'graphit',b:186,h:156,hart:1,s:[44,56,24],o:[33.5,22],hs:[83,18,0],ho:[62,17.5],t:['Graphit, Kropfmühl bei Passau','Gemahlen, bis er schwimmt'],l:'Graphit aus Kropfmühl',i:bild('graphit')},
+ {id:'minen',b:336,h:86,hart:1,s:[27,58,-22],o:[33.5,41.5],hs:[72,61,-24],ho:[28,43],t:['Minen, roh','Graphit, Ton und acht Stunden Feuer'],l:'Graphit, Ton, Feuer',i:bild('minen')},
+ {id:'roh',b:410,h:47,hart:1,s:[72,43,31],o:[60.5,42],hs:[36,66,20],ho:[33,50],t:['Probe 31, ohne Lack','So sah er drei Jahre lang aus'],l:'Probe 31, noch ohne Lack',i:bild('roh')},
+ {id:'spitzer',b:142,h:90,hart:1,s:[75,75,-22],o:[66.5,70.5],hs:[85,73,30],ho:[80,52.5],t:['Keilspitzer, Erlangen','Das einzige Teil, das wir zukaufen'],l:'Spitzer aus Erlangen',i:bild('spitzer')},
+ {id:'span',b:150,h:150,hart:0,s:[68.5,80.5,40],o:[77,72],hs:[58,76.5,40],ho:[88,17.5],t:['Der erste Span','Im Ganzen, wenn das Holz gut war'],l:'Der erste Span',i:bild('span')},
+ {id:'stumpf',k:'nurbreit',b:270,h:47,hart:1,s:[92,76,64],o:[52,70.5],t:['4B, nach elf Monaten','Gehört Uta aus der Brennerei'],l:'Nach elf Monaten Uta',i:bild('stumpf')},
+ {id:'stift',b:660,h:53,hart:1,s:[47,44,-9],o:[65,55.5],hs:[54,47,-28],ho:[50,57.5],t:['Nr. 7, fertig','Sieben Schichten Lack, ein Radierer'],l:'Fertig: sieben Schichten Lack, ein Radierer',i:bild('stift')}];
+const ZUG=.11,HUB=26,ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,tisch=document.querySelector('#tisch'),{Engine,Bodies,Body,Composite,Constraint}=Matter;
+let W=innerWidth,H=innerHeight,klein=W<=760,S=1,Z=20,ordnung=false,laeuft=false,vor=0,griff=null,tween=null;
+tisch.innerHTML=D.map(d=>`<div class="ding ${d.k||''}" id="${d.id}" tabindex="0" role="button" aria-label="${d.t.join('. ')}" style="--b:${d.b};--h:${d.h};--x:${(klein&&d.hs||d.s)[0]};--y:${(klein&&d.hs||d.s)[1]};--w:${(klein&&d.hs||d.s)[2]}">${d.i}</div>`).join('');
+const eng=Engine.create({gravity:{x:0,y:0},positionIterations:8});let waende=[];
+D.forEach((d,i)=>{d.e=document.getElementById(d.id);d.sch=d.e.querySelector('.schatten');d.koe=d.e.querySelector('.koerper');d.hub=0;d.hv=0;d.dreh=0;d.dv=0;d.um=0;d.z=i+1;d.e.style.zIndex=d.z;d.karte=/papier/.test(d.k||'');d.leg=document.createElement('p');d.leg.className='legende '+(/nurbreit/.test(d.k||'')?'nurbreit':'');d.leg.textContent=d.l;tisch.append(d.leg)});
+function masse(){W=innerWidth;H=innerHeight;klein=W<=760;S=klein?Math.min(W/390,H/800)*.555:Math.min(1.35,Math.max(.62,Math.min(W/1440,H/860)));document.documentElement.style.setProperty('--s',S);
+ Composite.clear(eng.world,false);const m=300,wand=(x,y,b,h)=>Bodies.rectangle(x,y,b,h,{isStatic:true,collisionFilter:{category:4,mask:3},restitution:.35});
+ Composite.add(eng.world,[wand(W/2,-m/2+8,W*3,m),wand(W/2,H+m/2-8,W*3,m),wand(-m/2+4,H/2,m,H*3),wand(W+m/2-4,H/2,m,H*3)]);
+ for(const d of D){d.aus=klein&&/nurbreit/.test(d.k||'');d.e.style.display=d.aus?'none':'';if(d.aus)continue;const alt=d.k0,x=alt?alt.position.x/d.W*W:0,y=alt?alt.position.y/d.H*H:0,a=alt?alt.angle:0;d.W=W;d.H=H;
+  d.k0=Bodies.rectangle(x,y,d.b*S*(d.id==='graphit'?.82:.97),d.h*S*(d.id==='graphit'?.8:d.h<60?.8:.94),{chamfer:{radius:d.h*S*(d.id==='graphit'?.3:.08)},frictionAir:d.hart?.055:.12,friction:.05,restitution:.28,density:d.hart?.004:.0012,collisionFilter:{category:d.hart?1:2,mask:d.hart?5:4}});Body.setAngle(d.k0,a);Composite.add(eng.world,d.k0)}
+ massstab()}
+function massstab(){let t='';for(let x=120,n=5;x<W;x+=120,n+=5)t+=`<text x="${x+5}" y="${H-7}">${n}</text>`;for(let y=120,n=5;y<H;y+=120,n+=5)t+=`<text x="5" y="${y-5}">${n}</text>`;document.querySelector('.matte svg').innerHTML=`<g fill="none" stroke="#d9e89a" stroke-opacity=".3" stroke-width="1.5"><path d="M0 ${H} ${H} 0M120 ${H} L${120+H*.577} 0"/><circle cx="${W-240}" cy="${Math.round(H*.5/120)*120}" r="120"/><circle cx="${W-240}" cy="${Math.round(H*.5/120)*120}" r="240"/></g><g fill="#d9e89a" fill-opacity=".75" font-family="Zilla Slab" font-size="14">${t}</g>`}
+const lage=(d,o)=>o?[...(klein?d.ho:d.o),0]:(klein?d.hs:d.s);
+function setz(d,x,y,a){Body.setPosition(d.k0,{x,y});Body.setAngle(d.k0,a);Body.setVelocity(d.k0,{x:0,y:0});Body.setAngularVelocity(d.k0,0)}
+/* Gemeinsame Fahrt aller Dinge an neue Lagen; unterwegs keine Zusammenstösse */
+function fahre(ziele,dauer,versatz,ende){const da=D.filter(d=>!d.aus);tween={t0:performance.now(),dauer,versatz,ende,teile:da.map((d,i)=>{const a=d.k0.angle,z=ziele(d);d.k0.collisionFilter.mask=0;const za=z.a+Math.round((a-z.a)/(2*Math.PI))*2*Math.PI;return{d,i,x:d.k0.position.x,y:d.k0.position.y,a,zx:z.x,zy:z.y,za}})};wach()}
+const weich=u=>1-Math.pow(1-u,4);
+function raeume(o){ordnung=o;tisch.classList.toggle('ordnung',o);document.querySelector('#raeum').textContent=o?'Ausschütten':'Aufräumen';sag(o?['Von links oben nach rechts unten','Wald, Feuer, Leim, Lack']:['Und nochmal','Fang irgendwo an']);
+ for(const d of D)if(!d.aus){const l=lage(d,1);d.leg.style.cssText=`left:${l[0]/100*W}px;top:${l[1]/100*H+d.h*S/2+10}px;width:${Math.max(180,d.b*S+20)}px`;if(d.um%2)wende(d)}
+ fahre(d=>{const l=lage(d,o),z=o?0:1;return{x:l[0]/100*W+z*(Math.random()-.5)*W*.05,y:l[1]/100*H+z*(Math.random()-.5)*H*.05,a:(l[2]+z*(Math.random()-.5)*26)*Math.PI/180}},ruhig?1:860,ruhig?0:44)}
+function sag(t){document.querySelector('.band').innerHTML=t.map((x,i)=>`<span style="animation-delay:${i*.22}s">${x.toUpperCase()}</span>`).join('')}
+function wende(d){d.um++;d.hv+=9;wach()}
+function takt(t){const dt=Math.min(.034,(t-vor)/1000||.016);vor=t;let still=!griff&&!tween;
+ if(tween){let fertig=true;for(const p of tween.teile){const u=Math.min(1,Math.max(0,(t-tween.t0-p.i*tween.versatz)/tween.dauer)),e=weich(u);if(u<1)fertig=false;setz(p.d,p.x+(p.zx-p.x)*e,p.y+(p.zy-p.y)*e,p.a+(p.za-p.a)*weich(Math.min(1,u*1.12)));p.d.soll=u>0&&u<.62?.75:0}if(fertig){const f=tween.ende;for(const p of tween.teile){p.d.k0.collisionFilter.mask=p.d.hart?5:4;p.d.soll=0}tween=null;f&&f()}}
+ else{Engine.update(eng,1000/60)}
+ for(const d of D){if(d.aus)continue;const b=d.k0,soll=griff&&griff.d===d?1:(d.soll||0);d.hv+=((soll-d.hub)*210-d.hv*(soll?20:17))*dt;d.hub+=d.hv*dt;const h=Math.max(0,d.hub);d.dv+=((d.um*180-d.dreh)*90-d.dv*(ruhig?40:13.5))*dt;d.dreh+=d.dv*dt;if(ruhig){d.dreh=d.um*180;d.dv=0}
+  if(b.speed>14)Body.setVelocity(b,{x:b.velocity.x*14/b.speed,y:b.velocity.y*14/b.speed});
+  const a=b.angle,sx=(5+h*HUB)*S,sy=(8+h*HUB*1.5)*S,c=Math.cos(a),s=Math.sin(a),k=Math.abs(Math.sin(d.dreh*Math.PI/180));
+  d.e.style.transform=`translate3d(${b.position.x}px,${b.position.y}px,0) rotate(${a}rad)`;
+  d.sch.style.transform=`translate3d(${sx*c+sy*s}px,${-sx*s+sy*c}px,0) scale(${(1+h*.03)*Math.max(.12,Math.abs(Math.cos(d.dreh*Math.PI/180)))},${1+h*.03})`;d.sch.style.opacity=1-h*.38;
+  d.koe.style.transform=`translate3d(${(-sx*c-sy*s)*h*.16}px,${(sx*s-sy*c)*h*.16}px,0) scale(${1+h*.045+k*.06})`+(d.karte?` rotateY(${d.dreh}deg)`:'');
+  if(b.speed>.03||b.angularSpeed>.0004||Math.abs(d.hv)>.01||Math.abs(soll-d.hub)>.004||Math.abs(d.dv)>.4||Math.abs(d.um*180-d.dreh)>.2)still=false}
+ if(still){laeuft=false;return}requestAnimationFrame(takt)}
+function wach(){if(!laeuft){laeuft=true;vor=performance.now();requestAnimationFrame(takt)}}
+const oben=d=>{d.e.style.zIndex=++Z};
+function abbruch(){if(!tween)return;for(const p of tween.teile){p.d.k0.collisionFilter.mask=p.d.hart?5:4;p.d.soll=0}tween=null}
+tisch.addEventListener('pointerdown',e=>{const el=e.target.closest('.ding');if(!el||griff||e.button)return;const d=D.find(x=>x.e===el),b=d.k0;abbruch();el.setPointerCapture(e.pointerId);oben(d);el.classList.add('fest');
+ const c=Math.cos(-b.angle),s=Math.sin(-b.angle),dx=e.clientX-b.position.x,dy=e.clientY-b.position.y;
+ const f=Constraint.create({pointA:{x:e.clientX,y:e.clientY},bodyB:b,pointB:{x:dx,y:dy},length:0,stiffness:ZUG,damping:.12});Composite.add(eng.world,f);b.frictionAir=.16;
+ griff={d,f,id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),weg:0};navigator.userActivation?.hasBeenActive&&navigator.vibrate?.(5);wach()});
+addEventListener('pointermove',e=>{if(!griff||e.pointerId!==griff.id)return;griff.f.pointA={x:e.clientX,y:e.clientY};griff.weg=Math.max(griff.weg,Math.hypot(e.clientX-griff.x,e.clientY-griff.y));if(griff.weg>6&&!griff.gesagt){griff.gesagt=1;sag(griff.d.t);if(ordnung){ordnung=false;tisch.classList.remove('ordnung');document.querySelector('#raeum').textContent='Aufräumen'}}});
+const los=e=>{if(!griff||e.pointerId!==griff.id)return;const g=griff,d=g.d;griff=null;Composite.remove(eng.world,g.f);d.e.classList.remove('fest');d.k0.frictionAir=d.hart?.055:.12;if(g.weg<=6&&performance.now()-g.t<350)tipp(d);wach()};
+addEventListener('pointerup',los);addEventListener('pointercancel',los);
+function tipp(d){sag(d.t);if(d.karte)wende(d);else{d.hv+=7;Body.setAngularVelocity(d.k0,(Math.random()<.5?-1:1)*.045)}wach()}
+tisch.addEventListener('wheel',e=>{const el=e.target.closest('.ding');if(!el)return;const d=D.find(x=>x.e===el);abbruch();Body.setAngularVelocity(d.k0,Math.max(-.12,Math.min(.12,d.k0.angularVelocity+e.deltaY*.0005)));wach()},{passive:true});
+tisch.addEventListener('keydown',e=>{const d=D.find(x=>x.e===e.target);if(!d)return;const r={ArrowLeft:[-7,0],ArrowRight:[7,0],ArrowUp:[0,-7],ArrowDown:[0,7]}[e.key];if(r){e.preventDefault();abbruch();oben(d);Body.setVelocity(d.k0,{x:r[0],y:r[1]});wach()}else if(e.key==='r'||e.key==='R'){Body.setAngularVelocity(d.k0,e.shiftKey?-.08:.08);wach()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();oben(d);tipp(d)}});
+tisch.addEventListener('focusin',e=>{const d=D.find(x=>x.e===e.target);if(d&&e.target.matches(':focus-visible'))sag(d.t)});
+document.querySelector('#raeum').onclick=()=>raeume(!ordnung);
+document.querySelector('#kauf').onclick=e=>{e.target.textContent='Liegt im Korb';const d=D.find(x=>x.id==='zettel');oben(d);tipp(d)};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{abbruch();masse();if(ordnung)raeume(true);wach()},120)});
+masse();for(const d of D)if(!d.aus){const l=lage(d,0);setz(d,l[0]/100*W,l[1]/100*H,l[2]*Math.PI/180)}
+if(ruhig)raeume(true);else{ // Auftritt: alles liegt schon da und rutscht das letzte Stück herein
+ const ziel=new Map(D.filter(d=>!d.aus).map(d=>[d,{x:d.k0.position.x,y:d.k0.position.y,a:d.k0.angle}]));for(const[d,z]of ziel){const dx=z.x-W/2,dy=z.y-H/2,r=Math.hypot(dx,dy)||1;setz(d,z.x+dx/r*W*.22,z.y+dy/r*H*.2,z.a+(Math.random()-.5)*1.4)}fahre(d=>ziel.get(d),980,38)}
+</script></body></html>

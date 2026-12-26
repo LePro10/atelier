@@ -1,0 +1,3529 @@
+{
+ "stand": "2026-12-26",
+ "hinweis": "gross = ab ca. 56 px; lauf in em; breite = font-stretch in %; zeile_umlautfrei = ab hier berühren Unterlängen die Umlautpunkte der Folgezeile nie",
+ "schriften": [
+  {
+   "name": "Switzer",
+   "lager": "Grotesk",
+   "wirkung": "Schweizer Neutralität mit weicheren Kurven, tritt hinter den Inhalt zurück",
+   "fuer": "Industrie, Ausstellung, Portfolio",
+   "nicht": "deutscher Lesetext unter 20 px: Umlautpunkte laufen auf 1x-Schirmen zusammen",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "100–900",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     100,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.98,
+    "lauf": -0.035
+   },
+   "text": {
+    "schrift": "Overused Grotesk",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=switzer@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/HJHZ26OECMTXRH7JXPFC7EVIHDSLT2RA/LJRNLR7WCPF3PY3SZ7B2LHNUTQMFNCHL/4MCJYGQDIOOXHWSIIB2OYNDBEALJSOGN.woff2",
+     "gewicht": "100 900",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/KDSQNRHYYJCWSLSNMQTKJOY7QNC2IBLM/HGYBIGJ4X7DYUETLTGW4BIVO3FCWLJUR/AFY5UJBPUVSDM77Q42DSHPT5JUNR7N4Y.woff2",
+     "gewicht": "100 900",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Switzer\";src:url(\"https://cdn.fontshare.com/wf/HJHZ26OECMTXRH7JXPFC7EVIHDSLT2RA/LJRNLR7WCPF3PY3SZ7B2LHNUTQMFNCHL/4MCJYGQDIOOXHWSIIB2OYNDBEALJSOGN.woff2\") format(\"woff2\");font-weight:100 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.68,
+    "x_hoehe": 0.54,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Overused Grotesk",
+   "lager": "Grotesk",
+   "wirkung": "Helvetica-Klang mit engem, frischem Satz und echter Kursive",
+   "fuer": "Agentur, Produkt, Kultur",
+   "nicht": "Tradition, Gastlichkeit",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "300, 350, 400, 500, 600, 700, 800, 900",
+   "kursiv": true,
+   "achsen": {},
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.94,
+    "lauf": -0.04
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": -0.005
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "tnum"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-300-normal.woff2",
+     "gewicht": "300",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-350-normal.woff2",
+     "gewicht": "350",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-500-normal.woff2",
+     "gewicht": "500",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-600-normal.woff2",
+     "gewicht": "600",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-800-normal.woff2",
+     "gewicht": "800",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-900-normal.woff2",
+     "gewicht": "900",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-300-italic.woff2",
+     "gewicht": "300",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-350-italic.woff2",
+     "gewicht": "350",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-400-italic.woff2",
+     "gewicht": "400",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-500-italic.woff2",
+     "gewicht": "500",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-600-italic.woff2",
+     "gewicht": "600",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-700-italic.woff2",
+     "gewicht": "700",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-800-italic.woff2",
+     "gewicht": "800",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-900-italic.woff2",
+     "gewicht": "900",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Overused Grotesk\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}\n@font-face{font-family:\"Overused Grotesk\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/overused-grotesk@6.0.0/latin-600-normal.woff2\") format(\"woff2\");font-weight:600;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.65,
+    "x_hoehe": 0.5,
+    "zeile_umlautfrei": 1.03
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Familjen Grotesk",
+   "lager": "Grotesk",
+   "wirkung": "leicht eckige Schultern und einstöckiges a, nordisch und eigen",
+   "fuer": "Möbel, Bildung, Lokalmarke",
+   "nicht": "juristische Strenge",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     400,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.98,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 413,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/familjen-grotesk:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "400 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/familjen-grotesk:vf@6.0.0/latin-wght-italic.woff2",
+     "gewicht": "400 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Familjen Grotesk\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/familjen-grotesk:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:400 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.65,
+    "x_hoehe": 0.5,
+    "zeile_umlautfrei": 1.02
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Apfel Grotezk",
+   "lager": "Grotesk",
+   "wirkung": "magere Kreise, ß mit Unterlänge, wirkt wie Ausstellungsgrafik",
+   "fuer": "Kultur, Architektur, Mode",
+   "nicht": "Dashboards, kleine Interfaces",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400, 500, 700, 900",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 0.98,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/apfel-grotezk@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/apfel-grotezk@6.0.0/latin-500-normal.woff2",
+     "gewicht": "500",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/apfel-grotezk@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/apfel-grotezk@6.0.0/latin-900-normal.woff2",
+     "gewicht": "900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Apfel Grotezk\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/apfel-grotezk@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.65,
+    "x_hoehe": 0.5,
+    "zeile_umlautfrei": 1.04
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Ronzino",
+   "lager": "Grotesk",
+   "wirkung": "sachliche Frühgrotesk mit kleinen Unregelmässigkeiten, hat Kursive",
+   "fuer": "Architektur, Galerie, Handwerk",
+   "nicht": "Kinder, Party",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400, 500, 700",
+   "kursiv": true,
+   "achsen": {},
+   "gross": {
+    "gewicht": 500,
+    "zeile": 1,
+    "lauf": -0.035
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "tnum"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-500-normal.woff2",
+     "gewicht": "500",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-400-italic.woff2",
+     "gewicht": "400",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-500-italic.woff2",
+     "gewicht": "500",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-700-italic.woff2",
+     "gewicht": "700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Ronzino\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}\n@font-face{font-family:\"Ronzino\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/ronzino@6.0.0/latin-500-normal.woff2\") format(\"woff2\");font-weight:500;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.54,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Special Gothic",
+   "lager": "Grotesk",
+   "wirkung": "amerikanische Zeitungs-Gothic, per Breitenachse von eng bis breit",
+   "fuer": "Redaktion, Sport, Dashboards",
+   "nicht": "Romantik, Luxus",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400–700",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     400,
+     700
+    ],
+    "wdth": [
+     75,
+     125
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.94,
+    "lauf": -0.02,
+    "breite": 75
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.48,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 664,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/special-gothic:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "400 700",
+     "stil": "normal",
+     "breite": "75% 125%"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Special Gothic\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/special-gothic:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:400 700;font-style:normal;font-stretch:75% 125%;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.71,
+    "x_hoehe": 0.51,
+    "zeile_umlautfrei": 1.08
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Mozilla Headline",
+   "lager": "Grotesk",
+   "wirkung": "Grotesk mit Serifen an einzelnen Buchstaben: technisch und menschlich",
+   "fuer": "Netzpolitik, Bildung, Software",
+   "nicht": "Luxus, klassische Gastronomie",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "200–700",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     200,
+     700
+    ],
+    "wdth": [
+     75,
+     125
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.98,
+    "lauf": -0.025
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 1113,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/mozilla-headline:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "200 700",
+     "stil": "normal",
+     "breite": "75% 125%"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Mozilla Headline\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/mozilla-headline:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:200 700;font-style:normal;font-stretch:75% 125%;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.53,
+    "zeile_umlautfrei": 0.98
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Faculty Glyphic",
+   "lager": "Grotesk",
+   "wirkung": "wie in Stein gehauen, Strichenden laufen flach aus",
+   "fuer": "Hochschule, Kosmetik, stiller Luxus",
+   "nicht": "Dashboards, fette Kampagnen (nur ein Gewicht)",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.07,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 1166,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/faculty-glyphic@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Faculty Glyphic\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/faculty-glyphic@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.78,
+    "x_hoehe": 0.55,
+    "zeile_umlautfrei": 1.29
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Darker Grotesque",
+   "lager": "Grotesk",
+   "wirkung": "fett sehr dicht und plakativ, x-Höhe klein, gross setzen",
+   "fuer": "Musik, Mode, Kampagne",
+   "nicht": "Fliesstext unter 20 px",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "300–900",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     300,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 800,
+    "zeile": 0.8,
+    "lauf": -0.035
+   },
+   "text": {
+    "gewicht": 500,
+    "zeile": 1.25,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 612,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/darker-grotesque:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "300 900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Darker Grotesque\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/darker-grotesque:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:300 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.56,
+    "x_hoehe": 0.41,
+    "zeile_umlautfrei": 0.94
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Special Gothic Expanded One",
+   "lager": "Breit",
+   "wirkung": "breit, schwer, selbstsicher wie ein LKW-Schriftzug",
+   "fuer": "Kampagne, Motorsport, Baufirma",
+   "nicht": "lange deutsche Komposita, Zartes",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 0.94,
+    "lauf": -0.025
+   },
+   "text": {
+    "schrift": "Special Gothic",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 642,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/special-gothic-expanded-one@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Special Gothic Expanded One\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/special-gothic-expanded-one@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.71,
+    "x_hoehe": 0.51,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Zalando Sans Expanded",
+   "lager": "Breit",
+   "wirkung": "breite, saubere Grotesk ohne Science-Fiction-Beigeschmack",
+   "fuer": "Handel, Finanz-App, Mode",
+   "nicht": "schmale Spalten",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "200–900",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     200,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.96,
+    "lauf": -0.035
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 522,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/zalando-sans-expanded:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "200 900",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/zalando-sans-expanded:vf@6.0.0/latin-wght-italic.woff2",
+     "gewicht": "200 900",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Zalando Sans Expanded\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/zalando-sans-expanded:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:200 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.71,
+    "x_hoehe": 0.51,
+    "zeile_umlautfrei": 1.14
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Sporting Grotesque",
+   "lager": "Breit",
+   "wirkung": "breite Groteske mit schrulligen Details an a, k und &",
+   "fuer": "Mode, Kunst, Magazin",
+   "nicht": "Behörden, lange Texte",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400, 700",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.05,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "lnum",
+    "onum"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/sporting-grotesque@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/sporting-grotesque@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Sporting Grotesque\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/sporting-grotesque@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}\n@font-face{font-family:\"Sporting Grotesque\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/sporting-grotesque@6.0.0/latin-700-normal.woff2\") format(\"woff2\");font-weight:700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.78,
+    "x_hoehe": 0.56,
+    "zeile_umlautfrei": 1.26
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Dela Gothic One",
+   "lager": "Breit",
+   "wirkung": "japanisches Plakat-Schwarz mit Pinselschwung",
+   "fuer": "Ramen, Spiele, Musik",
+   "nicht": "stille Marken, Text",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.08,
+    "lauf": -0.015
+   },
+   "text": {
+    "schrift": "Zen Maru Gothic",
+    "gewicht": 500,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 239,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/dela-gothic-one@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Dela Gothic One\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/dela-gothic-one@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.73,
+    "x_hoehe": 0.55,
+    "zeile_umlautfrei": 1.19
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Tanker",
+   "lager": "Eng",
+   "wirkung": "versale Plakatschrift, dicht wie ein Frachtcontainer",
+   "fuer": "Getränk, Festival, Streetfood",
+   "nicht": "Zartes, Lesetext",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.05,
+    "lauf": -0.005
+   },
+   "text": {
+    "schrift": "Pilcrow Rounded",
+    "gewicht": 500,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/ATKS7EHYU4PKFTXRA4UFAHPY7XS75QMY/OYTCFLQCR7FVKK7FIO7TCJPY4YG22I3S/GKSURDSYOFIC3Y6F5SMWSENDSAB2YMKC.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Tanker\";src:url(\"https://cdn.fontshare.com/wf/ATKS7EHYU4PKFTXRA4UFAHPY7XS75QMY/OYTCFLQCR7FVKK7FIO7TCJPY4YG22I3S/GKSURDSYOFIC3Y6F5SMWSENDSAB2YMKC.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.75,
+    "x_hoehe": 0.75,
+    "zeile_umlautfrei": 1.05
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Big Shoulders",
+   "lager": "Eng",
+   "wirkung": "Chicagoer Industrie, gerade Flanken",
+   "fuer": "Velo, Werkstatt, Sportdaten",
+   "nicht": "Wellness, Luxus",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "100–900",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     100,
+     900
+    ],
+    "opsz": [
+     10,
+     72
+    ]
+   },
+   "gross": {
+    "gewicht": 800,
+    "zeile": 1.03,
+    "lauf": -0.015
+   },
+   "text": {
+    "schrift": "DINish",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 497,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/big-shoulders:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "100 900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Big Shoulders\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/big-shoulders:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:100 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.8,
+    "x_hoehe": 0.6,
+    "zeile_umlautfrei": 1.16
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "League Gothic",
+   "lager": "Eng",
+   "wirkung": "klassische Zeitungsschlagzeile, Breite stufenlos",
+   "fuer": "Sport, Nachrichten, Film",
+   "nicht": "Kinder, Pflege",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {
+    "wdth": [
+     75,
+     100
+    ]
+   },
+   "gross": {
+    "gewicht": 400,
+    "zeile": 0.94,
+    "lauf": 0
+   },
+   "text": {
+    "schrift": "Special Gothic",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [],
+   "rang_google": 337,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/league-gothic:vf@5.3.1/latin-standard-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal",
+     "breite": "75% 100%"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"League Gothic\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/league-gothic:vf@5.3.1/latin-standard-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-stretch:75% 100%;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.73,
+    "x_hoehe": 0.55,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Sofia Sans Extra Condensed",
+   "lager": "Eng",
+   "wirkung": "freundlicher als andere Schmale, liest auch in langen Titeln",
+   "fuer": "Verkehr, Event, Preisschild",
+   "nicht": "Luxus",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "1–1000",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     1,
+     1000
+    ]
+   },
+   "gross": {
+    "gewicht": 800,
+    "zeile": 0.89,
+    "lauf": -0.01
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 375,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/sofia-sans-extra-condensed:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "1 1000",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/sofia-sans-extra-condensed:vf@6.0.0/latin-wght-italic.woff2",
+     "gewicht": "1 1000",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Sofia Sans Extra Condensed\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/sofia-sans-extra-condensed:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:1 1000;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.66,
+    "x_hoehe": 0.49,
+    "zeile_umlautfrei": 1.04
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Cossette Titre",
+   "lager": "Eng",
+   "wirkung": "schwere enge Werbe-Grotesk mit senkrechten Schnitten",
+   "fuer": "Kampagne, Museum, Magazin",
+   "nicht": "Feines, kleine Grade",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400, 700",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.01,
+    "lauf": -0.03
+   },
+   "text": {
+    "schrift": "Overused Grotesk",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "tnum"
+   ],
+   "rang_google": 1628,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/cossette-titre@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/cossette-titre@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Cossette Titre\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/cossette-titre@6.0.0/latin-700-normal.woff2\") format(\"woff2\");font-weight:700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.8,
+    "x_hoehe": 0.6,
+    "zeile_umlautfrei": 1.12
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Chillax",
+   "lager": "Gerundet",
+   "wirkung": "geometrisch offen, runde Ecken ohne Babyton",
+   "fuer": "Wellness-App, Eisdiele, Reisen",
+   "nicht": "Recht, Industrie",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "200–700",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     200,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.99,
+    "lauf": -0.025
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt",
+    "ss01",
+    "ss02"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=chillax@1&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/ZYDQ23QUC5RIWZP2XNQDB6EQIKJAJRWI/OQWULF7QT4HTMBH6W3XY6DESOSZLWT3L/7L7IIHAKMJC3Z2MTNHMMKSRMMTKZN4OJ.woff2",
+     "gewicht": "200 700",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Chillax\";src:url(\"https://cdn.fontshare.com/wf/ZYDQ23QUC5RIWZP2XNQDB6EQIKJAJRWI/OQWULF7QT4HTMBH6W3XY6DESOSZLWT3L/7L7IIHAKMJC3Z2MTNHMMKSRMMTKZN4OJ.woff2\") format(\"woff2\");font-weight:200 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.67,
+    "x_hoehe": 0.5,
+    "zeile_umlautfrei": 1.16
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Pally",
+   "lager": "Gerundet",
+   "wirkung": "weich und kräftig, einstöckiges a, fröhlich ohne Comic",
+   "fuer": "Kinder, Spielzeug, Tierarzt",
+   "nicht": "Finanzen, Luxus",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "400–700",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     400,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.96,
+    "lauf": -0.025
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=pally@1&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/VPAWN3GT4VFQHSY4UNTQ2DN7MTCY4SY6/BWT7ZBMMCUWVMKW5JKBRY5QM7DSRRLK7/NMGCE7TXWYRSZ7JKOU2SJCHUPXNFUZHL.woff2",
+     "gewicht": "400 700",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Pally\";src:url(\"https://cdn.fontshare.com/wf/VPAWN3GT4VFQHSY4UNTQ2DN7MTCY4SY6/BWT7ZBMMCUWVMKW5JKBRY5QM7DSRRLK7/NMGCE7TXWYRSZ7JKOU2SJCHUPXNFUZHL.woff2\") format(\"woff2\");font-weight:400 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.54,
+    "zeile_umlautfrei": 1.14
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Pilcrow Rounded",
+   "lager": "Gerundet",
+   "wirkung": "schmal, kreidig weich, wie Schablonen aus der Werkstatt",
+   "fuer": "Getränk, Velo, Café",
+   "nicht": "Klassik, Recht",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "400–900",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     400,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.98,
+    "lauf": -0.02
+   },
+   "text": {
+    "gewicht": 500,
+    "zeile": 1.45,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "case",
+    "frac",
+    "salt",
+    "ss01",
+    "ss02",
+    "ss03",
+    "ss04"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=pilcrow-rounded@1&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/6BPKZQONSPZRUGAYFK3OXMIMXAA6ECYA/46XRW624YURY7J4KLTCHCI2RRW425Z5X/7CQ4CLZVQJ65VIHM7WRCJLHHONFNVPQE.woff2",
+     "gewicht": "400 900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Pilcrow Rounded\";src:url(\"https://cdn.fontshare.com/wf/6BPKZQONSPZRUGAYFK3OXMIMXAA6ECYA/46XRW624YURY7J4KLTCHCI2RRW425Z5X/7CQ4CLZVQJ65VIHM7WRCJLHHONFNVPQE.woff2\") format(\"woff2\");font-weight:400 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.67,
+    "x_hoehe": 0.53,
+    "zeile_umlautfrei": 1
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Zen Maru Gothic",
+   "lager": "Gerundet",
+   "wirkung": "ruhige japanische Rundgotik, sanft und erwachsen",
+   "fuer": "Praxis, Tee, Papeterie",
+   "nicht": "Lautes",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "300, 400, 500, 700, 900",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.06,
+    "lauf": -0.02
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.65,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 178,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@6.0.0/latin-300-normal.woff2",
+     "gewicht": "300",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@6.0.0/latin-500-normal.woff2",
+     "gewicht": "500",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@6.0.0/latin-900-normal.woff2",
+     "gewicht": "900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Zen Maru Gothic\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}\n@font-face{font-family:\"Zen Maru Gothic\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/zen-maru-gothic@6.0.0/latin-700-normal.woff2\") format(\"woff2\");font-weight:700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.48,
+    "zeile_umlautfrei": 1.09
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Stack Sans Notch",
+   "lager": "Technisch",
+   "wirkung": "Grotesk mit gekerbten Innenwinkeln, sieht nach Fräsung aus",
+   "fuer": "Hardware, Robotik, Energie",
+   "nicht": "Gastlichkeit, Tradition",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "200–700",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     200,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.98,
+    "lauf": -0.03
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 1222,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/stack-sans-notch:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "200 700",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Stack Sans Notch\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/stack-sans-notch:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:200 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.56,
+    "zeile_umlautfrei": 1.13
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Science Gothic",
+   "lager": "Technisch",
+   "wirkung": "Bank Gothic mit Minuskeln, Achsen für Breite und Gewicht",
+   "fuer": "Synthesizer, Raumfahrt, Labor",
+   "nicht": "Warmes, Kulinarik",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "100–900",
+   "kursiv": false,
+   "achsen": {
+    "slnt": [
+     -10,
+     0
+    ],
+    "wdth": [
+     50,
+     200
+    ],
+    "wght": [
+     100,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.98,
+    "lauf": -0.015,
+    "breite": 125
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 722,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/science-gothic:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "100 900",
+     "stil": "normal",
+     "breite": "50% 200%"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Science Gothic\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/science-gothic:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:100 900;font-style:normal;font-stretch:50% 200%;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.51,
+    "zeile_umlautfrei": 1.13
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "DINish",
+   "lager": "Technisch",
+   "wirkung": "DIN-Norm: Schild, Zeichnung, Typenplakette",
+   "fuer": "Industrie, Velo, Logistik",
+   "nicht": "Mode, Poesie",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "300–900",
+   "kursiv": false,
+   "achsen": {
+    "wdth": [
+     75,
+     125
+    ],
+    "slnt": [
+     -12,
+     0
+    ],
+    "wght": [
+     300,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.96,
+    "lauf": -0.025
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "tnum"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/dinish:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "300 900",
+     "stil": "normal",
+     "breite": "75% 125%"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"DINish\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/dinish:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:300 900;font-style:normal;font-stretch:75% 125%;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.52,
+    "zeile_umlautfrei": 1.04
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Gambetta",
+   "lager": "Antiqua klassisch",
+   "wirkung": "warme Buchantiqua mit spitzen Tropfen, trägt Titel und Text",
+   "fuer": "Kanzlei, Verlag, Weingut",
+   "nicht": "Technik, Kinder",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "300–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     300,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 500,
+    "zeile": 1,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "case",
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=gambetta@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/KF6223JOZFTD7NR7IMVECSOT3R43BE2B/TQPO7YGAI6O7DJGTUUZNDSZCZ45HM7AA/5ZRASRUCHEY46ZB6T6A2OKXSW5JB4C5M.woff2",
+     "gewicht": "300 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/PMNFESIVGZWELXBWOE4KEOW2HBZUTWQK/IPHBCP7PJIACKJKIVZ6R55WWL3JC7SGF/ZMIMUE36RZIMFJ34AVWZRQQEWM54OFWG.woff2",
+     "gewicht": "300 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Gambetta\";src:url(\"https://cdn.fontshare.com/wf/KF6223JOZFTD7NR7IMVECSOT3R43BE2B/TQPO7YGAI6O7DJGTUUZNDSZCZ45HM7AA/5ZRASRUCHEY46ZB6T6A2OKXSW5JB4C5M.woff2\") format(\"woff2\");font-weight:300 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.68,
+    "x_hoehe": 0.45,
+    "zeile_umlautfrei": 1.07
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Sentient",
+   "lager": "Antiqua klassisch",
+   "wirkung": "breite, ruhige Lesegrade, mager gross besonders schön",
+   "fuer": "Praxis, Stiftung, Essay",
+   "nicht": "Lautes, enge Spalten",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "200–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     200,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 300,
+    "zeile": 1,
+    "lauf": -0.04
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": -0.005
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "case",
+    "dlig",
+    "frac",
+    "lnum",
+    "onum",
+    "salt",
+    "ss01",
+    "ss02"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=sentient@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/NY2ZL3ZVCWEGOL6C3UVCNGYW5UU4EWVZ/E62VQS3OCYTBL5HEKIEGN3RTBX7KFK6F/NZPIPWPM74OTNMX6CKNACLBKCGJLJEBU.woff2",
+     "gewicht": "200 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/NX7NNT2RFBKC4E3YONV5GVZSXNHXNBGR/TWKNDFJUVBI2VY3NA2ECZKQB2A6HC7SM/6OP3OPKYYSIBJGHTOO5N77NQJC6ZBAAM.woff2",
+     "gewicht": "200 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Sentient\";src:url(\"https://cdn.fontshare.com/wf/NY2ZL3ZVCWEGOL6C3UVCNGYW5UU4EWVZ/E62VQS3OCYTBL5HEKIEGN3RTBX7KFK6F/NZPIPWPM74OTNMX6CKNACLBKCGJLJEBU.woff2\") format(\"woff2\");font-weight:200 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.5,
+    "zeile_umlautfrei": 1.13
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Erode",
+   "lager": "Antiqua klassisch",
+   "wirkung": "kantig geschnittene Antiqua mit rauem Charme",
+   "fuer": "Gastronomie, Reise, Reportage",
+   "nicht": "Software-Oberfläche",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "300–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     300,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 500,
+    "zeile": 0.98,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=erode@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/YVHXIVYMTHSZF6EW66XL7QNUAFEYQBX5/CCRUQ7ASHMKXJT5SBSL4ST3ZADAZ2CZL/MOKCGU3EKYHOXP3Y5X7XQ2BPG4HCMF66.woff2",
+     "gewicht": "300 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/4GDBXYSCBGNURX6OPUJE2EMBI6UDBLJZ/JC4NOSNPXLCVFO3PNRMEM2Q66I7UUFKD/OCJ3WFMT5PZOL4G7ERGYK77EYKDLSNTR.woff2",
+     "gewicht": "300 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Erode\";src:url(\"https://cdn.fontshare.com/wf/YVHXIVYMTHSZF6EW66XL7QNUAFEYQBX5/CCRUQ7ASHMKXJT5SBSL4ST3ZADAZ2CZL/MOKCGU3EKYHOXP3Y5X7XQ2BPG4HCMF66.woff2\") format(\"woff2\");font-weight:300 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.6,
+    "x_hoehe": 0.45,
+    "zeile_umlautfrei": 0.99
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Newsreader",
+   "lager": "Antiqua klassisch",
+   "wirkung": "Zeitungsantiqua mit optischen Grössen, Kursive stark",
+   "fuer": "Magazin, Lesetext, Archiv",
+   "nicht": "als alleinige Pointe (viel gesehen)",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "200–800",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     200,
+     800
+    ],
+    "opsz": [
+     6,
+     72
+    ]
+   },
+   "gross": {
+    "gewicht": 400,
+    "zeile": 0.98,
+    "lauf": -0.035
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 93,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/newsreader:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "200 800",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/newsreader:vf@6.0.0/latin-standard-italic.woff2",
+     "gewicht": "200 800",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Newsreader\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/newsreader:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:200 800;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.71,
+    "x_hoehe": 0.51,
+    "zeile_umlautfrei": 1.14
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Young Serif",
+   "lager": "Antiqua klassisch",
+   "wirkung": "schwere, gemütliche Mediäval, nur ein Gewicht",
+   "fuer": "Bäckerei, Hofladen, Kinderbuch",
+   "nicht": "Technik, feiner Luxus",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.02,
+    "lauf": -0.025
+   },
+   "text": {
+    "schrift": "Bespoke Slab",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 409,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/young-serif@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Young Serif\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/young-serif@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.75,
+    "x_hoehe": 0.5,
+    "zeile_umlautfrei": 1.21
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Cooper*",
+   "lager": "Antiqua klassisch",
+   "wirkung": "der freie Cooper: mager wie Buchdruck, fett wie 1972",
+   "fuer": "Handwerk, Café, Schallplatten",
+   "nicht": "Behörden, Technik",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400–900",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     400,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 500,
+    "zeile": 0.98,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": "„"
+   },
+   "merkmale": [],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/cooper:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "400 900",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/cooper:vf@6.0.0/latin-wght-italic.woff2",
+     "gewicht": "400 900",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Cooper*\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/cooper:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:400 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.71,
+    "x_hoehe": 0.44,
+    "zeile_umlautfrei": 1.09
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Libre Caslon Condensed",
+   "lager": "Antiqua klassisch",
+   "wirkung": "schmale Caslon, klingt nach Zeitschrift statt nach Didot",
+   "fuer": "Magazin, Auktionshaus, Hotel",
+   "nicht": "Interface, kleine Grade",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     400,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.08,
+    "lauf": -0.03
+   },
+   "text": {
+    "schrift": "Newsreader",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 1256,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/libre-caslon-condensed:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "400 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/libre-caslon-condensed:vf@6.0.0/latin-wght-italic.woff2",
+     "gewicht": "400 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Libre Caslon Condensed\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/libre-caslon-condensed:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:400 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.76,
+    "x_hoehe": 0.52,
+    "zeile_umlautfrei": 1.2
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Kaisei Tokumin",
+   "lager": "Antiqua klassisch",
+   "wirkung": "japanische Mincho mit kräftigen, holzschnittartigen Lateinern",
+   "fuer": "Restaurant, Keramik, Tee",
+   "nicht": "Technik, Rabattaktion",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400, 500, 700, 800",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.06,
+    "lauf": -0.02
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.7,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 862,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/kaisei-tokumin@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/kaisei-tokumin@6.0.0/latin-500-normal.woff2",
+     "gewicht": "500",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/kaisei-tokumin@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/kaisei-tokumin@6.0.0/latin-800-normal.woff2",
+     "gewicht": "800",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Kaisei Tokumin\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/kaisei-tokumin@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}\n@font-face{font-family:\"Kaisei Tokumin\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/kaisei-tokumin@6.0.0/latin-700-normal.woff2\") format(\"woff2\");font-weight:700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.73,
+    "x_hoehe": 0.54,
+    "zeile_umlautfrei": 1.09
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Zodiak",
+   "lager": "Antiqua scharf",
+   "wirkung": "breite Scotch-Antiqua mit dicken Serifen, geerdet",
+   "fuer": "Zeitung, Bank, Brauerei",
+   "nicht": "Zartes, enge Spalten",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "100–900",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     100,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 800,
+    "zeile": 0.98,
+    "lauf": -0.035
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=zodiak@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/UDGW4K5KDO2WNP2256GU5CP7HQDVADLQ/LML445TYWQT7TRPDYZPCIVB3BJWX7NTD/2O5TXCJMYUDHI5FO6N4PXN6WNROSBHNU.woff2",
+     "gewicht": "100 900",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/LLJK6BA3SBYYKFUWUFGCSXX4U6FAVOZG/EI6KLD2HJRQIOCHFM4UO3UOS4HQJVMD6/MPUGY4TY2OAWTBKRTKSL7ZAFNDFL5WEU.woff2",
+     "gewicht": "100 900",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Zodiak\";src:url(\"https://cdn.fontshare.com/wf/UDGW4K5KDO2WNP2256GU5CP7HQDVADLQ/LML445TYWQT7TRPDYZPCIVB3BJWX7NTD/2O5TXCJMYUDHI5FO6N4PXN6WNROSBHNU.woff2\") format(\"woff2\");font-weight:100 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.52,
+    "zeile_umlautfrei": 1.14
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Boska",
+   "lager": "Antiqua scharf",
+   "wirkung": "schmale, scharfe Zeitungsantiqua mit viel Kontrast",
+   "fuer": "Kultur, Oper, Feuilleton",
+   "nicht": "Kinder, Software",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "200–900",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     200,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.99,
+    "lauf": -0.025
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "case",
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "salt",
+    "smcp",
+    "tnum"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=boska@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/F6DH4EYJFNRTNWGLTO2BPSKARPMHLGXH/SM2YVNODZS7TYVQMIAVSBXOAJTTMGFKH/4PUMKPO7UMWCY6AUSYUVMCIQCUHPZGR6.woff2",
+     "gewicht": "200 900",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/YNVJ5KDAUGRC7H2OELMRGJDPURX7OWRX/LVIYHQTGVJPX2FEYEKRDME2CIXQN6NX5/PRXYWF6YBNXBT5KSOU4HTLJK7NMUBBIV.woff2",
+     "gewicht": "200 900",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Boska\";src:url(\"https://cdn.fontshare.com/wf/F6DH4EYJFNRTNWGLTO2BPSKARPMHLGXH/SM2YVNODZS7TYVQMIAVSBXOAJTTMGFKH/4PUMKPO7UMWCY6AUSYUVMCIQCUHPZGR6.woff2\") format(\"woff2\");font-weight:200 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.71,
+    "x_hoehe": 0.48,
+    "zeile_umlautfrei": 1.11
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Gambarino",
+   "lager": "Antiqua scharf",
+   "wirkung": "hohe schmale Buchtitel-Antiqua, sofort literarisch",
+   "fuer": "Verlag, Theater, Wein",
+   "nicht": "Technik, Dichtes",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1,
+    "lauf": -0.02
+   },
+   "text": {
+    "schrift": "Erode",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "case",
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/ZINX7PW4XMYISLZAZKYY4QHYYHYNPKAV/Z54IGKTR4PBLA5KTYL3IDQZHFQPJJVNZ/6KBHT5NXCZVM6GHTPKGIR6DXZLQAYIFK.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Gambarino\";src:url(\"https://cdn.fontshare.com/wf/ZINX7PW4XMYISLZAZKYY4QHYYHYNPKAV/Z54IGKTR4PBLA5KTYL3IDQZHFQPJJVNZ/6KBHT5NXCZVM6GHTPKGIR6DXZLQAYIFK.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.74,
+    "x_hoehe": 0.53,
+    "zeile_umlautfrei": 1.14
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Melodrama",
+   "lager": "Antiqua scharf",
+   "wirkung": "dünn-dicke Art-déco-Linie mit Theaterlicht",
+   "fuer": "Parfum, Bar, Film",
+   "nicht": "Text, Behörde",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "300–700",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     300,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 1.06,
+    "lauf": -0.015
+   },
+   "text": {
+    "schrift": "Overused Grotesk",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "dlig",
+    "frac",
+    "lnum",
+    "onum",
+    "salt",
+    "ss01"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=melodrama@1&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/LC7IMMWVM27SA7ALSOK4NI36ZAQ55VBY/FNO72OGA42HOJR66E5WCXLYW2ONKD6RY/YDIY5IEHM22WUOHX7EQUCQJQULHZUNOV.woff2",
+     "gewicht": "300 700",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Melodrama\";src:url(\"https://cdn.fontshare.com/wf/LC7IMMWVM27SA7ALSOK4NI36ZAQ55VBY/FNO72OGA42HOJR66E5WCXLYW2ONKD6RY/YDIY5IEHM22WUOHX7EQUCQJQULHZUNOV.woff2\") format(\"woff2\");font-weight:300 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.52,
+    "zeile_umlautfrei": 1.12
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Mazius Display",
+   "lager": "Antiqua scharf",
+   "wirkung": "Renaissance mit Zähnen, fett und spitz zugleich",
+   "fuer": "Weingut, Ausstellung, Mode",
+   "nicht": "Interface, Text",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400, 700",
+   "kursiv": true,
+   "achsen": {},
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.05,
+    "lauf": -0.025
+   },
+   "text": {
+    "schrift": "Erode",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/mazius-display@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/mazius-display@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/mazius-display@6.0.0/latin-400-italic.woff2",
+     "gewicht": "400",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/mazius-display@6.0.0/latin-700-italic.woff2",
+     "gewicht": "700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Mazius Display\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/mazius-display@6.0.0/latin-700-normal.woff2\") format(\"woff2\");font-weight:700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.48,
+    "zeile_umlautfrei": 1.15
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Nyght Serif",
+   "lager": "Antiqua scharf",
+   "wirkung": "weiche schmale Bögen, elegant ohne Haarlinien-Klischee",
+   "fuer": "Hotel, Schmuck, Editorial",
+   "nicht": "Dichtes, Technik",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "300, 400, 500, 700, 800",
+   "kursiv": true,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 0.98,
+    "lauf": -0.035
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-300-normal.woff2",
+     "gewicht": "300",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-500-normal.woff2",
+     "gewicht": "500",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-800-normal.woff2",
+     "gewicht": "800",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-300-italic.woff2",
+     "gewicht": "300",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-400-italic.woff2",
+     "gewicht": "400",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-500-italic.woff2",
+     "gewicht": "500",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-700-italic.woff2",
+     "gewicht": "700",
+     "stil": "italic"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-800-italic.woff2",
+     "gewicht": "800",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Nyght Serif\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/nyght-serif@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.71,
+    "x_hoehe": 0.51,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Bluu Next",
+   "lager": "Antiqua scharf",
+   "wirkung": "gemeisselte Dreiecksserifen, streng und dunkel",
+   "fuer": "Museum, Theater, Geschichte",
+   "nicht": "Freundliches, Handel",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "700",
+   "kursiv": true,
+   "achsen": {},
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.98,
+    "lauf": -0.025
+   },
+   "text": {
+    "schrift": "Apfel Grotezk",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": "€"
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/bluu-next@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/bluu-next@6.0.0/latin-700-italic.woff2",
+     "gewicht": "700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Bluu Next\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/bluu-next@6.0.0/latin-700-normal.woff2\") format(\"woff2\");font-weight:700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.49,
+    "zeile_umlautfrei": 1.16
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Bonny",
+   "lager": "Antiqua scharf",
+   "wirkung": "sehr schmal mit kalligrafischen Haken, zart und seltsam",
+   "fuer": "Mode, Einladung, Naturkosmetik",
+   "nicht": "kleine Grade, Fakten",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "100–700",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     100,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 500,
+    "zeile": 0.96,
+    "lauf": -0.01
+   },
+   "text": {
+    "schrift": "Sentient",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=bonny@1&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/54SKSKI7YBD36HX6IW6MWAFAHT5YX7WD/OWFVI2CCZSAXMG2NMPCOTDTZKXM4B3PI/CASLO45BYLBMVVOVKUXUAR7GJFAN52DK.woff2",
+     "gewicht": "100 700",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Bonny\";src:url(\"https://cdn.fontshare.com/wf/54SKSKI7YBD36HX6IW6MWAFAHT5YX7WD/OWFVI2CCZSAXMG2NMPCOTDTZKXM4B3PI/CASLO45BYLBMVVOVKUXUAR7GJFAN52DK.woff2\") format(\"woff2\");font-weight:100 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.72,
+    "x_hoehe": 0.53,
+    "zeile_umlautfrei": 1.08
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Bespoke Slab",
+   "lager": "Slab",
+   "wirkung": "freundliche Slab mit offenen Formen, tut nicht nostalgisch",
+   "fuer": "Handwerk, Hofladen, Bildung",
+   "nicht": "Luxus, Nachtleben",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "300–800",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     300,
+     800
+    ]
+   },
+   "gross": {
+    "gewicht": 800,
+    "zeile": 1.03,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=bespoke-slab@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/ZSNDP4V7GHBEHAGPPCQMMX57JDIAP7VG/BGMG7RMO4HQMP7WPMFPOT6LMXKXWXROZ/AHR6HDH3A57RXGN6FFQF6JWBZFD7AFDV.woff2",
+     "gewicht": "300 800",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/BLN4PO3O43X46VXWMKHKB5PDKSLVRWOE/5R3S5OPMEVDMWFLH47OOFC45PFAMIIQJ/ZMJ7TY4KTVOR7XDXTWIA6QTPXBZXEPUM.woff2",
+     "gewicht": "300 800",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Bespoke Slab\";src:url(\"https://cdn.fontshare.com/wf/ZSNDP4V7GHBEHAGPPCQMMX57JDIAP7VG/BGMG7RMO4HQMP7WPMFPOT6LMXKXWXROZ/AHR6HDH3A57RXGN6FFQF6JWBZFD7AFDV.woff2\") format(\"woff2\");font-weight:300 800;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.53,
+    "zeile_umlautfrei": 1.19
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "BioRhyme",
+   "lager": "Slab",
+   "wirkung": "breite, eigenwillige Slab wie von einer Apothekenflasche",
+   "fuer": "Kaffee, Naturprodukt, Druckerei",
+   "nicht": "enge Spalten, Eile",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "200–800",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     200,
+     800
+    ],
+    "wdth": [
+     100,
+     125
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.02,
+    "lauf": -0.035
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 875,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/biorhyme:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "200 800",
+     "stil": "normal",
+     "breite": "100% 125%"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"BioRhyme\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/biorhyme:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:200 800;font-style:normal;font-stretch:100% 125%;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.69,
+    "x_hoehe": 0.47,
+    "zeile_umlautfrei": 1.17
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Chubbo",
+   "lager": "Slab",
+   "wirkung": "rundliche Schreibmaschinen-Slab mit Schwung im K und G",
+   "fuer": "Bäckerei, Café, Papeterie",
+   "nicht": "Recht, Technik",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "200–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     200,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1,
+    "lauf": -0.03
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "case",
+    "frac",
+    "salt",
+    "ss01",
+    "ss02"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=chubbo@1,2&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/CYDH6QGIDAOWJ7AKY6QLN5I2JXNGKSKI/F4SNT52W74AADFG7FUQZ7DRJTMS3YICZ/JG27AQAZC4HAXS674C4TBTZ5LZBKRKHS.woff2",
+     "gewicht": "200 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.fontshare.com/wf/OLCEFGLSKJ3WTZHBC5TPOQ4WXQPM26O4/ALW5TLNVQRA65KDQ6X3REIU4MBMES64J/W4UQJGLA55L7WTDATWAC7KSHGWNPVNL2.woff2",
+     "gewicht": "200 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Chubbo\";src:url(\"https://cdn.fontshare.com/wf/CYDH6QGIDAOWJ7AKY6QLN5I2JXNGKSKI/F4SNT52W74AADFG7FUQZ7DRJTMS3YICZ/JG27AQAZC4HAXS674C4TBTZ5LZBKRKHS.woff2\") format(\"woff2\");font-weight:200 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.72,
+    "x_hoehe": 0.49,
+    "zeile_umlautfrei": 1.15
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Telma",
+   "lager": "Hand",
+   "wirkung": "Pinselschrift mit Tuschekontrast, echter Restaurant-Schwung",
+   "fuer": "Bistro, Getränk, Schallplatten",
+   "nicht": "Versalien, Fakten",
+   "quelle": "Fontshare",
+   "lizenz": "ITF FFL 2.0",
+   "gewichte": "300–900",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     300,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.08,
+    "lauf": 0
+   },
+   "text": {
+    "schrift": "Bespoke Slab",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "dlig",
+    "frac",
+    "salt"
+   ],
+   "stylesheet": "https://api.fontshare.com/v2/css?f[]=telma@1&display=swap",
+   "dateien": [
+    {
+     "url": "https://cdn.fontshare.com/wf/GMHGAMYL5VZYA5V7XUTJGL77BHKDBAYQ/NCXVCTCUYCZRYPE4SD3IPCVP53PMS3Q3/6FBVCBUYFJVD6I3VBRVUV4UG7C2LEGQ2.woff2",
+     "gewicht": "300 900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Telma\";src:url(\"https://cdn.fontshare.com/wf/GMHGAMYL5VZYA5V7XUTJGL77BHKDBAYQ/NCXVCTCUYCZRYPE4SD3IPCVP53PMS3Q3/6FBVCBUYFJVD6I3VBRVUV4UG7C2LEGQ2.woff2\") format(\"woff2\");font-weight:300 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.51,
+    "zeile_umlautfrei": 1.11
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Reenie Beanie",
+   "lager": "Hand",
+   "wirkung": "echte Kugelschreibernotiz, unperfekt",
+   "fuer": "Randnotiz, Rezept, Skizze",
+   "nicht": "Haupttitel, unter 26 px",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.02,
+    "lauf": 0
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [],
+   "rang_google": 412,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/reenie-beanie@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Reenie Beanie\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/reenie-beanie@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.58,
+    "x_hoehe": 0.41,
+    "zeile_umlautfrei": 1.02
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Kapakana",
+   "lager": "Hand",
+   "wirkung": "feine Spitzfeder ohne Kitschschlaufen",
+   "fuer": "Einladung, Parfum, Confiserie",
+   "nicht": "Versalien, kleine Grade",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "300–400",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     300,
+     400
+    ]
+   },
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.05,
+    "lauf": 0
+   },
+   "text": {
+    "schrift": "Sentient",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [],
+   "rang_google": 1459,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/kapakana:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "300 400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Kapakana\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/kapakana:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:300 400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.54,
+    "x_hoehe": 0.26,
+    "zeile_umlautfrei": 1.05
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Climate Crisis",
+   "lager": "Display",
+   "wirkung": "ultraschwer, schmilzt über die Jahresachse weg",
+   "fuer": "Getränk, Kampagne, Klima",
+   "nicht": "alles Leise, mehr als 3 Wörter",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {
+    "YEAR": [
+     1979,
+     2050
+    ]
+   },
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1,
+    "lauf": -0.01
+   },
+   "text": {
+    "schrift": "Overused Grotesk",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 1281,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/climate-crisis:vf@6.0.0/latin-full-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Climate Crisis\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/climate-crisis:vf@6.0.0/latin-full-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.75,
+    "x_hoehe": 0.62,
+    "zeile_umlautfrei": 1.13
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Boldonse",
+   "lager": "Display",
+   "wirkung": "klotzige Plakatgrotesk mit riesiger Kegelhöhe",
+   "fuer": "Musik, Sport, Poster",
+   "nicht": "Text, enge Zeilen",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": -0.02
+   },
+   "text": {
+    "schrift": "Special Gothic",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 1110,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/boldonse@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Boldonse\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/boldonse@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 1.19,
+    "x_hoehe": 0.87,
+    "zeile_umlautfrei": 1.79
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Bagel Fat One",
+   "lager": "Display",
+   "wirkung": "aufgeblasene runde Fette mit scharfem Innenraum",
+   "fuer": "Snack, Getränk, Kinder",
+   "nicht": "Seriöses",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 0.99,
+    "lauf": -0.015
+   },
+   "text": {
+    "schrift": "Pally",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 674,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/bagel-fat-one@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Bagel Fat One\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/bagel-fat-one@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.73,
+    "x_hoehe": 0.53,
+    "zeile_umlautfrei": 1.14
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Basteleur",
+   "lager": "Display",
+   "wirkung": "mittelalterlich-weich, zwischen Tarot und Cooper",
+   "fuer": "Käserei, Bar, Folklore",
+   "nicht": "Technik, Neutralität",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "300, 400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.15,
+    "lauf": -0.025
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/basteleur@6.0.0/latin-300-normal.woff2",
+     "gewicht": "300",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/basteleur@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Basteleur\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/basteleur@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.75,
+    "x_hoehe": 0.56,
+    "zeile_umlautfrei": 1.26
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Trickster",
+   "lager": "Display",
+   "wirkung": "gezackte Kobold-Antiqua, laut und okkult",
+   "fuer": "Festival, Spiele, Craft-Bier",
+   "nicht": "Behörde, Gesundheit",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1.05,
+    "lauf": -0.01
+   },
+   "text": {
+    "schrift": "Commit Mono",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "onum"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/trickster@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Trickster\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/trickster@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.75,
+    "x_hoehe": 0.66,
+    "zeile_umlautfrei": 1.19
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Grenze Gotisch",
+   "lager": "Display",
+   "wirkung": "moderne Fraktur, gut lesbar, neun Gewichte",
+   "fuer": "Brauerei, Metal, Alpines",
+   "nicht": "Textmengen, Behörden, politischer Kontext",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "100–900",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     100,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 0.92,
+    "lauf": 0
+   },
+   "text": {
+    "schrift": "Special Gothic",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "tnum"
+   ],
+   "rang_google": 546,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/grenze-gotisch:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "100 900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Grenze Gotisch\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/grenze-gotisch:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:100 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.62,
+    "x_hoehe": 0.47,
+    "zeile_umlautfrei": 1
+   },
+   "tabellenziffern": "tnum"
+  },
+  {
+   "name": "Commit Mono",
+   "lager": "Mono",
+   "wirkung": "ruhige, neutrale Codeschrift",
+   "fuer": "Entwicklerwerkzeug, Tabellen, Etikett",
+   "nicht": "Warmes",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "200–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     200,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 500,
+    "zeile": 1.02,
+    "lauf": -0.045
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/commit-mono:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "200 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/commit-mono:vf@6.0.0/latin-wght-italic.woff2",
+     "gewicht": "200 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Commit Mono\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/commit-mono:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:200 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.54,
+    "zeile_umlautfrei": 1.16
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Martian Mono",
+   "lager": "Mono",
+   "wirkung": "breite, kantige Mono, per Achse schmaler",
+   "fuer": "Hardware, Daten, Festival",
+   "nicht": "lange Titel",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "100–800",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     100,
+     800
+    ],
+    "wdth": [
+     75,
+     112.5
+    ]
+   },
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1.1,
+    "lauf": -0.06,
+    "breite": 87.5
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.6,
+    "lauf": -0.02
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 384,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/martian-mono:vf@6.0.0/latin-standard-normal.woff2",
+     "gewicht": "100 800",
+     "stil": "normal",
+     "breite": "75% 112.5%"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Martian Mono\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/martian-mono:vf@6.0.0/latin-standard-normal.woff2\") format(\"woff2\");font-weight:100 800;font-style:normal;font-stretch:75% 112.5%;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.8,
+    "x_hoehe": 0.61,
+    "zeile_umlautfrei": 1.28
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Sometype Mono",
+   "lager": "Mono",
+   "wirkung": "Mono mit Schreibmaschinen-Echo und Kursive",
+   "fuer": "Archiv, Ton, Versandschein",
+   "nicht": "Luxus",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400–700",
+   "kursiv": true,
+   "achsen": {
+    "wght": [
+     400,
+     700
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 1,
+    "lauf": -0.045
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.55,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 1087,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/sometype-mono:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "400 700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/sometype-mono:vf@6.0.0/latin-wght-italic.woff2",
+     "gewicht": "400 700",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Sometype Mono\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/sometype-mono:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:400 700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.65,
+    "x_hoehe": 0.47,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Xanh Mono",
+   "lager": "Mono",
+   "wirkung": "dünne Antiqua-Mono mit Kursive, poetisch",
+   "fuer": "Mode, Lyrik, Parfum",
+   "nicht": "Code, Kleines",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": true,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1,
+    "lauf": -0.015
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 840,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/xanh-mono@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/xanh-mono@6.0.0/latin-400-italic.woff2",
+     "gewicht": "400",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Xanh Mono\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/xanh-mono@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.74,
+    "x_hoehe": 0.54,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Departure Mono",
+   "lager": "Pixel",
+   "wirkung": "sauberer Bitmap-Mono, nur auf Vielfachen von 11 px scharf",
+   "fuer": "Terminal, Flugdaten, Musik",
+   "nicht": "Fliesstext, krumme Grade",
+   "quelle": "Fontsource",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400",
+   "kursiv": false,
+   "achsen": {},
+   "gross": {
+    "gewicht": 400,
+    "zeile": 1,
+    "lauf": -0.02
+   },
+   "text": {
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac",
+    "lnum",
+    "onum",
+    "pnum",
+    "tnum"
+   ],
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/departure-mono@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Departure Mono\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/departure-mono@6.0.0/latin-400-normal.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.73,
+    "x_hoehe": 0.55,
+    "zeile_umlautfrei": 1.1
+   },
+   "tabellenziffern": "immer"
+  },
+  {
+   "name": "Redaction 35",
+   "lager": "Pixel",
+   "wirkung": "Zeitungsantiqua, die in Pixel zerfällt",
+   "fuer": "Recherche, Kunst, KI-Kritik",
+   "nicht": "kleine Grade, Handel",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "400, 700",
+   "kursiv": true,
+   "achsen": {},
+   "gross": {
+    "gewicht": 700,
+    "zeile": 1,
+    "lauf": -0.025
+   },
+   "text": {
+    "schrift": "Newsreader",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 2040,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/redaction-35@6.0.0/latin-400-normal.woff2",
+     "gewicht": "400",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/redaction-35@6.0.0/latin-700-normal.woff2",
+     "gewicht": "700",
+     "stil": "normal"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/redaction-35@6.0.0/latin-400-italic.woff2",
+     "gewicht": "400",
+     "stil": "italic"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Redaction 35\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/redaction-35@6.0.0/latin-700-normal.woff2\") format(\"woff2\");font-weight:700;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.7,
+    "x_hoehe": 0.49,
+    "zeile_umlautfrei": 1.16
+   },
+   "tabellenziffern": "nein"
+  },
+  {
+   "name": "Handjet",
+   "lager": "Pixel",
+   "wirkung": "schmales Punktraster, stufenlos von haarfein bis fett",
+   "fuer": "Spiele, Anzeige, Ticket",
+   "nicht": "Lesetext",
+   "quelle": "Fontsource (Google Fonts)",
+   "lizenz": "OFL-1.1",
+   "gewichte": "100–900",
+   "kursiv": false,
+   "achsen": {
+    "wght": [
+     100,
+     900
+    ]
+   },
+   "gross": {
+    "gewicht": 600,
+    "zeile": 0.91,
+    "lauf": 0
+   },
+   "text": {
+    "schrift": "Ronzino",
+    "gewicht": 400,
+    "zeile": 1.5,
+    "lauf": 0
+   },
+   "zeichen": {
+    "umlaute_ss": true,
+    "guillemets": true,
+    "fehlt": ""
+   },
+   "merkmale": [
+    "frac"
+   ],
+   "rang_google": 959,
+   "dateien": [
+    {
+     "url": "https://cdn.jsdelivr.net/fontsource/fonts/handjet:vf@6.0.0/latin-wght-normal.woff2",
+     "gewicht": "100 900",
+     "stil": "normal"
+    }
+   ],
+   "einbau": "@font-face{font-family:\"Handjet\";src:url(\"https://cdn.jsdelivr.net/fontsource/fonts/handjet:vf@6.0.0/latin-wght-normal.woff2\") format(\"woff2\");font-weight:100 900;font-style:normal;font-display:swap}",
+   "masse": {
+    "versalhoehe": 0.66,
+    "x_hoehe": 0.48,
+    "zeile_umlautfrei": 1.03
+   },
+   "tabellenziffern": "immer"
+  }
+ ],
+ "paarungen": [
+  {
+   "aufgabe": "Handwerk, warm, ohne Klischee",
+   "zeig": "Cooper*@500+Ronzino@400",
+   "verhaeltnis": "7:1",
+   "kniff": "Titel mager bis mittel statt fett, dazu ein Massblatt: Holzart, Masse, Stunden in Ronzino mit «tnum»",
+   "titel": "Möbel, die Enkel erben"
+  },
+  {
+   "aufgabe": "Getränk, laut",
+   "zeig": "Tanker@400+Pilcrow Rounded@500",
+   "verhaeltnis": "14:1",
+   "kniff": "Titel läuft randlos über die volle Breite, die Dose steht vor den Buchstaben und verdeckt ein Drittel",
+   "titel": "Süss war gestern"
+  },
+  {
+   "aufgabe": "Technikprodukt, still",
+   "zeig": "Overused Grotesk@500",
+   "verhaeltnis": "5:1",
+   "kniff": "Solo: nur zwei Grade und zwei Grautöne, Hierarchie allein durch Weissraum",
+   "titel": "Hört zu. Spricht nie."
+  },
+  {
+   "aufgabe": "Dashboard, dicht",
+   "zeig": "Special Gothic@600",
+   "verhaeltnis": "2.2:1",
+   "kniff": "Solo: Breite 75 für Tabellenköpfe, 100 für Text; Zahlen mit «tnum», Kennzahl nur 2 Stufen grösser",
+   "titel": "Auslastung Küche Süd"
+  },
+  {
+   "aufgabe": "Restaurant, japanisch",
+   "zeig": "Kaisei Tokumin@700+Zen Maru Gothic@400",
+   "verhaeltnis": "6:1",
+   "kniff": "Gerichte klein in viel Leere, eine Zeile senkrecht (writing-mode: vertical-rl); für Kanji das Google-Stylesheet laden, latin enthält keine",
+   "titel": "Öl, Rauch, Süsskartoffel"
+  },
+  {
+   "aufgabe": "Magazin",
+   "zeig": "Libre Caslon Condensed@400+Newsreader@400",
+   "verhaeltnis": "10:1",
+   "kniff": "Vorspann in Newsreader kursiv auf halber Titelgrösse, Rubrik in Special Gothic 13 px",
+   "titel": "Über das Aufhören"
+  },
+  {
+   "aufgabe": "Kinder",
+   "zeig": "Pally@700",
+   "verhaeltnis": "6:1",
+   "kniff": "Solo: einzelne Buchstaben um 2–4 Grad drehen und auf die Grundlinie fallen lassen, nie alle",
+   "titel": "Wie hüpft ein Känguru?"
+  },
+  {
+   "aufgabe": "Luxus ohne Didot",
+   "zeig": "Faculty Glyphic@400",
+   "verhaeltnis": "4:1",
+   "kniff": "Solo: Titel klein halten (40–56 px), Bild gross; Rang entsteht durch Platz statt Grösse",
+   "titel": "Stille Öle aus Graubünden"
+  },
+  {
+   "aufgabe": "Architekturbüro",
+   "zeig": "Ronzino@400",
+   "verhaeltnis": "1:1 bis 12:1",
+   "kniff": "Solo: alles in einer Grösse, nur die Projektnummer riesig und angeschnitten",
+   "titel": "Häuser für später"
+  },
+  {
+   "aufgabe": "Kanzlei, Treuhand",
+   "zeig": "Gambetta@500+Overused Grotesk@400",
+   "verhaeltnis": "5:1",
+   "kniff": "Paragrafen und Fristen als Randspalte, Titel linksbündig auf der Textachse statt zentriert",
+   "titel": "Klärt, bevor es brennt"
+  },
+  {
+   "aufgabe": "Festival, Klub",
+   "zeig": "Trickster@400+Commit Mono@400",
+   "verhaeltnis": "16:1",
+   "kniff": "Programm als Mono-Tabelle über die volle Breite, Trickster nur für Namen der Hauptacts",
+   "titel": "Nächte ohne Gästeliste"
+  },
+  {
+   "aufgabe": "Museum, Ausstellung",
+   "zeig": "Bluu Next@700+Apfel Grotezk@400",
+   "verhaeltnis": "9:1",
+   "kniff": "Titel über den Bildrand laufen lassen, Laufzeit und Ort gleich gross wie der Lesetext",
+   "titel": "Körper aus Gips"
+  },
+  {
+   "aufgabe": "Sportklub, Velo",
+   "zeig": "League Gothic@400+Special Gothic@400",
+   "verhaeltnis": "18:1",
+   "kniff": "Breitenachse (75–100 %) beim Scrollen mitziehen: Titel wird mit dem Anstieg schmaler",
+   "titel": "Über drei Pässe"
+  },
+  {
+   "aufgabe": "Bäckerei, Café",
+   "zeig": "Chubbo@700+Chubbo@400",
+   "verhaeltnis": "5:1",
+   "kniff": "Solo in zwei Gewichten: Öffnungszeiten so gross wie der Titel, sie sind die eigentliche Nachricht",
+   "titel": "Zöpfe ab fünf Uhr"
+  },
+  {
+   "aufgabe": "Weingut",
+   "zeig": "Mazius Display@700+Erode@400",
+   "verhaeltnis": "8:1",
+   "kniff": "Jahrgang als grösste Zahl der Seite, Lage und Höhe in Erode kursiv darunter",
+   "titel": "Ein kühles Jahr"
+  },
+  {
+   "aufgabe": "Arztpraxis, Pflege",
+   "zeig": "Sentient@300+Sentient@400",
+   "verhaeltnis": "4:1",
+   "kniff": "Solo: Titel als ganzer Satz mager, Text 19–20 px, Telefonnummer in Titelgrösse",
+   "titel": "In Ruhe erklärt"
+  },
+  {
+   "aufgabe": "Entwicklerwerkzeug",
+   "zeig": "Martian Mono@700+Commit Mono@400",
+   "verhaeltnis": "4:1",
+   "kniff": "Titel als echte Ausgabezeile mit gemessenem Wert, Breite 87.5 hält deutsche Wörter in der Zeile",
+   "titel": "Änderungen in 40 ms"
+  },
+  {
+   "aufgabe": "Mode, Avantgarde",
+   "zeig": "Sporting Grotesque@700+Xanh Mono@400",
+   "verhaeltnis": "11:1",
+   "kniff": "Titel in vier Teilen auf die Ecken verteilt, Xanh Mono kursiv als Etikett",
+   "titel": "Übergrösse"
+  },
+  {
+   "aufgabe": "Kampagne, NGO",
+   "zeig": "Special Gothic Expanded One@400+Special Gothic@400",
+   "verhaeltnis": "12:1",
+   "kniff": "Titelwörter gestapelt und auf gleiche Breite skaliert, Grösse wechselt je Wort",
+   "titel": "Bäume wählen nicht"
+  },
+  {
+   "aufgabe": "Verlag, Buchhandlung",
+   "zeig": "Gambarino@400+Erode@400",
+   "verhaeltnis": "8:1",
+   "kniff": "Erster Satz des Buchs ist der Seitentitel, Autorin in Erode kursiv am Zeilenende",
+   "titel": "Bücher, die beissen"
+  },
+  {
+   "aufgabe": "Finanz-App",
+   "zeig": "Zalando Sans Expanded@700+Special Gothic@400",
+   "verhaeltnis": "6:1",
+   "kniff": "Saldo in Expanded mit «tnum», Rappen halb so gross und hochgestellt",
+   "titel": "Dein Geld. Überblickt."
+  },
+  {
+   "aufgabe": "Hardware, Synthesizer",
+   "zeig": "Stack Sans Notch@600+Sometype Mono@400",
+   "verhaeltnis": "7:1",
+   "kniff": "Beschriftung wie auf dem Gehäuse: Mono 11–12 px direkt an den Bauteilen, mit Linien",
+   "titel": "Drähte statt Menüs"
+  },
+  {
+   "aufgabe": "Bar, Bistro",
+   "zeig": "Telma@700+Bespoke Slab@400",
+   "verhaeltnis": "9:1",
+   "kniff": "Titel 4–6 Grad ansteigend wie auf der Scheibe, Karte streng zweispaltig dagegen",
+   "titel": "Küche bis Mitternacht"
+  },
+  {
+   "aufgabe": "Recherche, Netzkritik",
+   "zeig": "Redaction 35@700+Newsreader@400",
+   "verhaeltnis": "8:1",
+   "kniff": "Pixelstufe nur auf den geschwärzten Stellen, der Rest des Titels in Newsreader",
+   "titel": "Gelöscht: 4300 Einträge"
+  }
+ ]
+}

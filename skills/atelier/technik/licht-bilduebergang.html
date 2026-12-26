@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<!--
+Bildwechsel mit Verschiebungs-Shader und Masse (WebGL2, ohne Bibliothek)
+Wofür: Galerien, Reiseziele, Projekte, Zimmer; überall wo wenige grosse Bilder nacheinander kommen und die Fahrt dazwischen erzählt.
+Wirkt, weil: EIN Wert «ort» (0 … 3, stufenlos) steuert alles: Bild, Schmieren, Stationsname, Streckenlinie. Der Wert hängt an einer Feder mit
+  Masse, darum kommt Schwung ins Bild: Anfahren, Durchziehen, Abbremsen mit leichtem Nachgeben. Die Verschiebung hat Tiefe: Vordergrund (unten)
+  schiesst vorbei, Ferne zieht langsam, Helles und Dunkles lösen sich zu verschiedenen Zeiten. Geschwindigkeit wird Bewegungsunschärfe.
+Nicht nehmen, wenn: Leute Bilder vergleichen oder schnell viele durchsehen (dann harter Wechsel) oder der Inhalt nur im Bild steckt.
+Stellschrauben (WERT): steif 18–60 und daempf 7–13 (Anhalteweg; daempf² kleiner als 4·steif = schwingt nach) · schub .2–.6 (Weg der Verschiebung) ·
+  kante .25–.6 (weich/hart der Übergangsfront) · schmier .1–.5 · ruettel 0–1 (Zugbewegung in Ruhe).
+Stolperfallen:
+  - Nicht «progress 0→1 per Tween»: beim Ziehen, Umkehren oder Doppelklick springt es. Ziel ändern, Feder rechnet weiter.
+  - Bilder im Shader selbst auf «cover» rechnen, sonst verzerrt jedes andere Seitenverhältnis. MIRRORED_REPEAT verhindert Ränder beim Verschieben.
+  - Alle Bilder vor dem ersten Wechsel auf der GPU haben (hier nach dem ersten Bild im Hintergrund), sonst ruckt der erste Klick.
+  - Ziehen: setPointerCapture und touch-action: pan-y, sonst bricht das Handy die Geste ab.
+  - file:// sperrt Bilder für WebGL, darum die Zwillinge «.webp.js»; auf einem Server entfallen sie.
+Ohne WebGL: dieselben <img> blenden per CSS über, Bedienung bleibt gleich. Test: ?ohnewebgl
+Handy / weniger Bewegung: wischen; bei reduced-motion kurze Überblendung ohne Verschiebung, kein Rütteln.
+-->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talbahn, eine Linie, vier Fenster</title>
+<style>
+@font-face{font-family:Overpass;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass@5.2.5/files/overpass-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--wand:#c5d8bd;--wand2:#b3caaa;--gruen:#12372c;--signal:#ff5418;--gummi:#1a211e}
+*,::before,::after{box-sizing:border-box}*{margin:0}
+body{background:var(--wand);color:var(--gruen);font:500 17px/1.45 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+.wagen{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:28px 40px 26px;gap:26px;background:linear-gradient(var(--wand) 40%,#12372c33 40% calc(40% + 2px),var(--wand2) calc(40% + 2px))}
+.fenster{position:relative;min-height:320px;border-radius:64px;overflow:hidden;background:#6b8a7c;touch-action:pan-y;cursor:grab;border:13px solid var(--gummi);box-shadow:0 0 0 5px #e9f2e4,0 0 0 7px #12372c55,0 22px 34px -16px #12372c80;user-select:none;-webkit-user-select:none;transform:translateZ(0)}
+.fenster:active{cursor:grabbing}.fenster:focus-visible{outline:4px solid var(--signal);outline-offset:9px}
+.fenster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.fenster img.da{opacity:1}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.an canvas{opacity:1}.an img{visibility:hidden}
+.scheibe{position:absolute;inset:0;pointer-events:none;border-radius:50px;box-shadow:inset 0 10px 22px #0a1c1599,inset 0 -3px 8px #ffffff55;background:linear-gradient(107deg,#fff0 30%,#ffffff24 30.2% 38%,#fff0 38.2% 41%,#ffffff17 41.2% 43%,#fff0 43.2%)}
+.unten{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,25vw);column-gap:40px;align-items:end}
+.schild{position:relative;height:1.02em;font-size:clamp(58px,9.4vw,146px);font-weight:800;letter-spacing:-.055em;line-height:1.02;overflow:hidden}
+.schild h1,.schild p{font:inherit;letter-spacing:inherit;position:absolute;left:-.05em;top:0;white-space:nowrap;will-change:transform}
+.schild span{display:inline-block;will-change:transform}
+.text{position:relative;min-height:5.8em}
+.text p{position:absolute;left:0;bottom:12px;right:0;transition:opacity .3s;opacity:0}.text p.da{opacity:1;transition-delay:.15s}
+.text b{font-weight:800;font-size:1.3em;display:block;font-variant-numeric:tabular-nums}
+.linie{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px}
+.linie::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:6px;background:var(--gruen)}
+.linie button{position:relative;font:700 16px/1 Overpass,sans-serif;color:inherit;background:none;border:0;padding:44px 0 6px;cursor:pointer}
+.linie button::before{content:"";position:absolute;left:50%;top:9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:5px solid var(--gruen);background:var(--wand2)}
+.linie button:focus-visible{outline:3px solid var(--signal)}
+.zug{position:absolute;left:0;top:7px;width:62px;height:26px;margin-left:-31px;border-radius:13px;background:var(--signal);box-shadow:inset 0 -5px 0 #0002;will-change:transform;pointer-events:none}
+.zug::before{content:"";position:absolute;inset:7px 12px 11px;background:repeating-linear-gradient(90deg,#fff 0 8px,#0000 8px 11px)}
+.bahn{position:absolute;inset:0 12.5%;pointer-events:none;z-index:1}
+@media(max-width:700px){
+  .wagen{padding:12px 12px 18px;gap:16px}.fenster{border-radius:46px;border-width:10px}.scheibe{border-radius:36px}
+  .unten{grid-template-columns:1fr;row-gap:2px;padding:0 6px}.schild{font-size:18.5vw}.text{min-height:6.4em}.text p{bottom:auto;top:4px}.linie button{font-size:14px}.zug{width:48px;margin-left:-24px}
+}
+</style>
+</head>
+<body>
+<main class="wagen">
+  <div class="fenster" tabindex="0" role="group" aria-roledescription="Bildergalerie" aria-label="Aussicht aus dem Zug. Pfeiltasten wechseln die Station.">
+    <img class="da" src="medien/licht-strecke-1.webp" alt="Herbstliche Weinberge, dazwischen ein Bahngleis" draggable="false">
+    <img src="medien/licht-strecke-2.webp" alt="Stiller See vor verschneiten Bergen" draggable="false">
+    <img src="medien/licht-strecke-3.webp" alt="Unberührter Schneehang vor bewaldeten Bergen" draggable="false">
+    <img src="medien/licht-strecke-4.webp" alt="Rebzeilen unter violettem Abendhimmel" draggable="false">
+    <canvas aria-hidden="true"></canvas><div class="scheibe"></div>
+  </div>
+  <div class="unten">
+    <div class="schild" aria-live="polite"></div>
+    <div class="text"></div>
+    <div class="linie" role="group" aria-label="Stationen"><div class="bahn"><div class="zug"></div></div></div>
+  </div>
+</main>
+<script>
+const HALTE = [['Rebhalde', '9.04', 'Aussteigen, bergauf gehen, bei der dritten Mauer rechts. Dort wird ausgeschenkt.'], ['Stillwasser', '10.31', 'Vier Minuten Halt. Fenster auf der linken Seite, die Berge stehen zweimal da.'], ['Weissfluh', '12.15', 'Höchster Punkt der Linie, 1816 Meter. Im Speisewagen gibt es jetzt Suppe.'], ['Abendrain', '18.47', 'Endstation. Der letzte Zug zurück wartet, bis die Sonne ganz weg ist.']];
+const WERT = { steif: 30, daempf: 8.6, schub: .42, kante: .42, schmier: .3, ruettel: 1 };
+const $ = s => document.querySelector(s), fenster = $('.fenster'), leinwand = $('canvas'), schild = $('.schild'), text = $('.text'), linie = $('.linie'), zug = $('.zug'), bahn = $('.bahn'), bilder = [...fenster.querySelectorAll('img')];
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, klamm = (x, a, b) => Math.min(b, Math.max(a, x)), N = HALTE.length;
+const quelle = n => location.protocol !== 'file:' ? Promise.resolve('medien/' + n) : new Promise((ja, nein) => { const s = document.createElement('script'); s.src = `medien/${n}.js`; s.onload = () => ja(window.__bild[n]); s.onerror = nein; document.head.append(s); });
+
+// Beschriftung: jede Station liegt als Buchstabenreihe übereinander; «ort» schiebt sie mit Versatz durch
+const reihen = HALTE.map(([n, zeit, t], i) => { const h = document.createElement(i ? 'p' : 'h1'); h.setAttribute('aria-label', n); h.innerHTML = [...n].map(b => `<span aria-hidden="true">${b}</span>`).join(''); schild.append(h); const p = document.createElement('p'); p.innerHTML = `<b>${zeit} Uhr</b>${t}`; if (!i) p.className = 'da'; text.append(p);
+  const k = document.createElement('button'); k.textContent = n; k.onclick = () => fahre(i); linie.append(k); return [...h.children]; });
+
+const FS = `#version 300 es
+precision highp float; out vec4 aus; uniform sampler2D A, B; uniform vec2 R, GA, GB; uniform float P, V, T, S, K, W, Y;
+float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
+vec2 decke(vec2 u, vec2 g){ float a = R.x / R.y, b = g.x / g.y; vec2 s = a > b ? vec2(1., b / a) : vec2(a / b, 1.); return (u - .5) * s * .94 + .5; }
+void main(){
+  vec2 u = gl_FragCoord.xy / R; u.y = 1. - u.y;                                   // oben = 0
+  vec2 m = u; float glocke = sin(P * 3.14159);
+  m = (m - .5) * (1. - .07 * glocke) + .5;                                        // im Lauf näher heran
+  m.y += Y * (.0022 * sin(T * 7.3) + .0014 * sin(T * 11.9 + 1.)) * (.4 + u.y); // Gleisstösse
+  vec2 ua = decke(m, GA), ub = decke(m, GB);
+  // Verschiebungskarte: Tiefe (unten schnell) + Helligkeit beider Bilder (weich) + waagrechte Schlieren
+  float la = dot(textureLod(A, ua, 5.).rgb, vec3(.33)), lb = dot(textureLod(B, ub, 5.).rgb, vec3(.33));
+  float tief = pow(u.y, 1.6), schl = n(vec2(u.x * 1.4, u.y * 26.)) * .6 + n(vec2(u.x * 3., u.y * 90.)) * .4;
+  float karte = clamp(.18 + .42 * (1. - tief) + .3 * mix(la, 1. - lb, .5) + .26 * (schl - .5) + (u.x - .5) * .34, 0., 1.);
+  float q = smoothstep(karte * (1. - K), karte * (1. - K) + K, P);               // jede Stelle kippt zu ihrer Zeit
+  float weg = S * (.35 + 1.1 * tief + .35 * (schl - .5));
+  float w = W * V * (.18 + 1.25 * tief + .25 * schl), j = h(gl_FragCoord.xy) - .5;
+  vec3 ca = vec3(0.), cb = vec3(0.);
+  for (int i = 0; i < 14; i++) { float t = (float(i) + .5 + j) / 14. - .5; vec2 o = vec2(t * w, 0.);
+    ca += textureLod(A, ua + vec2(q * weg, 0.) + o, abs(w) * 5.).rgb; cb += textureLod(B, ub - vec2((1. - q) * weg, 0.) + o, abs(w) * 5.).rgb; }
+  vec3 c = mix(ca, cb, q) / 14.;
+  float saum = q * (1. - q) * 4.; c += saum * .10 * vec3(1., .95, .85) * min(1., abs(V)); // Licht an der Übergangsfront
+  c += (j) * .03; aus = vec4(c, 1.);
+}`;
+
+let gl, U, tex = [], dpr = 1, bereit = 0, sichtbar = true, laeuft = false, letzte = 0, zeit = 0, breite = 1, bahnB = 1;
+let ort = 0, v = 0, ziel = 0, zieht = null, jetzt = 0;
+function fahre(i) { ziel = klamm(i, 0, N - 1); los(); }
+function ladeBild(i, b) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); tex[i] = { t, b: b.naturalWidth, h: b.naturalHeight }; bereit++; }
+function masse() { breite = fenster.clientWidth; bahnB = bahn.clientWidth; dpr = Math.min(devicePixelRatio || 1, 1.75); if (gl) { leinwand.width = Math.round(breite * dpr); leinwand.height = Math.round(fenster.clientHeight * dpr); gl.viewport(0, 0, leinwand.width, leinwand.height); } zeigeText(); los(); }
+async function start() {
+  try {
+    if (new URLSearchParams(location.search).has('ohnewebgl')) throw 0;
+    gl = leinwand.getContext('webgl2', { antialias: false }); if (!gl) throw 0;
+    const p = gl.createProgram(); for (const [a, q] of [[gl.VERTEX_SHADER, `#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1), 0, 1); }`], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(a); gl.shaderSource(s, q); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+    gl.linkProgram(p); gl.useProgram(p); U = Object.fromEntries('A B R GA GB P V T S K W Y'.split(' ').map(n => [n, gl.getUniformLocation(p, n)])); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+    leinwand.addEventListener('webglcontextlost', () => { fenster.classList.remove('an'); gl = null; });
+    for (let i = 0; i < N; i++) { const b = new Image(); b.src = await quelle(`licht-strecke-${i + 1}.webp`); await b.decode(); ladeBild(i, b); if (i === 1) { masse(); zeichne(); fenster.classList.add('an'); } }
+  } catch (e) { gl = null; fenster.classList.remove('an'); if (e) console.warn('Bildwechsel ohne WebGL:', e); }
+}
+function zeichne() {
+  const i = klamm(Math.floor(ort), 0, N - 2), a = tex[i], b = tex[i + 1]; if (!a || !b) return;
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.t);
+  gl.uniform2f(U.R, leinwand.width, leinwand.height); gl.uniform2f(U.GA, a.b, a.h); gl.uniform2f(U.GB, b.b, b.h);
+  const w = { P: klamm(ort - i, 0, 1), V: ruhig ? 0 : klamm(v, -4, 4), T: zeit, S: ruhig ? 0 : WERT.schub, K: ruhig ? 1 : WERT.kante, W: WERT.schmier * .5, Y: ruhig ? 0 : WERT.ruettel }; for (const n in w) gl.uniform1f(U[n], w[n]);
+  // über die Enden hinaus: Feder gibt nach, das Bild wird nur gestaucht
+  gl.drawArrays(gl.TRIANGLES, 0, 3); const ueber = ort < 0 ? ort : ort > N - 1 ? ort - N + 1 : 0; leinwand.style.transform = ueber ? `scale(${1 + Math.abs(ueber) * .35}) translate3d(${-ueber * 14}%,0,0)` : '';
+}
+const kurve = x => x * x * (3 - 2 * x); // weich an beiden Enden, damit sich altes und neues Wort in der Mitte überlagern
+function zeigeText() {
+  reihen.forEach((r, i) => { const d = i - ort, weit = Math.abs(d) >= 1; r[0].parentNode.style.visibility = weit ? 'hidden' : ''; if (weit) return;
+    r.forEach((b, k) => { const st = .055 * (d > 0 ? k : r.length - 1 - k) * .8, x = klamm(Math.abs(d) * 1.35 - .35 + Math.min(.35, st), 0, 1); b.style.transform = `translate3d(0,${Math.sign(d) * kurve(x) * 112}%,0)`; }); });
+  zug.style.transform = `translate3d(${ort / (N - 1) * bahnB}px,0,0) skewX(${klamm(-v * 7, -16, 16)}deg)`;
+  const n = klamm(Math.round(ort), 0, N - 1); if (n !== jetzt) { jetzt = n; [...text.children].forEach((p, i) => p.classList.toggle('da', i === n)); bilder.forEach((b, i) => b.classList.toggle('da', i === n)); }
+}
+function los() { if (!laeuft) { laeuft = true; letzte = performance.now(); requestAnimationFrame(takt); } }
+function takt(t) {
+  if (!sichtbar || document.hidden) { laeuft = false; return; }
+  const dt = Math.min(.033, Math.max(0, (t - letzte) / 1000)); letzte = t; zeit += dt;
+  if (ruhig) { v = 0; ort += (ziel - ort) * (1 - Math.exp(-dt * 9)); if (Math.abs(ziel - ort) < .002) ort = ziel; }
+  else { const st = zieht ? 150 : WERT.steif, da = zieht ? 22 : WERT.daempf; v += ((ziel - ort) * st - v * da) * dt; ort += v * dt; if (!zieht && Math.abs(v) < .002 && Math.abs(ziel - ort) < .0006) { ort = ziel; v = 0; } }
+  zeigeText(); if (gl && bereit > 1) zeichne();
+  if (gl && !ruhig || v || ort !== ziel || zieht) requestAnimationFrame(takt); else laeuft = false;
+}
+fenster.addEventListener('pointerdown', e => { if (e.button) return; fenster.setPointerCapture(e.pointerId); zieht = { x: e.clientX, ort: ziel = ort, s: [[e.timeStamp, e.clientX]] }; los(); });
+fenster.addEventListener('pointermove', e => { if (!zieht) return; let z = zieht.ort - (e.clientX - zieht.x) / breite * 1.15; if (z < 0) z *= .22; if (z > N - 1) z = N - 1 + (z - N + 1) * .22; ziel = z; zieht.s.push([e.timeStamp, e.clientX]); if (zieht.s.length > 6) zieht.s.shift(); });
+const ende = e => { if (!zieht) return; const s = zieht.s, a = s[0], b = s[s.length - 1], tempo = b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0, von = Math.round(zieht.ort), weg = e.clientX - zieht.x; zieht = null;
+  if (Math.abs(weg) < 6 && e.type === 'pointerup') { const r = fenster.getBoundingClientRect(); fahre(von + (e.clientX > r.left + r.width * .4 ? 1 : -1) + (von === N - 1 && e.clientX > r.left + r.width * .4 ? -N : 0)); return; } // Klick: rechts vor, links zurück, am Ende von vorn
+  fahre(klamm(Math.round(ort - tempo * .42), von - 1, von + 1)); };
+fenster.addEventListener('pointerup', ende); fenster.addEventListener('pointercancel', ende);
+addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 0, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); fahre(Math.round(ziel) + d); } });
+new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) los(); }).observe(fenster);
+document.addEventListener('visibilitychange', los); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(masse, 120); });
+masse(); start();
+</script>
+</body>
+</html>

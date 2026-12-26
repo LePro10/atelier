@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+<!--
+Röntgenblick mit flüssigem Rand (Three.js 0.170)
+Wofür: ein Gegenstand mit sehenswertem Innenleben (Uhr, Lautsprecher, Schuh, Maschine); ebenso Tag/Nacht, Skizze/fertig, vorher/nachher.
+Wirkt, weil: beide Ebenen sind DASSELBE laufende 3D-Modell, zweimal gerendert, deckungsgleich auf den Bildpunkt. Der Fleck ist kein Kreis,
+  sondern eine kleine Flüssigkeit: Sie zieht dem Zeiger nach, reisst ab, schrumpft und bricht am Rand das Licht. Auch das Wort dahinter wechselt.
+Nicht nehmen, wenn: die zweite Ebene nichts Neues erzählt, oder wichtige Information nur unter dem Zeiger steht (darum die Knöpfe unten rechts).
+Stellschrauben (WERT): radius .1–.26 (Anteil der kleineren Seite) · schwund .6–2.2 (je höher, desto schneller trocknet die Spur) ·
+  strom .02–.12 (Unruhe des Randes) · linse 0–.05 (Brechung am Rand) · Dichte je Bauteil im dritten Wert von teil().
+Stolperfallen:
+  - Maske als eigenes kleines Bild (Viertel der Auflösung, HalfFloat, zwei Puffer im Wechsel); erst beim Zusammensetzen bei .5 scharf schneiden.
+  - Zeigerweg als STRECKE stempeln, nicht als Punkt, sonst perlt eine schnelle Bewegung in Einzelkreise.
+  - Abklingen mit dt rechnen, sonst ist der Fleck auf 120 Hz halb so gross.
+  - Röntgen: additiv, ohne Tiefentest, beide Seiten, Dichte ~ 1/|n·v|; danach 1 − exp(−Dichte). Mit normaler Transparenz wird es Milchglas.
+  - In Renderziele schreibt Three.js linear und ohne Tonwertkurve: beides am Schluss selbst anwenden.
+  - Bauteile zählen: gleiche Materialien teilen, Geometrien beim Verlassen nicht neu bauen.
+Ohne WebGL: zwei fertige Bilder (medien/licht-wecker-*.webp), oberes mit CSS-Maske am Zeiger. Test: ?ohnewebgl
+Handy / weniger Bewegung: Finger führt den Fleck, sonst wandert er selbst; bei reduced-motion steht er still auf dem Werk.
+-->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rassler, Wecker zum Aufziehen</title>
+<style>
+@font-face{font-family:"Big Shoulders";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/big-shoulders@5.2.5/files/big-shoulders-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--rot:#e5341c;--weiss:#fff6ee}
+*,::before,::after{box-sizing:border-box}*{margin:0}
+body{background:var(--rot);color:var(--weiss);font:600 clamp(19px,1.5vw,23px)/1.22 "Big Shoulders",Impact,sans-serif;overflow:hidden}
+.buehne{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;touch-action:none;cursor:none}
+.ersatz,.ersatz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ersatz img+img{-webkit-mask:radial-gradient(circle 190px at var(--x,50%) var(--y,58%),#000 96%,#0000);mask:radial-gradient(circle 190px at var(--x,50%) var(--y,58%),#000 96%,#0000)}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}.an canvas{opacity:1}
+.text{position:absolute;inset:0;padding:26px 34px 28px;display:grid;grid-template:auto 1fr auto/1fr auto;pointer-events:none}
+h1{font-weight:900;font-size:clamp(40px,4.6vw,72px);line-height:.88;letter-spacing:-.015em}
+.preis{text-align:right;font-weight:800;font-size:clamp(24px,2.2vw,34px);line-height:1}
+.satz{grid-row:3;max-width:17em;align-self:end}
+.teile{grid-row:3;grid-column:2;align-self:end;display:flex;flex-direction:column;align-items:flex-end}
+.teile button,.kauf{pointer-events:auto;font:inherit;font-weight:800;color:inherit;background:none;border:0;cursor:pointer;min-height:40px;padding:2px 0;position:relative}
+.teile button::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:3px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.teile button:hover::after,.teile button[aria-pressed=true]::after{transform:scaleX(1);transform-origin:left}
+:focus-visible{outline:3px solid var(--weiss);outline-offset:4px}
+.nackt .text{display:none}
+@media(max-width:700px){.text{padding:18px 18px 20px}.satz{max-width:11.5em}.teile button{min-height:38px}h1{font-size:44px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<main class="buehne">
+  <div class="ersatz"><img src="medien/licht-wecker-aussen.webp" alt="Roter Wecker mit zwei Glocken"><img src="medien/licht-wecker-innen.webp" alt="Röntgenbild desselben Weckers mit Zahnrädern und Federn"></div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="text">
+    <h1>Rassler<br>Nr. 3</h1><p class="preis">148 Franken</p>
+    <p class="satz">Kein Akku, keine App. Zwei Federn, elf Räder und eine Glocke, die man im Treppenhaus hört.</p>
+    <div class="teile" role="group" aria-label="Zeig mir im Röntgenbild"><button data-t="feder">Triebfeder</button><button data-t="unruh">Unruh</button><button data-t="hammer">Hammer und Glocken</button><button data-wecken>Jetzt wecken</button></div>
+  </div>
+</main>
+<script type="module">
+const WERT = { radius: .185, schwund: 1.15, strom: .055, linse: .022 };
+const $ = s => document.querySelector(s), buehne = $('.buehne'), leinwand = $('canvas'), frage = new URLSearchParams(location.search);
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, klamm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const nurEbene = frage.get('ebene'); if (nurEbene) document.body.classList.add('nackt');   // ?ebene=aussen|innen erzeugt die Ersatzbilder
+let zeiger = null, zuletzt = -9; // Lage in CSS-px
+buehne.addEventListener('pointermove', e => { const r = buehne.getBoundingClientRect(); zeiger = [e.clientX - r.left, e.clientY - r.top]; zuletzt = performance.now() / 1000; buehne.style.setProperty('--x', zeiger[0] + 'px'); buehne.style.setProperty('--y', zeiger[1] + 'px'); if (e.pointerType === 'mouse' && !e.target.closest('button')) waehle(null); });
+buehne.addEventListener('pointerdown', e => { if (!e.target.closest('button')) { const r = buehne.getBoundingClientRect(); zeiger = [e.clientX - r.left, e.clientY - r.top]; zuletzt = performance.now() / 1000; waehle(null); } });
+let wahl = null, wecken = 0; const knoepfe = [...document.querySelectorAll('[data-t]')];
+function waehle(t) { wahl = t; knoepfe.forEach(k => k.setAttribute('aria-pressed', k.dataset.t === t)); }
+knoepfe.forEach(k => k.onclick = () => waehle(wahl === k.dataset.t ? null : k.dataset.t)); $('[data-wecken]').onclick = () => { wecken = 1.9; waehle('hammer'); };
+
+async function start() {
+  if (frage.has('ohnewebgl') || !document.createElement('canvas').getContext('webgl2')) return;
+  const T = await import('three'); await document.fonts.load('900 40px "Big Shoulders"').catch(() => {});
+  const r = new T.WebGLRenderer({ canvas: leinwand, antialias: false, powerPreference: 'high-performance' }); r.autoClear = false; r.info.autoReset = true;
+  const szene = new T.Scene(), kam = new T.PerspectiveCamera(26, 1, .1, 60), uhr = new T.Group(); szene.add(uhr);
+
+  // ---- Studio: Umgebung aus hellen Flächen, damit Chrom etwas zu spiegeln hat
+  { const s = new T.Scene(); s.background = new T.Color('#7a1c10'); const flaeche = (w, h, x, y, z, f) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(f, f, f * .97), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+    flaeche(6, 2.6, -4, 6, 3, 9); flaeche(1.6, 8, 7, 1, 2.5, 5); flaeche(1, 7, -7, 0, 1, 3.5); flaeche(9, 1, 0, -5, 3, .5); flaeche(4, 4, 0, 2, -8, 1.2);
+    const boden = new T.Mesh(new T.CircleGeometry(12, 40), new T.MeshBasicMaterial({ color: '#8d1f10' })); boden.rotation.x = -Math.PI / 2; boden.position.y = -4; s.add(boden);
+    const p = new T.PMREMGenerator(r); szene.environment = p.fromScene(s, .025).texture; p.dispose(); }
+  const sonne = new T.DirectionalLight('#fff1e0', 3.5); sonne.position.set(-3, 5, 5); szene.add(sonne);
+
+  // ---- Werkstoffe
+  const lack = new T.MeshPhysicalMaterial({ color: '#d41f0c', roughness: .42, clearcoat: 1, clearcoatRoughness: .06 }), chrom = new T.MeshStandardMaterial({ color: '#f4f1ee', metalness: 1, roughness: .13, side: 2 }), schwarz = new T.MeshStandardMaterial({ color: '#181514', roughness: .4 }), glas = new T.MeshPhysicalMaterial({ color: '#fff', transparent: true, opacity: .045, roughness: .02, metalness: 0, envMapIntensity: 1.4, depthWrite: false });
+  const roentgen = {}; const xmat = d => roentgen[d] ??= new T.ShaderMaterial({ uniforms: { d: { value: d } }, side: 2, transparent: true, depthTest: false, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor,
+    vertexShader: 'varying vec3 n,v; void main(){ vec4 p = modelViewMatrix * vec4(position,1.); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec3 n,v; uniform float d; void main(){ float f = abs(dot(normalize(n), normalize(v))); gl_FragColor = vec4(d * min(1. / (f + .1), 5.)); }' });
+  const alle = [];
+  // teil(Geometrie, Aussenmaterial oder null, Röntgendichte oder 0, Elternteil, Ort)
+  const teil = (g, m, d, zu = uhr, ort) => { const k = new T.Mesh(g, m || xmat(d)); k.userData = { aussen: m, innen: d ? xmat(d) : null }; if (ort) k.position.set(...ort); zu.add(k); alle.push(k); return k; };
+  const gruppe = (zu = uhr, ort) => { const g = new T.Group(); if (ort) g.position.set(...ort); zu.add(g); return g; };
+  const dreh = (p, n = 96) => new T.LatheGeometry(p.map(a => new T.Vector2(...a)), n).rotateX(Math.PI / 2), stab = (r1, r2, h, n = 24) => new T.CylinderGeometry(r1, r2, h, n), stabZ = (r, h, n = 24) => new T.CylinderGeometry(r, r, h, n).rotateX(Math.PI / 2);
+  const platte = (s, h) => new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 40 });
+  const loch = (s, x, y, rr) => { const p = new T.Path(); p.absarc(x, y, rr, 0, Math.PI * 2, true); s.holes.push(p); };
+  const rohr = (pkt, rr, seg = 120) => new T.TubeGeometry(new T.CatmullRomCurve3(pkt.map(p => new T.Vector3(...p))), seg, rr, 8);
+  const spirale = (r0, r1, um, rr) => rohr(Array.from({ length: um * 14 }, (_, i, a) => { const t = i / (um * 14 - 1), w = t * um * Math.PI * 2, q = r0 + (r1 - r0) * t; return [Math.cos(w) * q, Math.sin(w) * q, 0]; }), rr, um * 40);
+  function rad(q, z, h, speichen = 5) { const s = new T.Shape(), t = q * Math.PI * 2 / z * .5; for (let i = 0; i < z; i++) for (const [a, b] of [[0, q - t], [.22, q + t * .6], [.5, q + t * .6], [.72, q - t]]) { const w = (i + a) / z * Math.PI * 2; s[i + a ? 'lineTo' : 'moveTo'](Math.cos(w) * b, Math.sin(w) * b); }
+    for (let i = 0; i < speichen; i++) { const p = new T.Path(), a = i / speichen * Math.PI * 2 + .13, b = (i + 1) / speichen * Math.PI * 2 - .13; p.absarc(0, 0, q * .78, a, b, false); p.absarc(0, 0, q * .3, b, a, true); s.holes.push(p); } loch(s, 0, 0, q * .07); return platte(s, h).translate(0, 0, -h / 2); }
+
+  // ---- Aussen
+  teil(dreh([[0, -.37], [.72, -.37], [.9, -.33], [.985, -.24], [1, -.1], [1, .2], [.985, .27], [.95, .31], [.92, .31], [.92, .18]]), lack, .05);
+  teil(new T.TorusGeometry(.955, .062, 24, 120), chrom, .07, uhr, [0, 0, .31]);
+  const blatt = document.createElement('canvas'); blatt.width = blatt.height = 1024; { const x = blatt.getContext('2d'); x.fillStyle = '#fff3dc'; x.fillRect(0, 0, 1024, 1024); x.translate(512, 512); x.fillStyle = '#1b1513'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    for (let i = 0; i < 60; i++) { x.save(); x.rotate(i * Math.PI / 30); x.fillRect(i % 5 ? -2.5 : -6, -486, i % 5 ? 5 : 12, i % 5 ? 20 : 34); x.restore(); } x.font = '900 158px "Big Shoulders"'; for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; x.fillText(i, Math.sin(a) * 366, -Math.cos(a) * 366 + 8); } x.font = '800 58px "Big Shoulders"'; x.fillText('Rassler', 0, -168); x.fillStyle = '#d41f0c'; x.font = '700 34px "Big Shoulders"'; x.fillText('zum Aufziehen', 0, 178); }
+  const blattT = new T.CanvasTexture(blatt); blattT.colorSpace = T.SRGBColorSpace; blattT.anisotropy = 8; teil(new T.CircleGeometry(.925, 80), new T.MeshStandardMaterial({ map: blattT, roughness: .75 }), .016, uhr, [0, 0, .19]);
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; teil(new T.SphereGeometry(.024, 12, 8), null, .22, uhr, [Math.sin(a) * .84, Math.cos(a) * .84, .2]); } // Leuchtpunkte, nur im Röntgenbild
+  const zeig = (l, b, m, z, d) => { const s = new T.Shape(); s.moveTo(-b * .6, -l * .16); s.lineTo(b * .6, -l * .16); s.lineTo(b, l * .55); s.lineTo(0, l); s.lineTo(-b, l * .55); return teil(platte(s, .018), m, d, uhr, [0, 0, z]); };
+  const hStd = zeig(.5, .052, schwarz, .215, .3), hMin = zeig(.77, .038, schwarz, .245, .3), hAlarm = zeig(.36, .02, lack, .2, .16), hSek = zeig(.7, .01, lack, .272, .2); teil(stabZ(.045, .1), chrom, .2, uhr, [0, 0, .26]);
+  { const k = new T.SphereGeometry(2.05, 64, 24, 0, Math.PI * 2, 0, Math.asin(.92 / 2.05)).rotateX(Math.PI / 2).translate(0, 0, -2.05 * Math.cos(Math.asin(.92 / 2.05)) + .33); teil(k, glas, .012); }
+  const glocken = []; for (const s of [-1, 1]) { const g = gruppe(); g.rotation.z = -s * .6; g.userData.z = g.rotation.z; glocken.push(g);
+    teil(stab(.035, .05, .3), chrom, .16, g, [0, 1.1, 0]);
+    const p = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * Math.PI / 2; p.push(new T.Vector2(Math.sin(a) * .47, Math.cos(a) * .36)); } p.push(new T.Vector2(.485, -.03), new T.Vector2(.455, -.03)); for (let i = 26; i >= 0; i--) { const a = i / 26 * Math.PI / 2; p.push(new T.Vector2(Math.sin(a) * .445, Math.cos(a) * .335)); }
+    teil(new T.LatheGeometry(p, 72), chrom, .075, g, [0, 1.2, 0]); teil(stab(.06, .075, .06), chrom, .2, g, [0, 1.585, 0]); teil(new T.SphereGeometry(.05, 20, 14), chrom, .15, g, [0, 1.63, 0]);
+    const f = gruppe(); f.rotation.z = Math.PI + s * .62; teil(stab(.075, .055, .34), chrom, .12, f, [0, 1.13, 0]); teil(new T.SphereGeometry(.088, 28, 18), schwarz, .1, f, [0, 1.32, 0]); }
+  teil(rohr([[-.9, 1.33, 0], [-.94, 1.56, 0], [-.66, 1.81, 0], [0, 1.9, 0], [.66, 1.81, 0], [.94, 1.56, 0], [.9, 1.33, 0]], .036), chrom, .15);
+  const hammer = gruppe(uhr, [0, .82, 0]); teil(stab(.02, .024, .62), chrom, .2, hammer, [0, .36, 0]); teil(new T.CylinderGeometry(.075, .075, .2, 28).rotateZ(Math.PI / 2), chrom, .24, hammer, [0, .68, 0]);
+
+  // ---- Innen: Platinen, Räderwerk, Federn, Unruh, Schlüssel
+  for (const z of [-.26, .09]) { const s = new T.Shape(); s.absarc(0, 0, .78, 0, Math.PI * 2); for (const [x, y, q] of [[.36, .42, .13], [-.16, .12, .1], [.52, -.02, .09], [-.52, .02, .12], [0, -.55, .1]]) loch(s, x, y, q); teil(platte(s, .022), null, .02, uhr, [0, 0, z]); }
+  for (const w of [.7, 2.3, 3.6, 5.6]) { teil(stabZ(.028, .36), null, .13, uhr, [Math.cos(w) * .71, Math.sin(w) * .71, -.08]); teil(stabZ(.05, .03, 6), null, .2, uhr, [Math.cos(w) * .71, Math.sin(w) * .71, .12]); }
+  const raeder = []; const lager = (x, y, z, q, n, tempo, sp, d = .15) => { const g = gruppe(uhr, [x, y, z]); teil(rad(q, n, .035, sp), null, d, g); teil(rad(.062, 8, .11, 0), null, .16, g, [0, 0, .06]); teil(stabZ(.014, .4), null, .22, g); raeder.push([g, tempo]); return g; };
+  const f1 = lager(-.33, -.33, -.12, .37, 46, .14, 0, .05), f2 = lager(.36, -.36, -.15, .33, 42, -.1, 0, .05); for (const [f, q] of [[f1, .3], [f2, .27]]) { const s = teil(spirale(.05, q, 6, .011), null, .13, f); s.scale.z = 5; }
+  lager(0, 0, -.03, .33, 40, -.5, 5); lager(.3, .27, .03, .27, 34, .9, 4); lager(.12, .55, -.07, .21, 28, -1.7, 5); const anker = lager(-.13, .59, 0, .12, 15, 2.6, 3, .16);
+  const unruh = gruppe(uhr, [-.44, .28, -.14]); teil(new T.TorusGeometry(.25, .02, 12, 80), null, .2, unruh); for (const w of [0, 1.571]) { const b = teil(new T.BoxGeometry(.49, .028, .02), null, .15, unruh); b.rotation.z = w; } for (let i = 0; i < 10; i++) teil(new T.SphereGeometry(.018, 8, 6), null, .24, unruh, [Math.cos(i * .628) * .275, Math.sin(i * .628) * .275, 0]); const haar = teil(spirale(.03, .17, 7, .005), null, .16, unruh, [0, 0, .04]);
+  for (const [x, y] of [[-.33, -.33], [.36, -.36]]) { teil(stabZ(.022, .3), chrom, .16, uhr, [x, y, -.5]); const fl = teil(new T.TorusGeometry(.085, .02, 10, 30), chrom, .12, uhr, [x - .09, y, -.64]); teil(new T.TorusGeometry(.085, .02, 10, 30), chrom, .12, uhr, [x + .09, y, -.64]); }
+
+  // ---- Wort im Hintergrund, je Ebene ein anderes (R = aussen, G = innen, B = kleine Filmzeichen)
+  const wort = document.createElement('canvas'), wortT = new T.CanvasTexture(wort); wortT.generateMipmaps = false; wortT.minFilter = T.LinearFilter;
+  function male(B, H, d) { wort.width = B * d; wort.height = H * d; const x = wort.getContext('2d'); x.scale(d, d); x.fillStyle = '#000'; x.fillRect(0, 0, B, H); x.globalCompositeOperation = 'lighter'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    const setze = (w, farbe, strich) => { x.font = '900 400px "Big Shoulders"'; const m = x.measureText(w), hoehe = m.actualBoundingBoxAscent, f = B * .965 / m.width, g = Math.min(H * (B < 700 ? .34 : .8) / hoehe, f * (B < 700 ? 3.4 : 1.6)); x.save(); x.translate(B / 2, H * (B < 700 ? .45 : .865)); x.scale(f, g); x[strich ? 'strokeStyle' : 'fillStyle'] = farbe; x.lineWidth = 5; x[strich ? 'strokeText' : 'fillText'](w, 0, 0); x.restore(); };
+    setze('WACH!', '#f00'); setze('TICK', '#0f0', true); x.fillStyle = '#00f'; x.textAlign = 'left'; x.font = '800 15px "Big Shoulders"'; const y = H * .5; for (let i = 0; i <= 20; i++) x.fillRect(B * .5 - 420 + i * 42, H * (B < 700 ? .8 : .955), 2, i % 5 ? 7 : 14); wortT.dispose(); wortT.needsUpdate = true; }
+
+  // ---- Renderziele und Schlussbild
+  const ziel = (s, typ = T.HalfFloatType) => new T.WebGLRenderTarget(4, 4, { type: typ, samples: s, depthBuffer: s > 0 }), rtA = ziel(4), rtX = ziel(4); let m0 = ziel(0), m1 = ziel(0);
+  const voll = new T.PlaneGeometry(2, 2), eck = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), vs = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }', rausch = 'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+1.), f.x), f.y); }';
+  const pass = (u, f) => { const m = new T.ShaderMaterial({ uniforms: Object.fromEntries(Object.entries(u).map(([k, v]) => [k, { value: v }])), vertexShader: vs, fragmentShader: rausch + f, depthTest: false, depthWrite: false }), s = new T.Scene(); s.add(new T.Mesh(voll, m)); return { m, s, u: m.uniforms }; };
+  const fluss = pass({ K: null, R: new T.Vector2(), P: new T.Vector2(), Q: new T.Vector2(), q: .1, a: 1, t: 0, dt: .016, W: WERT.strom, S: WERT.schwund }, `varying vec2 u; uniform sampler2D K; uniform vec2 R, P, Q; uniform float q, a, t, dt, W, S;
+    void main(){ vec2 s = vec2(R.x / R.y, 1.), p = u * s, w = P - Q; float e = .01;
+      vec2 f = p * 4.5 + vec2(0., t * .35); vec2 r = vec2(n(f + vec2(0., .1)) - n(f - vec2(0., .1)), n(f - vec2(.1, 0.)) - n(f + vec2(.1, 0.))) * W * 6.;   // wirbelnde Strömung
+      float z = exp(-dot(p - P, p - P) / (q * q * 1.6)); vec2 v = r * dt + w * z * .55; vec2 c = u - v / s, o = 1.4 / R;
+      float k = texture2D(K, c).r * .52 + (texture2D(K, c + vec2(o.x, 0.)).r + texture2D(K, c - vec2(o.x, 0.)).r + texture2D(K, c + vec2(0., o.y)).r + texture2D(K, c - vec2(0., o.y)).r) * .12;
+      k = max(0., k * exp(-dt * S) - dt * .05);
+      float g = clamp(dot(p - Q, w) / max(dot(w, w), 1e-6), 0., 1.), d = length(p - Q - w * g) / (q * (.84 + .34 * n(p * 5. + t * .5)));
+      gl_FragColor = vec4(max(k, a * smoothstep(1.35, .55, d)), 0., 0., 1.); }`);
+  const schluss = pass({ A: null, X: null, K: null, W: wortT, R: new T.Vector2(), L: WERT.linse, B: new T.Vector3(), t: 0, e: 0 }, `varying vec2 u; uniform sampler2D A, X, K, W; uniform vec2 R; uniform vec3 B; uniform float L, t, e;
+    vec3 ton(vec3 x){ x *= 1.02; x = clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); return mix(x * 12.92, 1.055 * pow(x, vec3(1. / 2.4)) - .055, step(.0031, x)); }
+    vec3 aussen(vec2 c){ vec4 o = texture2D(A, c); float w = texture2D(W, c).r; float l = smoothstep(1.15, .1, length((c - vec2(.36, .74)) * vec2(R.x / R.y * .62, 1.)));
+      vec3 g = mix(vec3(.75, .125, .06), vec3(.945, .27, .15), l); g = mix(g, g * vec3(.80, .66, .62), w);
+      vec2 b = (c - B.xy) * vec2(R.x / R.y, 1.) / B.z; g *= 1. - .5 * exp(-dot(b * vec2(1., 5.6), b * vec2(1., 5.6)) * 1.3) - .34 * exp(-dot(b * vec2(1.5, 17.), b * vec2(1.5, 17.)));
+      return o.a > .001 ? g * (1. - o.a) + ton(o.rgb / max(o.a, .001)) * o.a : g; }
+    vec3 innen(vec2 c){ float d = texture2D(X, c).r, w = texture2D(W, c).g, z = texture2D(W, c).b; float f = 1. - exp(-d * 1.3); float v = smoothstep(1.2, .2, length((c - .5) * vec2(R.x / R.y * .7, 1.)));
+      vec3 g = mix(vec3(.012, .05, .085), vec3(.03, .15, .22), v); g += w * vec3(.10, .30, .36) * (1. - f) + z * .5;
+      g = mix(g, mix(vec3(.23, .62, .72), vec3(.95, 1., .99), smoothstep(.2, .95, f)), f); return g + (n(c * R * .55) - .5) * .035; }
+    void main(){ vec2 o = 1.5 / vec2(textureSize(K, 0)); float m = texture2D(K, u).r; vec2 g = vec2(texture2D(K, u + vec2(o.x, 0.)).r - texture2D(K, u - vec2(o.x, 0.)).r, texture2D(K, u + vec2(0., o.y)).r - texture2D(K, u - vec2(0., o.y)).r);
+      if (e > 0.) m = e - 1.; float w = max(fwidth(m), .002), s = smoothstep(.5 - w, .5 + w, m), nah = exp(-pow((m - .5) / .13, 2.)); vec2 r = g / max(length(g), .02);
+      vec3 a = aussen(u - r * nah * L * vec2(R.y / R.x, 1.)), i = innen(u + r * nah * L * 1.5 * vec2(R.y / R.x, 1.));
+      a *= 1. - .3 * smoothstep(.2, .5, m) * (1. - s);                                        // die Flüssigkeit wirft Schatten
+      vec3 c = mix(a, i, s); float li = dot(r, normalize(vec2(.55, -.8)));                      // Glanz auf dem Wulst, Licht von links oben
+      float wulst = smoothstep(.72, .5, m) * s; c += wulst * (pow(max(li, 0.), 3.) * .85 + pow(max(-li, 0.), 5.) * .35 + .10) * vec3(.85, 1., 1.);
+      c += (h(gl_FragCoord.xy + t) - .5) * .03; gl_FragColor = vec4(c, 1.); }`);
+
+  let B = 1, H = 1, kx = 0, ky = 0, zeit = 0, letzte = 0, sichtbar = true, laeuft = false, mx = 0, my = 0, vx = 0, vy = 0, erst = true;
+  function masse() { B = buehne.clientWidth; H = buehne.clientHeight; const d = Math.min(devicePixelRatio || 1, 1.75); r.setPixelRatio(d); r.setSize(B, H, false); rtA.setSize(B * d, H * d); rtX.setSize(B * d, H * d); const q = Math.min(1, 420 / Math.min(B, H)); for (const m of [m0, m1]) m.setSize(Math.round(B * q), Math.round(H * q));
+    kam.aspect = B / H; const schmal = B < 700; kam.position.set(0, .25, schmal ? 11.6 : 8.7); kam.setViewOffset(B, H, 0, schmal ? H * .065 : 0, B, H); kam.updateProjectionMatrix(); kam.updateMatrixWorld(); fluss.u.R.value.set(m0.width, m0.height); schluss.u.R.value.set(B, H); male(B, H, Math.min(d, 1.5)); }
+  const pv = new T.Vector3(); const ort = (x, y, z = 0) => { pv.set(x, y, z).applyMatrix4(uhr.matrixWorld).project(kam); return [(pv.x * .5 + .5) * B, (.5 - pv.y * .5) * H]; };
+  const ORTE = { feder: [-.05, -.36], unruh: [-.4, .32], hammer: [0, 1.42] };
+  function takt(jetzt) {
+    if (!sichtbar || document.hidden) { laeuft = false; return; } requestAnimationFrame(takt);
+    const dt = Math.min(.033, Math.max(.001, (jetzt - letzte) / 1000)); /* nie negativ: rAF-Zeit liegt nach langem Laden vor performance.now() */ letzte = jetzt; zeit += dt; const t = zeit, s = jetzt / 1000;
+    // Uhrwerk: Sekunde springt mit Nachfedern, Räder laufen in Schritten mit
+    const sek = Math.floor(t * 2), f = (t * 2) % 1, ruck = sek + 1 - Math.exp(-f * 11) * Math.cos(f * 26); const lauf = ruhig ? 0 : ruck / 2;
+    hSek.rotation.z = -lauf * Math.PI / 30 - 2.4; hMin.rotation.z = -lauf / 1800 * Math.PI - 1.05; hStd.rotation.z = 1.75; hAlarm.rotation.z = -2.75; for (const [g, v] of raeder) g.rotation.z = lauf * v; if (!ruhig) { unruh.rotation.z = Math.sin(t * 6.283) * 1.9; haar.scale.setScalar(1 + .1 * Math.sin(t * 6.283)); }
+    wecken = Math.max(0, wecken - dt); const alarm = ruhig ? 0 : Math.min(1, wecken * 3); hammer.rotation.z = Math.sin(t * 74) * .23 * alarm; glocken.forEach((g, i) => g.rotation.z = g.userData.z + Math.sin(t * 74 + i * 2) * .02 * alarm);
+    const px = zeiger && !wahl ? zeiger[0] / B - .5 : 0, py = zeiger && !wahl ? zeiger[1] / H - .5 : 0, z = 1 - Math.exp(-dt * 3.2); kx += (px - kx) * z; ky += (py - ky) * z;
+    uhr.rotation.set(.05 + ky * .28, -.32 + kx * .75 + (ruhig ? 0 : Math.sin(t * .5) * .04), Math.sin(t * 61) * .016 * alarm); uhr.position.set(Math.sin(t * 83) * .012 * alarm, -.42 + Math.abs(Math.sin(t * 47)) * .035 * alarm, 0); uhr.updateMatrixWorld();
+    // Ziel des Flecks: Knopf, Zeiger oder eigene Wanderung
+    const frei = !zeiger || (matchMedia('(pointer:coarse)').matches && s - zuletzt > 1.8) || s - zuletzt > 9; let p, steif = 60;
+    if (wahl) { p = ort(...ORTE[wahl]); steif = 26; } else if (!frei) { p = zeiger; steif = 190; } else { const w = ruhig ? 0 : t; p = ort(-.08 + Math.sin(w * .62) * .72, .12 + Math.sin(w * .94 + .4) * .82); steif = 14; }
+    if (erst) { [mx, my] = ruhig ? p : [-B * .12, H * .22]; erst = false; } /* Auftakt: der Fleck schiesst von links herein und zieht eine Bahn frei */ const ox = mx, oy = my; vx += ((p[0] - mx) * steif - vx * 2 * Math.sqrt(steif) * .82) * dt; vy += ((p[1] - my) * steif - vy * 2 * Math.sqrt(steif) * .82) * dt; mx += vx * dt; my += vy * dt;
+    fluss.u.K.value = m0.texture; fluss.u.P.value.set(mx / H, 1 - my / H); fluss.u.Q.value.set(ox / H, 1 - oy / H); fluss.u.q.value = WERT.radius * Math.min(B, H) / H * (B < 700 ? 1.45 : 1) * (.75 + .25 * Math.min(1, t * 1.2)); fluss.u.t.value = t; fluss.u.dt.value = dt; r.setRenderTarget(m1); r.render(fluss.s, eck); [m0, m1] = [m1, m0];
+    r.setClearColor(0, 0); for (const k of alle) { k.visible = !!k.userData.aussen; if (k.visible) k.material = k.userData.aussen; } r.setRenderTarget(rtA); r.clear(); r.render(szene, kam);
+    for (const k of alle) { k.visible = !!k.userData.innen; if (k.visible) k.material = k.userData.innen; } r.setRenderTarget(rtX); r.clear(); r.render(szene, kam);
+    const u = schluss.u, fu = ort(0, -1.17), re = ort(1, -1.17); u.A.value = rtA.texture; u.X.value = rtX.texture; u.K.value = m0.texture; u.t.value = t % 7; u.B.value.set(fu[0] / B, 1 - fu[1] / H - .012, Math.abs(re[0] - fu[0]) / H * 1.15); u.e.value = nurEbene ? (nurEbene === 'innen' ? 2 : 1) : 0;
+    r.setRenderTarget(null); r.render(schluss.s, eck);
+  }
+  const los = () => { if (!laeuft) { laeuft = true; letzte = performance.now(); requestAnimationFrame(takt); } };
+  masse(); los(); requestAnimationFrame(() => requestAnimationFrame(() => buehne.classList.add('an')));
+  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) los(); }).observe(buehne); document.addEventListener('visibilitychange', los); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(masse, 120); });
+  leinwand.addEventListener('webglcontextlost', () => buehne.classList.remove('an'));
+}
+start().catch(e => console.warn('Röntgenblick ohne WebGL:', e));
+</script>
+</body>
+</html>

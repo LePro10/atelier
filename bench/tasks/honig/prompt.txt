@@ -1,0 +1,1 @@
+Mach mir eine Webseite für unseren Honig, Infos liegen in produkt/. Die Leute sollen Lust bekommen und das Dreierset bestellen. Speichere sie im Ordner ausgabe/ (index.html), direkt im Browser zu öffnen.

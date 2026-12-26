@@ -1,0 +1,1 @@
+Mach eine Webseite für das Ramen-Lokal, die Infos stehen in lokal/. Speichere sie im Ordner ausgabe/ (index.html), so dass man sie direkt im Browser öffnen kann.

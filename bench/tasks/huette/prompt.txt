@@ -1,0 +1,1 @@
+mach eine webseite für die berghütte von meiner tante, infos liegen in haus/. die leute sollen lust bekommen und eine übernachtung anfragen. speichern im ordner ausgabe/ (index.html) so dass ich es direkt im browser öffnen kann

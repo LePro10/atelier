@@ -1,0 +1,250 @@
+<!doctype html>
+<!--
+LEITSTAND FÜR VIELES GLEICHZEITIG (Szene: «Kaltlauf», Medikamente auf der Strasse)
+Wofür: Oberflächen, in denen 8 bis 40 Dinge parallel laufen: Touren, Proben, Druckaufträge, Operationssäle.
+Wirkt, weil: alle Zeilen eine Zeitachse teilen. Links von «Jetzt» steht, was war (Temperaturkurve), rechts, was kommt
+  (Halte). Dringendes wird GRÖSSER und rückt hoch, Ruhiges schrumpft; es braucht keine Kacheln mit Kennzahlen.
+  Farbe gibt es nur für Zustände, die etwas verlangen. Grund und Handlung stehen als Satz in der Zeile.
+Nicht nehmen, wenn: es weniger als 5 Dinge sind oder Zeit keine Rolle spielt (dann Tabelle oder Karte).
+Stellschrauben: HOEHE je Stufe (ruhig 34–44, dringend 96–130) · PPM Pixel je Minute (3–7) · JETZT Lage der Linie
+  (.28–.4 der Bahn) · RATE Zeitraffer · --weg Dauer der Umordnung (.5–.8 s) · Schwellen in stufe().
+Stolperfallen: Zeilen absolut setzen und nur transform + clip-path ändern, sonst ruckelt jede Umordnung.
+  Nicht bei jedem Messwert neu sortieren, nur beim Wechsel der Stufe, sonst zappelt die Liste unter dem Zeiger.
+  View Transition: Namen erst im Moment des Klicks vergeben und danach entfernen (doppelte Namen brechen alles ab);
+  root nicht mitblenden, sonst friert die laufende Tafel ein. old/new mit object-fit:none, sonst quetscht der Text.
+  Ziffern tabellarisch, sonst zittert jede Zahl.
+Handy / weniger Bewegung: Zeile wird zweistöckig, Einzelheiten füllen den Schirm. Ohne Bewegung wird sofort umgesetzt.
+-->
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaltlauf Leitstand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--grund:#dfe6e8;--blatt:#fff;--blatt2:#f3f6f7;--tinte:#0c1f26;--leise:#51656d;--linie:#c6d1d5;--band:#d8ecf3;--kurve:#14708f;
+ --rot:#c9240f;--rotfl:#ffe3dc;--rotkn:#c9240f;--gelb:#8a5300;--gelbfl:#ffefc4;--wahl:#0c1f26;--weg:.68s;--k:cubic-bezier(.3,1.02,.32,1)}
+.nacht{--grund:#0a171c;--blatt:#13252c;--blatt2:#0f1f25;--tinte:#e6f0f2;--leise:#93a9b1;--linie:#28404a;--band:#173943;--kurve:#6cc7e4;
+ --rot:#ff8b76;--rotfl:#43201b;--rotkn:#d9361f;--gelb:#ffc65a;--gelbfl:#3a2d10;--wahl:#e6f0f2}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:500 15px/1.25 "Sofia Sans Semi Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;color:var(--tinte);background:var(--grund);display:grid;grid-template-rows:auto auto 1fr auto;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--kurve);outline-offset:2px}
+.kopf{display:flex;align-items:center;gap:26px;padding:12px 20px 10px}
+h1{font-size:21px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+h1 svg{width:22px;height:22px}
+.lage{font-size:17px;color:var(--leise);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lage b{color:var(--tinte);font-weight:700}.lage .r{color:var(--rot)}
+.tempo{display:flex;background:color-mix(in srgb,var(--tinte) 8%,transparent);border-radius:8px;padding:2px;position:relative}
+.tempo button{padding:5px 11px;border-radius:6px;font-weight:600;font-size:14px;min-width:50px;color:var(--leise)}.tempo [aria-pressed=true]{background:var(--blatt);color:var(--tinte);box-shadow:0 1px 2px #0c1f2622}
+.suche{display:flex;align-items:center;gap:36px;background:var(--blatt);border-radius:8px;padding:7px 8px 7px 13px;color:var(--leise);font-size:15px}
+kbd{font:600 12px/1 inherit;font-family:inherit;padding:3px 6px;border-radius:4px;background:color-mix(in srgb,var(--tinte) 9%,transparent);color:var(--tinte);white-space:nowrap}
+.lineal{position:relative;height:30px;margin:0 20px;overflow:hidden}
+.lineal .spur{position:absolute;inset:0;left:var(--bx);right:var(--rx);overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 calc(var(--jx) - 56px),#0000 calc(var(--jx) - 40px),#0000 calc(var(--jx) + 40px),#000 calc(var(--jx) + 56px));mask:linear-gradient(90deg,#000 calc(var(--jx) - 56px),#0000 calc(var(--jx) - 40px),#0000 calc(var(--jx) + 40px),#000 calc(var(--jx) + 56px))}
+.lineal .band{position:absolute;inset:0;will-change:transform}
+.lineal .band span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--leise)}
+.jetztmarke{position:absolute;left:calc(var(--bx) + var(--jx));bottom:2px;transform:translateX(-50%);background:var(--tinte);color:var(--grund);border-radius:5px;padding:4px 8px;font-weight:700;font-size:14px;line-height:1;z-index:2}
+.tafel{position:relative;margin:0 20px;overflow:hidden auto;overscroll-behavior:contain;outline:none;scrollbar-width:none}
+.tafel::-webkit-scrollbar{display:none}
+.innen{position:relative}
+.jetztlinie{position:absolute;top:0;bottom:0;left:calc(var(--bx) + var(--jx));width:2px;margin-left:-1px;background:var(--tinte);z-index:0;pointer-events:none}
+.bahn::after{content:"";position:absolute;top:0;bottom:0;left:var(--jx);width:2px;margin-left:-1px;background:var(--tinte)}
+.gruppe{position:absolute;left:0;top:0;height:30px;padding:9px 4px 0;font-weight:700;font-size:14.5px;transition:transform var(--weg) var(--k),opacity .3s;display:flex;gap:7px}
+.gruppe i{font-style:normal;color:var(--leise)}.gruppe.leer{opacity:0}
+/* Zeile: immer voll hoch, sichtbar ist nur der Ausschnitt */
+.zeile{position:absolute;left:0;right:0;top:0;height:var(--voll);--f:var(--blatt);background:var(--f);cursor:default;transition:transform var(--weg) var(--k),clip-path var(--weg) var(--k),background-color .5s;contain:layout style;will-change:transform,clip-path;user-select:none}
+.zeile[data-s="2"]{--f:var(--rotfl)}.zeile[data-s="1"]{--f:var(--gelbfl)}.zeile[data-s="-1"]{--f:var(--blatt2)}
+.zeile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--wahl);transform:scaleX(0);transform-origin:0 0;transition:transform .16s}
+.zeile.an::before{transform:none}.zeile[data-s="0"]:hover{--f:color-mix(in srgb,var(--blatt) 82%,var(--band))}
+.schild{position:absolute;left:14px;top:8px;height:22px;display:flex;align-items:center;gap:5px;border:1.5px solid #0c1f26;border-radius:4px;background:#fff;color:#0c1f26;font-weight:700;font-size:14px;padding:0 6px 0 3px;line-height:1;letter-spacing:.01em}
+.schild i{width:11px;height:12px;border-radius:1.5px;background:var(--wappen,#1b6fc4);display:block}
+.wer{position:absolute;left:131px;top:9.5px;width:206px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15.5px}
+.wer b{font-weight:700}.wer span{color:var(--leise)}
+.grund{position:absolute;left:14px;top:37px;width:316px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-s="1"] .grund{color:var(--gelb)}[data-s="2"] .grund{color:var(--rot);font-size:17px}
+[data-s="1"] .grund,[data-s="2"] .grund{opacity:1;transition-delay:.15s}
+.tun{position:absolute;z-index:7;left:14px;top:67px;display:flex;gap:7px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .3s,transform .4s var(--k),visibility 0s .3s}
+[data-s="2"] .tun{opacity:1;visibility:visible;transform:none;transition-delay:.25s,.25s,0s}
+.kn{padding:6px 11px;border-radius:7px;font-weight:700;font-size:14.5px;line-height:1.15;background:color-mix(in srgb,var(--tinte) 9%,transparent);transition:background .15s,transform .12s;white-space:nowrap}.kn:hover{background:color-mix(in srgb,var(--tinte) 16%,transparent)}.kn:active{transform:scale(.97)}
+.kn.haupt{background:var(--rotkn);color:#fff}.kn.haupt:hover{background:color-mix(in srgb,var(--rotkn) 86%,#000)}
+.bahn{position:absolute;left:var(--bx);right:var(--rx);top:0;bottom:0;overflow:hidden}
+.fluss{position:absolute;left:0;top:0;bottom:0;will-change:transform}
+.kurve{position:absolute;left:0;top:7px;height:24px;overflow:visible}.kurve g{transition:transform var(--weg) var(--k)}
+[data-s="1"] .kurve g{transform:scaleY(1.8)}[data-s="2"] .kurve g{transform:scaleY(3.75)}
+.kurve path{fill:none;stroke:var(--kurve);stroke-width:1.75;vector-effect:non-scaling-stroke;stroke-linejoin:round}[data-s="2"] .kurve path{stroke:var(--rot);stroke-width:2.5}[data-s="1"] .kurve path{stroke-width:2}
+.kurve rect{fill:var(--band)}[data-s="2"] .kurve rect{fill:color-mix(in srgb,var(--rotkn) 13%,transparent)}[data-s="1"] .kurve rect{fill:color-mix(in srgb,#b87800 16%,transparent)}
+.zukunft{position:absolute;left:var(--jx);right:0;top:0;bottom:0;background:inherit}
+.zukunft::before{content:"";position:absolute;left:0;right:0;top:18.5px;height:1.5px;background:var(--linie)}[data-s="2"] .zukunft::before,[data-s="1"] .zukunft::before{background:color-mix(in srgb,var(--tinte) 25%,transparent)}
+.halt{position:absolute;top:0;left:0;height:38px;white-space:nowrap;font-size:14.5px;display:flex;align-items:center;transition:opacity .3s}
+.halt i{width:11px;height:11px;border-radius:50%;background:var(--tinte);margin-left:-5.5px;flex:none}
+.halt.war i{background:var(--blatt);border:2px solid var(--leise)}.halt.war{opacity:.0}
+.halt span{background:var(--f);padding:0 7px 0 5px;transition:background-color .5s}.halt b{font-weight:700}
+.halt em{position:absolute;height:5px;top:16.5px;right:100%;margin-right:5px;background:repeating-linear-gradient(90deg,#c98a1b 0 3px,transparent 3px 5px);width:var(--spaet,0);font-style:normal}
+[data-s="2"] .halt em{background:repeating-linear-gradient(90deg,var(--rotkn) 0 3px,transparent 3px 5px)}
+.halt.fern{opacity:0}
+.temp{position:absolute;left:calc(var(--bx) + var(--jx));top:7px;transform:translateX(-50%);z-index:6;min-width:52px;text-align:center;background:var(--tinte);color:var(--blatt);border-radius:6px;font-weight:700;font-size:15.5px;line-height:24px;height:24px;padding:0 7px}
+[data-s="2"] .temp{background:var(--rotkn);color:#fff}[data-s="-1"] .temp{background:var(--linie);color:var(--tinte)}
+.stand{position:absolute;right:14px;top:9.5px;width:calc(var(--rx) - 26px);text-align:right;font-size:15.5px;white-space:nowrap}
+.stand b{font-weight:700}.stand u{text-decoration:none;color:var(--leise)}.stand u.sp{color:var(--gelb);font-weight:700}[data-s="2"] .stand u.sp{color:var(--rot)}
+.fuss{display:flex;gap:20px;align-items:center;padding:9px 20px 11px;color:var(--leise);font-size:14px;min-height:42px}.fuss span{white-space:nowrap}
+.fuss .melde{margin-left:auto;color:var(--tinte);font-weight:600;font-size:15px;display:flex;gap:12px;align-items:center;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .4s var(--k)}.fuss .melde.da{opacity:1;transform:none}.melde button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* Einzelheiten */
+.akte{position:fixed;right:20px;top:56px;max-height:calc(100dvh - 72px);width:min(560px,calc(100vw - 40px));background:var(--blatt);z-index:20;border-radius:14px;box-shadow:0 24px 60px -12px #0c1f2655,0 0 0 1px #0c1f2612;padding:20px 24px;overflow:auto;scrollbar-width:none;display:none}
+.akte.da{display:block}
+.akte .schild{position:static;display:inline-flex;height:32px;font-size:20px;padding:0 9px 0 5px;border-width:2px;border-radius:6px;gap:7px}.akte .oben .schild{color:#0c1f26}.akte .schild i{width:15px;height:17px}
+.akte .oben{display:flex;align-items:center;gap:12px;margin-bottom:14px}.akte .oben p{flex:1;line-height:1.2}.akte .oben b{font-size:17px}.akte .oben span{color:var(--leise)}
+.akte .messung{display:flex;align-items:flex-end;gap:18px;margin-bottom:6px}
+.akte .temp{position:static;transform:none;background:none!important;color:var(--tinte);font-size:76px;height:64px;line-height:64px;font-weight:700;letter-spacing:-.035em;padding:0;text-align:left;min-width:0;flex:none}.akte[data-s="2"] .temp{color:var(--rot)}
+.akte .urteil{font-size:17px;line-height:1.25;padding-bottom:3px;max-width:27ch}.akte .urteil b{display:block;font-weight:700}
+.akte[data-s="2"] .urteil b{color:var(--rot)}.akte[data-s="1"] .urteil b{color:var(--gelb)}
+.akte canvas{width:100%;height:150px;display:block;margin:8px 0 14px}
+.akte .tun{position:static;opacity:1;visibility:visible;transform:none;margin-bottom:18px}.akte .kn{padding:9px 14px;font-size:16px}
+.akte .zwei{display:grid;grid-template-columns:1fr 210px;gap:22px;border-top:1px solid var(--linie);padding-top:14px}
+.akte h2{font-size:15px;font-weight:700;margin-bottom:9px}
+.akte ol{list-style:none;padding:0;position:relative}.akte ol li{display:grid;grid-template-columns:15px 48px 1fr auto;gap:7px;padding:5px 0;align-items:center;position:relative}
+.akte ol li::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--tinte);z-index:1}.akte ol li:not(:last-child)::after{content:"";position:absolute;left:4.5px;top:50%;height:100%;width:2px;background:var(--linie)}
+.akte ol li.war::before{background:var(--blatt);border:2px solid var(--leise)}.akte ol li.war{color:var(--leise)}.akte ol b{font-weight:700}.akte ol .sp{color:var(--gelb);font-weight:700}
+.akte svg.netz{width:100%;height:auto;overflow:visible}.netz text{font-size:12.5px;font-weight:600;fill:var(--leise)}.netz .r{font-weight:700;fill:var(--tinte)}
+.akte dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;border-top:1px solid var(--linie);margin-top:14px;padding-top:12px;font-size:15px}.akte dt{color:var(--leise)}.akte dd{font-weight:600}
+.akte .pt{border-top:1px solid var(--linie);margin-top:14px;padding-top:12px;margin-bottom:4px}.akte ol.prot li{display:flex;gap:12px;padding:3px 0;font-size:15px}.akte ol.prot li::before,.akte ol.prot li::after{display:none}.akte ol.prot b{width:42px;color:var(--leise);font-weight:600}
+.zu{width:34px;height:34px;border-radius:8px;font-size:20px;line-height:1;color:var(--leise)}.zu:hover{background:var(--blatt2)}
+/* Befehle */
+dialog{border:0;padding:0;margin:13vh auto auto;width:min(620px,calc(100vw - 24px));background:var(--blatt);color:var(--tinte);border-radius:14px;box-shadow:0 40px 90px -20px #0c1f2688,0 0 0 1px #0c1f2618;overflow:hidden}
+dialog::backdrop{background:color-mix(in srgb,var(--grund) 62%,transparent)}
+dialog[open]{animation:auf .26s var(--k)}@keyframes auf{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+dialog input{width:100%;border:0;background:none;padding:17px 20px;font-size:20px;font-weight:600;outline:none}dialog input:focus-visible{outline:none}dialog input::placeholder{color:var(--leise);font-weight:500}
+.treffer{position:relative;max-height:min(46vh,404px);overflow:auto;border-top:1px solid var(--linie);padding:6px;scrollbar-width:none}
+.treffer .marke{position:absolute;left:6px;right:6px;top:0;height:40px;border-radius:8px;background:color-mix(in srgb,var(--band) 80%,transparent);transition:transform .16s var(--k)}
+.treffer button{position:relative;display:flex;width:100%;height:40px;align-items:center;gap:10px;padding:0 14px;text-align:left;font-size:16px}.treffer button span{color:var(--leise);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.treffer mark{background:none;color:var(--kurve);font-weight:800}
+.treffer p{padding:22px 16px;color:var(--leise)}
+/* Gemeinsames Element */
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.25,1,.3,1)}
+::view-transition-old(root){display:none}::view-transition-new(root){animation:none}
+::view-transition-old(streifen),::view-transition-new(streifen){height:100%;width:100%;object-fit:none;object-position:0 0;overflow:clip}
+::view-transition-old(streifen){animation-duration:.16s}::view-transition-new(streifen){animation-duration:.3s}
+::view-transition-group(streifen){border-radius:14px;overflow:clip;background:var(--blatt);box-shadow:0 24px 60px -12px #0c1f2655}
+@media(max-width:1100px){.stand,.fuss .nk{display:none}}
+@media(max-width:760px){
+ body{font-size:15px}.kopf{flex-wrap:wrap;gap:8px 12px;padding:12px 14px 6px}.lage{order:3;flex-basis:100%;font-size:16px;white-space:normal}.tempo{margin-left:auto}.suche{padding:7px 10px;gap:0}.suche span{display:none}.suche kbd{background:none;font-size:15px;font-weight:700;padding:3px 2px}.suche kbd::before{content:"Befehl"}.suche kbd{font-size:0}.suche kbd::before{font-size:15px}
+ .tempo button{padding:8px 9px;min-width:0}.lineal,.tafel{margin:0 10px}.temp{left:auto;right:10px;transform:none}.wer{right:74px;width:auto}.bahn{top:32px;bottom:auto;height:34px}.akte .temp{font-size:58px;height:54px;line-height:54px}.bahn::after{top:4px;bottom:auto;height:30px}.jetztlinie{display:none}[data-s] .kurve g{transform:none}.kurve{top:6px}.grund{top:68px;width:auto;right:12px}.tun{top:101px}.kn{padding:9px 13px}.halt em{display:none}
+ .fuss{position:fixed;left:10px;right:10px;bottom:10px;padding:0;min-height:0;z-index:30}.fuss>span{display:none}.fuss .melde{margin:0;font-size:16px;flex:1;justify-content:space-between;background:var(--tinte);color:var(--grund);border-radius:10px;padding:13px 16px}.fuss .melde:not(.da){visibility:hidden}
+ .akte{inset:0;max-height:none;width:auto;border-radius:0;padding:16px 16px 28px}.akte .zwei{grid-template-columns:1fr}.akte .netzkasten{max-width:300px}.akte .tun{flex-wrap:wrap}.zu{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head><body>
+<header class="kopf"><h1><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 11h7l3-7 3 14 2-7h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>Kaltlauf</h1>
+<p class="lage" aria-live="polite">14 Touren unterwegs</p>
+<div class="tempo" role="group" aria-label="Zeitraffer"><button data-r="0" aria-pressed="false">Halt</button><button data-r="30" aria-pressed="true">30×</button><button data-r="120" aria-pressed="false">120×</button></div>
+<button class="suche" id="auf"><span>Tour, Ort oder Befehl</span><kbd>⌘ K</kbd></button></header>
+<div class="lineal"><div class="spur"><div class="band"></div></div><div class="jetztmarke">14:32</div></div>
+<main class="tafel" tabindex="0" role="listbox" aria-label="Touren, nach Dringlichkeit"><div class="innen"><div class="jetztlinie"></div></div></main>
+<footer class="fuss"><span><kbd>↑</kbd> <kbd>↓</kbd> wählen</span><span><kbd>↵</kbd> öffnen</span><span class="nk"><kbd>A</kbd> anrufen</span><span class="nk"><kbd>U</kbd> umleiten</span><span class="nk"><kbd>Leertaste</kbd> anhalten</span><div class="melde" role="status"></div></footer>
+<aside class="akte" aria-label="Einzelheiten zur Tour"></aside>
+<dialog aria-label="Befehle"><input placeholder="Was soll passieren?" aria-label="Befehl suchen" autocomplete="off" spellcheck="false"><div class="treffer"></div></dialog>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let handy=innerWidth<=760,HOEHE,PPM,BX,RX,JX,rate=30,jetzt=14*60+32,wahl,offen=null,puls=0;
+const uhr=m=>{m=Math.floor(m);return `${Math.floor(m/60)%24}:${String(m%60).padStart(2,'0')}`},grad=t=>(t<0?'−':'')+Math.abs(t).toFixed(1)+'°';
+const ORT={Zürich:[8.54,47.38],Zug:[8.52,47.17],Luzern:[8.31,47.05],Aarau:[8.04,47.39],Basel:[7.59,47.56],Olten:[7.9,47.35],Bern:[7.45,46.95],Winterthur:[8.72,47.5],'St. Gallen':[9.37,47.42],Chur:[9.53,46.85],Baden:[8.3,47.47],Thun:[7.63,46.75],Glarus:[9.07,47.04],Schwyz:[8.65,47.02],Frauenfeld:[8.9,47.56],Solothurn:[7.53,47.2],Biel:[7.25,47.14],Sarnen:[8.24,46.9]};
+const WAPPEN={ZH:'#1b6fc4',ZG:'#3c9ad6',LU:'#2c6fb0',AG:'#1c1c1c',BS:'#1c1c1c',BE:'#d3281a',SG:'#2f8a45'};
+// [Schild, Ware, Menge, Fahrer, Tel, [min,max], Start°, Halte[Ort, Minute ab 14:32], Verspätung]
+const T=[['ZG 48 120','Insulin','340 Packungen','M. Odermatt',[2,8],7.1,[['Zürich',-52],['Zug',26],['Schwyz',58],['Glarus',104]],0],
+['ZH 917 402','Blutplasma','18 Beutel','S. Krasniqi',[-30,-20],-26.4,[['Winterthur',-34],['Frauenfeld',17],['St. Gallen',61]],14],
+['AG 226 81','Chemotherapie','6 Infusionen','D. Steiner',[2,8],5.6,[['Baden',-21],['Aarau',22],['Olten',49],['Solothurn',88]],0],
+['ZH 551 038','Impfstoff MMR','1200 Dosen','L. Baumann',[2,8],4.4,[['Zürich',-44],['Baden',9],['Basel',66]],0],
+['BE 730 119','Thrombozyten','9 Beutel','R. Gerber',[20,24],22.1,[['Bern',-28],['Thun',31]],0],
+['LU 104 66','Augentropfen','2100 Fläschchen','I. Arnold',[2,8],3.9,[['Luzern',-15],['Sarnen',14],['Zug',52],['Zürich',93]],0],
+['SG 39 517','Wachstumshormon','85 Pens','T. Ammann',[2,8],5.1,[['St. Gallen',-49],['Glarus',36],['Chur',83]],3],
+['BS 82 440','Laborproben','212 Röhrchen','N. Frei',[2,8],6.0,[['Basel',-38],['Olten',12],['Aarau',37],['Zürich',79]],0],
+['ZG 48 131','Antikörper','44 Ampullen','A. Hürlimann',[2,8],4.8,[['Zug',-12],['Luzern',19],['Bern',86]],0],
+['ZH 660 725','Insulin','520 Packungen','F. Moser',[2,8],5.3,[['Zürich',-58],['Winterthur',7],['Frauenfeld',34],['St. Gallen',76]],0],
+['BE 418 902','Impfstoff Grippe','3000 Dosen','C. Wüthrich',[2,8],4.1,[['Bern',-40],['Biel',24],['Solothurn',55],['Olten',84]],0],
+['AG 77 305','Asthmasprays','640 Stück','P. Suter',[2,25],17.2,[['Aarau',-9],['Baden',29],['Zürich',62]],0],
+['LU 215 08','Blutkonserven','32 Beutel','J. Felder',[2,6],3.8,[['Luzern',-55],['Schwyz',4],['Zug',41]],0],
+['SG 12 846','Tierimpfstoff','400 Dosen','B. Egger',[2,8],4.9,[['Chur',-31],['Glarus',42],['Zürich',97]],0]
+].map((a,i)=>({id:'t'+i,schild:a[0],ware:a[1],menge:a[2],fahrer:a[3],soll:a[4],t:a[5],halte:a[6].map(h=>({ort:h[0],plan:jetzt+h[1]})),spaet:a[7],zielSpaet:a[7],mitte:a[5],drift:0,s:0,w:[],anruf:0,i}));
+let saat=7;const zufall=()=>(saat=(saat*16807)%2147483647)/2147483647;
+const ist=(t,h)=>h.plan+(h.plan<=t.letzt?0:t.spaet);
+T.forEach(t=>{t.letzt=jetzt;let v=t.mitte;for(let m=jetzt-75;m<=jetzt;m++){const rest=jetzt-m;v+=(t.mitte-v)*.12+(zufall()-.5)*.35*Math.min(1,(t.soll[1]-t.soll[0])/6);t.w.push([m,t.i===0?4.6+Math.max(0,30-rest)*.088+(zufall()-.5)*.22:v])}t.t=t.w.at(-1)[1]});
+T[0].drift=.052;T[0].ursache='Kühlung fällt aus';T[1].ursache='Stau vor Winterthur';T[7].ursache='';
+function luft(t){const r=t.soll[1]-t.t;return r<=0?0:t.drift>.01?r/t.drift:999}
+function stufe(t){if(t.fertig)return -1;if(t.t>t.soll[1]-.02||luft(t)<22)return 2;if(t.drift>.01||t.spaet>=8||t.tuer)return 1;return 0}
+function satz(t){const l=luft(t);if(t.t>t.soll[1])return `Über ${t.soll[1]}°. ${t.ursache||'Ware prüfen'}`;if(l<22)return `${t.ursache}: in ${Math.max(1,Math.round(l))} min über ${t.soll[1]}°`;if(t.tuer)return 'Tür steht seit '+Math.max(1,Math.round(jetzt-t.tuer))+' min offen';if(t.drift>.01)return `${t.ursache}: steigt langsam`;if(t.spaet>=8)return `${t.ursache}, ${Math.round(t.spaet)} min später`;return t.fertig?'Ausgeliefert':'Alles im Bereich'}
+const innen=$('.innen'),GR=[[2,'Jetzt handeln'],[1,'Im Auge behalten'],[0,'Unterwegs'],[-1,'Angekommen']];
+GR.forEach(g=>{const e=document.createElement('div');e.className='gruppe leer';e.innerHTML=`${g[1]} <i></i>`;innen.append(e);g[2]=e});
+const schild=t=>`<span class="schild" style="--wappen:${WAPPEN[t.schild.slice(0,2)]}"><i></i>${t.schild}</span>`;
+const ruf=(t,kurz)=>`<button class="kn" data-tat="anruf">${t.anruf?(kurz?'Auflegen':t.fahrer+', auflegen'):(kurz?'Anrufen':t.fahrer+' anrufen')}</button>`,taten=(t,kurz)=>(t.umgeleitet?'':`<button class="kn ${t.s===2?'haupt':''}" data-tat="um">Umleiten nach ${kuehlhaus(t)}</button>`)+ruf(t,kurz);
+function kuehlhaus(t){const n=t.halte.find(h=>ist(t,h)>jetzt);return 'Kühlhaus '+({Zug:'Cham',Schwyz:'Goldau',Baden:'Wettingen',Glarus:'Näfels'}[n?.ort]||n?.ort||'Zug')}
+T.forEach(t=>{const e=t.e=document.createElement('div');e.className='zeile';e.id=t.id;e.setAttribute('role','option');
+ e.innerHTML=`${schild(t)}<div class="wer"><b>${t.ware}</b> <span>${t.fahrer}</span></div><div class="grund"></div><div class="tun"></div><div class="bahn"><div class="fluss"><svg class="kurve" width="1" height="24" aria-hidden="true"><g><rect y="4" height="16"/><path/></g></svg></div><div class="zukunft"></div><div class="fluss halte">${t.halte.map(h=>`<div class="halt"><em></em><i></i><span><b>${h.ort}</b> <u style="text-decoration:none"></u></span></div>`).join('')}</div></div><div class="stand"></div><div class="temp"></div>`;
+ innen.append(e);t.fl=$$('.fluss',e);t.path=$('path',e);t.rect=$('rect',e);t.hs=$$('.halt',e);t.te=$('.temp',e);t.gr=$('.grund',e);t.st=$('.stand',e);t.tu=$('.tun',e)});
+function mass(){handy=innerWidth<=760;HOEHE=handy?{2:154,1:94,0:64,'-1':37}:{2:106,1:64,0:38,'-1':36};PPM=handy?3.4:innerWidth>1700?6:5;BX=handy?0:344;RX=handy?0:innerWidth>1100?190:12;const b=$('.tafel').clientWidth-BX-RX;JX=Math.round(b*(handy?.36:.33));
+ const r=document.documentElement.style;r.setProperty('--bx',BX+'px');r.setProperty('--rx',RX+'px');r.setProperty('--jx',JX+'px');r.setProperty('--voll',HOEHE[2]+'px');
+ $('.band').innerHTML=Array.from({length:60},(_,i)=>{const m=12*60+i*15;return `<span style="left:${(m-720)*PPM}px">${uhr(m)}</span>`}).join('');T.forEach(zeichne);ordne()}
+function zeichne(t){ // Kurve: nur alle Viertelsekunden neu, das Gleiten macht transform
+ const [a,b]=t.soll,sp=b-a,y=v=>Math.max(-.5,Math.min(24.5,20-(v-a)/sp*16)),n=Math.ceil(JX/PPM)+4,w=t.w.slice(-n);
+ t.path.setAttribute('d','M'+w.map(p=>`${((p[0]-720)*PPM).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('L')+`L${((jetzt-720)*PPM).toFixed(1)} ${y(t.t).toFixed(1)}`);
+ t.rect.setAttribute('x',(w[0][0]-720)*PPM);t.rect.setAttribute('width',(jetzt-w[0][0]+6)*PPM);
+ const hx=t.halte.map(h=>ist(t,h));t.hs.forEach((e,k)=>{const x=(hx[k]-720)*PPM;e.style.transform=`translateX(${x}px)`;const war=hx[k]<=jetzt;e.classList.toggle('war',war);e.classList.toggle('fern',!war&&(hx[k]-jetzt)*PPM<34||(k&&(hx[k]-hx[k-1])*PPM<(handy?104:96)&&hx[k-1]>jetzt));
+  $('u',e).textContent=uhr(hx[k]);e.style.setProperty('--spaet',war?'0px':t.spaet>=4?t.spaet*PPM+'px':'0px')});
+ const g=grad(t.t);if(t.te.textContent!==g)t.te.textContent=g;const n2=t.halte.find(h=>ist(t,h)>jetzt),r=n2&&Math.round(ist(t,n2)-jetzt);
+ t.st.innerHTML=t.fertig?`<u>${t.halte.at(-1).ort}</u> <b>da</b>`:n2?`<b>${n2.ort}</b> <u>in ${r<60?r+' min':Math.floor(r/60)+' h '+r%60}</u>${t.spaet>=3?` <u class="sp">+${Math.round(t.spaet)}</u>`:''}`:'';
+ const s=satz(t);if(t.gr.textContent!==s)t.gr.textContent=s}
+function ordne(){const rang=t=>t.s===2?luft(t):t.s===1?100-t.spaet:t.s===-1?-t.letzt:ist(t,t.halte.find(h=>ist(t,h)>jetzt)||t.halte.at(-1));let y=0;reihe=[];
+ for(const [s,,e] of GR){const l=T.filter(t=>t.s===s).sort((a,b)=>rang(a)-rang(b));e.classList.toggle('leer',!l.length);e.style.transform=`translateY(${y}px)`;$('i',e).textContent=l.length;if(!l.length)continue;y+=32;
+  for(const t of l){t.y=y;t.e.style.transform=`translateY(${y}px)`;t.e.style.clipPath=`inset(0 0 ${HOEHE[2]-HOEHE[s]}px 0 round 7px)`;t.e.dataset.s=s;t.e.style.zIndex=s===2?3:s===1?2:1;reihe.push(t);y+=HOEHE[s]+3}y+=5}
+ innen.style.height=y+8+'px'}
+let reihe=[];
+function lage(){const n=s=>T.filter(t=>t.s===s).length,d=n(2),b=n(1);$('.lage').innerHTML=(d?`<b class="r">${d===1?'Eine Tour braucht':d+' Touren brauchen'} dich jetzt</b>`:'<b>Nichts Dringendes</b>')+`, ${b||'keine'} im Auge behalten, ${n(0)} laufen ruhig`}
+function pruefe(sofort){let neu=false;T.forEach(t=>{const s=stufe(t);if(s!==t.s){t.s=s;neu=true;(t.log??=[]).push([jetzt,s>0?satz(t):t.umgeleitet?'Umgeleitet, Temperatur sinkt':s<0?'Ausgeliefert':'Wieder im Bereich'])}if(s===2&&!t.tu.childElementCount)t.tu.innerHTML=taten(t,1)});if(neu||sofort){ordne();lage();if(offen)akte()}}
+function rechne(dm){ // dm = vergangene Minuten im Modell
+ T.forEach(t=>{if(t.fertig)return;const sp=(t.soll[1]-t.soll[0])/6;t.t+=t.drift*dm+(t.drift>0?0:(t.mitte-t.t)*.09*dm)+(zufall()-.5)*.13*sp*Math.sqrt(dm);if(t.drift>0&&t.t>t.soll[1]+1.4)t.t=t.soll[1]+1.4;
+  t.spaet+=(t.zielSpaet-t.spaet)*Math.min(1,.12*dm);if(jetzt-t.w.at(-1)[0]>=1)t.w.push([jetzt,t.t]);if(t.w.length>220)t.w.shift();
+  if(t.halte.every(h=>ist(t,h)<=jetzt)){t.fertig=1;t.letzt=jetzt;t.halte.forEach(h=>{if(h.plan>jetzt)h.plan=jetzt})}})}
+// Drehbuch: es passiert früh etwas, danach zufällig
+const BUCH=[[2,()=>{T[7].tuer=jetzt;T[7].mitte=6.9}],[7,()=>{Object.assign(T[3],{drift:.16,ursache:'Aggregat aus'})}],[17,()=>{T[7].tuer=0;T[7].mitte=5.2}],[26,()=>{T[10].zielSpaet=17;T[10].ursache='Unfall bei Biel'}],[40,()=>{T[5].tuer=jetzt}],[48,()=>{T[5].tuer=0}],[56,()=>{T[1].zielSpaet=5}],[64,()=>{Object.assign(T[8],{drift:.12,ursache:'Kühlmittel knapp'})}]];let lauf=0;
+function anrufen(t){t.anruf=t.anruf?0:1;t.tu.innerHTML=taten(t,1);melde(t.anruf?`${t.fahrer} ist dran.`:'Aufgelegt.');if(offen===t)akte()}
+function umleiten(t){if(!t||t.umgeleitet||t.fertig)return;const vorher={drift:t.drift,mitte:t.mitte,halte:t.halte.map(h=>({...h}))},k=kuehlhaus(t);t.umgeleitet=1;t.drift=0;t.mitte=(t.soll[0]+t.soll[1])/2-.6;t.ursache='Umgeleitet';
+ melde(`${t.schild} fährt jetzt ins ${k}.`,()=>{Object.assign(t,vorher,{umgeleitet:0,ursache:'Kühlung fällt aus'});t.tu.innerHTML=taten(t,1);pruefe()});setTimeout(()=>{pruefe();setTimeout(()=>t.tu.innerHTML='',600)},ruhig?0:350);if(offen===t)akte()}
+let mt;function melde(s,zurueck){const m=$('.melde');m.innerHTML=s;if(zurueck){const b=document.createElement('button');b.textContent='Zurücknehmen';b.onclick=()=>{zurueck();m.classList.remove('da')};m.append(b)}m.classList.add('da');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('da'),6000)}
+function waehle(t,rolle=true){wahl?.e.classList.remove('an');wahl?.e.setAttribute('aria-selected','false');wahl=t;t.e.classList.add('an');t.e.setAttribute('aria-selected','true');$('.tafel').setAttribute('aria-activedescendant',t.id);
+ if(rolle){const f=$('.tafel'),o=t.y-34,u=t.y+HOEHE[t.s]+10;if(o<f.scrollTop)f.scrollTo({top:o,behavior:'smooth'});else if(u>f.scrollTop+f.clientHeight)f.scrollTo({top:u-f.clientHeight,behavior:'smooth'})}}
+// Einzelheiten mit gemeinsamem Element
+const A=$('.akte'),netz=t=>{const G=t.halte.map(h=>ORT[h.ort]),X=G.map(g=>g[0]),Y=G.map(g=>g[1]),mx=(Math.min(...X)+Math.max(...X))/2,my=(Math.min(...Y)+Math.max(...Y))/2,ma=Math.min(150/Math.max(.2,Math.max(...X)-Math.min(...X)),76/(1.48*Math.max(.12,Math.max(...Y)-Math.min(...Y)))),P=([x,y])=>[105+(x-mx)*ma,62-(y-my)*1.48*ma],h=G.map(P),z=t.halte.map(h=>ist(t,h));let k=z.findIndex(m=>m>jetzt);if(k<0)k=z.length-1;const f=k?Math.min(1,(jetzt-z[k-1])/(z[k]-z[k-1])):0,a=h[Math.max(0,k-1)],b=h[k],p=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+ return `<svg class="netz" viewBox="0 0 210 124" aria-hidden="true">${Object.values(ORT).filter(o=>{const p=P(o);return p[0]>2&&p[0]<208&&p[1]>2&&p[1]<122}).map(o=>`<circle cx="${P(o)[0]}" cy="${P(o)[1]}" r="2.2" fill="var(--linie)"/>`).join('')}<polyline points="${h.join(' ')}" fill="none" stroke="var(--linie)" stroke-width="3" stroke-linejoin="round"/><polyline points="${h.slice(0,Math.max(1,k)).concat([p]).join(' ')}" fill="none" stroke="var(--kurve)" stroke-width="3" stroke-linejoin="round"/>${t.halte.map((o,i)=>`<circle cx="${h[i][0]}" cy="${h[i][1]}" r="4" fill="var(--blatt)" stroke="var(--tinte)" stroke-width="2"/><text class="r" x="${Math.max(24,Math.min(186,h[i][0]))}" y="${h[i][1]+(h[i][1]>=(h[i-1]||h[i+1])[1]/2+(h[i+1]||h[i-1])[1]/2?19:-10)}" text-anchor="middle">${o.ort}</text>`).join('')}<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${t.s===2?'var(--rotkn)':'var(--tinte)'}"/></svg>`};
+function akte(){const t=offen;if(!t)return;A.dataset.s=t.s;A.innerHTML=`<div class="oben">${schild(t)}<p><b>${t.ware}</b>, ${t.menge}<br><span>${t.fahrer}</span></p><button class="zu" aria-label="Schliessen">✕</button></div>
+ <div class="messung"><div class="temp">${grad(t.t)}</div><p class="urteil"><b>${satz(t)}</b>Erlaubt sind ${t.soll[0]} bis ${t.soll[1]}°</p></div><canvas aria-label="Temperatur der letzten Stunde und Vorhersage"></canvas>
+ <div class="tun">${t.s>0||t.umgeleitet?taten(t):ruf(t)+'<button class="kn" data-tat="um">Umleiten</button>'}</div>
+ <div class="zwei"><div><h2>Halte</h2><ol>${t.halte.map(h=>{const w=ist(t,h)<=jetzt;return `<li class="${w?'war':''}"><b>${uhr(ist(t,h))}</b>${h.ort}<span class="${!w&&t.spaet>=3?'sp':''}">${w?'erledigt':t.spaet>=3?'+'+Math.round(t.spaet)+' min':'pünktlich'}</span></li>`}).join('')}</ol></div><div class="netzkasten">${netz(t)}</div></div>
+ <dl><dt>Fahrzeug</dt><dd>Sprinter, Aggregat Typ C, gewartet am 3. Dezember</dd><dt>Fühler</dt><dd>2 im Laderaum, 1 an der Tür</dd><dt>Empfang</dt><dd>${t.halte.at(-1).ort}, Rampe ${t.i%4+1}, bis ${uhr(t.halte.at(-1).plan+45)}</dd></dl><h2 class="pt">Protokoll</h2><ol class="prot">${(t.log||[]).slice(-3).reverse().map(l=>`<li><b>${uhr(l[0])}</b>${l[1]}</li>`).join('')}<li><b>${uhr(t.halte[0].plan)}</b>Abfahrt ${t.halte[0].ort}, Plombe ${4100+t.i*37} gesetzt</li><li><b>${uhr(t.halte[0].plan-12)}</b>Beladen und vorgekühlt auf ${grad((t.soll[0]+t.soll[1])/2-.4)}</li></ol>`;diagramm()}
+function diagramm(){const c=$('canvas',A);if(!c||!offen)return;const t=offen,d=devicePixelRatio||1,W=c.clientWidth,H=150;if(c.width!==Math.round(W*d)){c.width=W*d;c.height=H*d}const g=c.getContext('2d'),S=getComputedStyle(document.body),f=n=>S.getPropertyValue(n);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const [a,b]=t.soll,sp=b-a,x=m=>(m-jetzt+60)/90*(W-34),y=v=>H-26-(v-a+sp*.12)/(sp*1.5)*(H-34);g.fillStyle=f('--band');g.fillRect(0,y(b),W-34,y(a)-y(b));g.font='600 13px "Sofia Sans Semi Condensed"';g.fillStyle=f('--leise');g.fillText(b+'°',W-28,y(b)+4);g.fillText(a+'°',W-28,y(a)+4);
+ [-60,-30,0,30].forEach(m=>{g.textAlign=m===-60?'left':m===30?'right':'center';g.fillText(m?uhr(jetzt+m):'jetzt',x(jetzt+m),H-6)});g.textAlign='left';
+ g.save();g.beginPath();g.rect(0,0,W-34,H-20);g.clip();g.lineJoin='round';g.lineWidth=2.5;g.strokeStyle=t.s===2?f('--rot'):f('--kurve');g.beginPath();t.w.forEach(([m,v],i)=>m>jetzt-62&&g.lineTo(x(m),y(v)));g.lineTo(x(jetzt),y(t.t));g.stroke();
+ g.setLineDash([2,5]);g.beginPath();g.moveTo(x(jetzt),y(t.t));let v=t.t;for(let i=1;i<=30;i++){v+=t.drift>0?t.drift:(t.mitte-v)*.09;g.lineTo(x(jetzt+i),y(v))}g.stroke();g.setLineDash([]);g.restore();
+ g.fillStyle=f('--tinte');g.fillRect(x(jetzt)-1,4,2,H-24);g.beginPath();g.arc(x(jetzt),y(t.t),5.5,0,7);g.fillStyle=t.s===2?f('--rotkn'):f('--tinte');g.fill();
+ $('.temp',A).textContent=grad(t.t);$('.urteil b',A).textContent=satz(t)}
+const namen=(e,an)=>{e.style.viewTransitionName=an?'streifen':'';$('.schild',e).style.viewTransitionName=an?'schild':'';$('.temp',e).style.viewTransitionName=an?'temperatur':''};
+function wechsel(von,tun,nach){if(ruhig||!document.startViewTransition){tun();return}von&&namen(von,1);const v=document.startViewTransition(()=>{von&&namen(von,0);tun();const n=nach();n&&namen(n,1)});v.finished.finally(()=>{const n=nach();n&&namen(n,0)})}
+function oeffne(t){if(offen===t)return;waehle(t);if(offen){offen=t;akte();return}wechsel(t.e,()=>{offen=t;A.classList.add('da');akte()},()=>A)}
+function schliesse(){if(!offen)return;const t=offen;wechsel(A,()=>{offen=null;A.classList.remove('da')},()=>t.e);$('.tafel').focus({preventScroll:true})}
+innen.addEventListener('click',e=>{const z=e.target.closest('.zeile');if(!z)return;const t=T.find(t=>t.e===z),k=e.target.closest('[data-tat]');waehle(t,false);k?k.dataset.tat==='um'?umleiten(t):anrufen(t):oeffne(t)});
+A.addEventListener('click',e=>{if(e.target.closest('.zu'))return schliesse();const k=e.target.closest('[data-tat]');if(k)k.dataset.tat==='um'?umleiten(offen):anrufen(offen)});
+// Befehle
+const D=$('dialog'),DI=$('input',D),L=$('.treffer');let tref=[],ti=0;
+const BEFEHLE=()=>[...reihe.filter(t=>t.s===2).map(t=>[`${t.schild} umleiten`,satz(t),()=>umleiten(t)]),...reihe.map(t=>[`${t.schild} öffnen`,`${t.ware}, ${t.halte.map(h=>h.ort).join(', ')}`,()=>oeffne(t)]),...reihe.map(t=>[`${t.fahrer} anrufen`,t.schild,()=>{waehle(t);anrufen(t)}]),['Nachtansicht umschalten','Dunkel für die Spätschicht',()=>document.documentElement.classList.toggle('nacht')],['Zeit anhalten','Leertaste',()=>tempo(0)],['Zeitraffer 120×','',()=>tempo(120)]];
+function finde(){const q=DI.value.trim().toLowerCase().split(/\s+/).filter(Boolean);tref=BEFEHLE().filter(b=>q.every(w=>(b[0]+' '+b[1]).toLowerCase().includes(w))).slice(0,30);ti=0;const mark=s=>q.length?s.replace(new RegExp('('+q.map(w=>w.replace(/[^\p{L}\d]/gu,'\\$&')).join('|')+')','gi'),'<mark>$1</mark>'):s;
+ L.innerHTML=tref.length?'<div class="marke"></div>'+tref.map(b=>`<button tabindex="-1"><b>${mark(b[0])}</b><span>${mark(b[1])}</span></button>`).join(''):'<p>Nichts gefunden. Versuch einen Ort, ein Kennzeichen oder «anrufen».</p>';zeig()}
+function zeig(){const m=$('.marke',L);if(!m)return;m.style.transform=`translateY(${6+ti*40}px)`;$$('button',L)[ti]?.scrollIntoView({block:'nearest'})}
+function befehl(){DI.value='';finde();D.showModal()}function los(i){D.close();tref[i]?.[2]()}
+DI.oninput=finde;DI.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ti=(ti+(e.key==='ArrowDown'?1:-1)+tref.length)%tref.length;zeig()}if(e.key==='Enter'){e.preventDefault();los(ti)}};
+L.onclick=e=>{const i=$$('button',L).indexOf(e.target.closest('button'));if(i>=0)los(i)};L.onpointermove=e=>{const i=$$('button',L).indexOf(e.target.closest('button'));if(i>=0&&i!==ti){ti=i;zeig()}};D.onclick=e=>e.target===D&&D.close();$('#auf').onclick=befehl;
+function tempo(r){rate=r;$$('.tempo button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===r))}$('.tempo').onclick=e=>e.target.dataset.r&&tempo(+e.target.dataset.r);
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();D.open?D.close():befehl();return}if(D.open||e.metaKey||e.ctrlKey||e.altKey)return;const i=reihe.indexOf(wahl),k=e.key.toLowerCase();
+ const geh=d=>{e.preventDefault();const t=reihe[Math.max(0,Math.min(reihe.length-1,i+d))];offen?oeffne(t):waehle(t)};
+ if(k==='arrowdown'||k==='j')geh(1);else if(k==='arrowup'||k==='k')geh(-1);else if(k==='escape')schliesse();else if(k==='enter'&&!e.target.closest('button'))offen?schliesse():oeffne(wahl);else if(k==='a')anrufen(wahl);else if(k==='u')umleiten(wahl);else if(k===' '&&!e.target.closest('button')){e.preventDefault();tempo(rate?0:30)}else if(k==='/'){e.preventDefault();befehl()}});
+addEventListener('resize',mass);
+T.forEach(t=>t.s=stufe(t));innen.style.setProperty('--weg','0s');mass();pruefe(true);waehle(reihe[0],false);T.forEach(t=>{if(t.s===2)t.tu.innerHTML=taten(t,1)});requestAnimationFrame(()=>requestAnimationFrame(()=>innen.style.removeProperty('--weg')));
+let vor=performance.now(),takt=0,rest=0;
+(function bild(n){const dt=Math.min(.1,(n-vor)/1000);vor=n;const dm=dt*rate/60;jetzt+=dm;rest+=dm;takt+=dt;if(rate){lauf+=dt*rate/30;while(BUCH[0]&&lauf>BUCH[0][0])BUCH.shift()[1]()}
+ if(takt>.25){takt=0;if(rest>0){rechne(rest);rest=0;T.forEach(zeichne);pruefe();diagramm()}const u=uhr(jetzt);if($('.jetztmarke').textContent!==u)$('.jetztmarke').textContent=u}
+ const x=`translate3d(${(JX-(jetzt-720)*PPM).toFixed(2)}px,0,0)`;$('.band').style.transform=x;T.forEach(t=>{t.fl[0].style.transform=x;t.fl[1].style.transform=x});requestAnimationFrame(bild)})(vor);
+</script></body></html>

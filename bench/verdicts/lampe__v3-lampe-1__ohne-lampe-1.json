@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v3-lampe-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links wird die Lampe selbst zum i im raumhohen, von ihr beleuchteten Schriftzug «Glim», und der Regler dimmt die ganze Szene; dazu kommen die 40 Lampen als Stundenzähler, der nasse Balkon in der Dämmerung und die mit einer Münze zerlegte Lampe. Rechts ist sauber gebaut und hat mit «Dreh am Glas. Es wird Abend.» die schönere Zeile, zeigt das Produkt aber nur als flache Verlaufsgrafik, die weder Aluminium noch Opalglas begehrenswert macht.",
+  "v3-lampe-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm: Die leuchtende Lampe steht als i zwischen den plastischen Buchstaben und wirft ihr Licht auf l und m, der Regler darunter macht das Produktversprechen sofort erlebbar.",
+   "schwaechen": [
+    "Die schwebende Vorbestell-Leiste verdeckt beim Scrollen Text, etwa «Welche Farbe soll es sein?» und «auf voller»",
+    "In der Münz-Szene sind im Zwischenstand Bildkacheln mit sichtbaren Kanten und abgeschnittenen Schatten zu sehen",
+    "Der Drehpfeil im ersten Bildschirm rutscht über Kugel und l und wirkt dort wie ein Versehen"
+   ]
+  },
+  "ohne-lampe-1": {
+   "studio": 5,
+   "ki_look": 6,
+   "beste_stelle": "«Zehn Abende, ein Mal laden.» mit den zehn leuchtenden Lampen in einer Reihe: Eine technische Zahl wird zu einem Gefühl.",
+   "schwaechen": [
+    "Die Lampe ist eine einfache Vektorform mit Verläufen, Material und Handwerk bleiben Behauptung",
+    "Standardaufbau mit Text links, Produkt rechts, Pillenknopf und Datentabelle, ohne eine Szene, die hängen bleibt",
+    "Der helle Mittelteil ist leer und trocken, der Balkon wird nur erwähnt und nie gezeigt"
+   ]
+  }
+ },
+ {
+  "sieger": "v3-lampe-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts wird die Lampe selbst zum «i» im raumhohen, rostroten Glim-Schriftzug und beleuchtet die Buchstaben, dazu kommen die Balkonszene in der Dämmerung und die in Einzelteile zerlegte Lampe mit Münze: Das ist für genau dieses Produkt erfunden und macht Lust darauf. Links ist sauber und klug getextet («Zehn Abende, ein Mal laden»), zeigt aber nur eine Verlaufs-Vektorlampe, die wie ein Platzhalter wirkt und weder Opalglas noch Aluminium spürbar macht.",
+  "ohne-lampe-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Die Reihe mit zehn leuchtenden Lampen unter «Zehn Abende, ein Mal laden.» übersetzt die Akkulaufzeit sofort in ein Bild.",
+   "schwaechen": [
+    "Die Lampe ist eine flache Vektorzeichnung mit Verläufen, Material und Wertigkeit für CHF 189 sind nicht spürbar",
+    "Der helle Mittelteil mit Explosionszeichnung und Datentabelle ist brav, mit viel leerer Fläche und ohne Szene aus dem Leben",
+    "Der Hero folgt dem Standardschema Text links, Produkt rechts, und der grün-braune Lichtschein wirkt etwas schlammig"
+   ]
+  },
+  "v3-lampe-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm: Die leuchtende Lampe steht als «i» zwischen den plastischen Buchstaben von Glim, und der Regler verändert das Licht im ganzen Raum.",
+   "schwaechen": [
+    "Der schwebende Vorbestellen-Knopf verdeckt beim Scrollen Text, etwa «Welche Farbe soll es sein?» und die Stunden-Headline",
+    "Der Drehpfeil im Hero liegt gedreht über Kugel und «l», ist auf dem hellen Glas kaum sichtbar und wirkt wie verrutscht",
+    "In der Münzen-Animation sind in Zwischenständen Bildkanten und abgeschnittene Schatten zu sehen"
+   ]
+  }
+ },
+ {
+  "sieger": "v3-lampe-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links wird die Lampe selbst zum leuchtenden «i» im raumhohen Glim-Schriftzug, und ihr Licht fällt je nach Regler auf die Buchstaben; dazu kommen die 40 Lampen als Stundenzähler, die Balkonszene und die zerlegte Lampe mit Münze, also lauter Bilder, die nur zu diesem Produkt passen. Rechts ist sauber und klug getextet, zeigt aber eine flache Verlaufs-Vektorlampe im gewohnten Aufbau Text links, Produkt rechts, und die weckt kaum Lust auf ein Objekt aus Aluminium und Opalglas für CHF 189.",
+  "v3-lampe-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm: Die Lampe steht als «i» zwischen den monumentalen 3D-Buchstaben und beleuchtet sie, der Regler unten steuert das Licht.",
+   "schwaechen": [
+    "Die schwebende Vorbestell-Leiste verdeckt beim Scrollen Text, etwa «Welche Farbe soll es sein?» und die Zeile «auf voller»",
+    "In der Münzen-Sequenz sind in den Zwischenständen Bildkanten und abgeschnittene Schatten der einzelnen Streifen sichtbar",
+    "Der Drehpfeil liegt gedreht über Glaskugel und «l», hell auf hell, und wirkt dort wie ein Versehen"
+   ]
+  },
+  "ohne-lampe-1": {
+   "studio": 5,
+   "ki_look": 6,
+   "beste_stelle": "«Zehn Abende, ein Mal laden.» mit den zehn leuchtenden Lampen in einer Reihe: Die Akkulaufzeit wird sofort verständlich.",
+   "schwaechen": [
+    "Die Lampe ist eine flache Vektorzeichnung mit Verläufen, Aluminium und mundgeblasenes Glas sind nicht spürbar",
+    "Vorhersehbarer Aufbau mit Text links, Produkt rechts und Pillenknopf, ohne einen Moment, der hängen bleibt",
+    "Der helle Mittelteil mit Explosionszeichnung und Datentabelle hat viel leere Fläche und wirkt wie ein Datenblatt, der Balkon kommt nur als Text vor"
+   ]
+  }
+ }
+]

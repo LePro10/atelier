@@ -1,0 +1,23 @@
+name: This page looks generated
+description: The most useful report. Something Atelier built still looks like AI, or like the last page.
+labels: [looks-generated]
+body:
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Your prompt
+      description: Word for word, please. Mention what files were in the folder.
+    validations:
+      required: true
+  - type: textarea
+    id: giveaway
+    attributes:
+      label: What gives it away?
+      description: Drop a screenshot here and point at the spot.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and operating system
+      placeholder: Opus 5.6, macOS 27

@@ -1,0 +1,233 @@
+<!doctype html>
+<!--
+RAUM-DOSE · Verpackung mit Etikett, Kondenswasser und schwebenden Früchten (Szene: Quellbrause «Juhu»)
+Wofür        Getränke, Dosen, Flaschen, Tuben, Tiegel, Gläser: alles, was rund ist, ein Etikett trägt und in Sorten kommt.
+Wirkt, weil  jeder Tropfen das Etikett darunter wirklich bricht (Nachschlagen der Textur um die Tropfennormale versetzt), drei Ebenen getrennt gerendert
+             werden (hinten weich, Mitte scharf, vorne stark unscharf) und der Sortenwechsel alles zugleich nimmt: Dose dreht, Früchte platzen auf, Farbe
+             flutet aus der Dose über die Seite, das Studio spiegelt den neuen Ton.
+Nicht nehmen, wenn  die Marke still und teuer wirken soll oder Text und Preise im Vordergrund stehen.
+Stellschrauben  SORTEN[…] seite/etikett/band · etikett() = freie Zeichnung im Seitenverhältnis Umfang : Mantelhöhe · Tropfen n 800–4000
+             PLATZ[…] Ort, Grösse, Ebene 0 hinten, 1 Mitte, 2 vorne · Unschärfe vorne 8–22, hinten 2–6 · STAND[…] Kamera je Abschnitt
+Stolperfallen  Webfont vor dem Zeichnen laden · Etikett mindestens 3000 px breit und anisotropy 16, sonst ist die Schrift matschig · Lichter brauchen
+             layers.enableAll() · unscharfe Ebenen vormultipliziert weichzeichnen, sonst dunkle Säume · x = 0 und x = b müssen nahtlos passen
+             · grosse Seitenschrift ist HTML hinter der transparenten Leinwand: bleibt scharf, auswählbar und sofort da.
+Handy / weniger Bewegung  Etikett 2048 px, DPR 1.75, Früchte rücken zusammen; bei prefers-reduced-motion kein Schweben, kein Dreher, Farbe
+             wechselt sofort. Rendert nur, solange die Seite sichtbar ist. Ohne WebGL steht medien/raum-dose.webp.
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juhu Quellbrause</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<style>
+@property --seite { syntax: '<color>'; inherits: true; initial-value: #ff8f66 }
+@property --gross { syntax: '<color>'; inherits: true; initial-value: #ffc2a0 }
+@property --tinte { syntax: '<color>'; inherits: true; initial-value: #5b0a1c }
+:root { --seite: #ff8f66; --gross: #ffc2a0; --tinte: #5b0a1c; --knall: #e01f3d; transition: --gross .7s .1s, --tinte .5s .1s; background: var(--seite); color: var(--tinte); font: 500 18px/1.45 Gabarito, sans-serif }
+* { box-sizing: border-box; margin: 0 }
+.flut, .licht, canvas, .gross { position: fixed; inset: 0; height: 100lvh; width: 100% } .flut { clip-path: circle(0 at 50% 52%) }
+.licht { background: radial-gradient(60vmax 46vmax at 28% 16%, #fff7, #fff0), radial-gradient(50vmax 30vmax at 60% 108%, color-mix(in srgb, var(--tinte) 26%, #0000), #0000) }
+.gross { display: flex; justify-content: center; align-items: center; gap: 15vw; font: 400 min(39vw, 82vh)/.8 'Bagel Fat One', sans-serif; color: var(--gross); letter-spacing: -.02em; will-change: transform; overflow: hidden } .gross span:first-child { transform: rotate(-5deg) } .gross span:last-child { transform: rotate(4deg) translateY(.06em) }
+canvas { pointer-events: none; opacity: 0; transition: opacity .4s } canvas.da { opacity: 1 } .ersatz { position: fixed; inset: 0; width: 100%; height: 100lvh; object-fit: cover; transition: opacity .4s } .ersatz.weg { opacity: 0 }
+header { position: fixed; z-index: 4; inset: 0 0 auto; padding: 20px clamp(20px, 3.4vw, 50px); display: flex; justify-content: space-between; align-items: center; font-weight: 700 } header b { font: 400 30px/1 'Bagel Fat One' } a { color: inherit }
+.knopf { background: var(--tinte); color: #fff; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 99px; display: inline-block; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1) } .knopf:hover { transform: scale(1.05) rotate(-1.5deg) }
+main { position: relative; z-index: 3 } section { min-height: 130vh; min-height: 130svh; padding: 100px clamp(20px, 3.4vw, 50px) 44px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start } section:first-child, section:last-child { min-height: 100svh; justify-content: flex-end }
+.fuss { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; gap: 30px } .fuss p { max-width: 17em; font-size: 21px; line-height: 1.3 }
+h2 { font: 400 clamp(44px, 6.6vw, 104px)/.92 'Bagel Fat One'; letter-spacing: -.01em; max-width: 7em; text-wrap: balance } section > p { font-size: 21px; max-width: 23em; margin-top: 22px } .rechts { padding-left: 54vw } #karton h2 { font-size: clamp(40px, 4.6vw, 70px); max-width: none }
+.sorten { display: flex; gap: 8px } .sorten button { font: 700 18px/1 Gabarito; color: var(--tinte); background: none; border: 2.5px solid var(--tinte); border-radius: 99px; padding: 14px 20px; cursor: pointer; transition: background .3s, color .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1) } .sorten button:hover { transform: translateY(-3px) } .sorten [aria-pressed=true] { background: var(--tinte); color: var(--seite) }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px }
+@media (max-width: 760px) { main::before { content: ''; position: fixed; inset: auto 0 0; height: 46svh; z-index: -1; opacity: var(--nebel, 0); pointer-events: none; background: linear-gradient(#0000, var(--seite) 52%) } .gross { flex-direction: column; gap: 0; font-size: 74vw; line-height: .74; padding-bottom: 16vh } .fuss { flex-direction: column; align-items: flex-start; gap: 18px } .fuss p, section > p { font-size: 18px } .sorten { gap: 6px } .sorten button { padding: 13px 14px; font-size: 16px } section, .rechts { padding: 90px 20px 30px; justify-content: flex-end } section > p { margin-top: 12px } }
+</style>
+</head>
+<body>
+<div class="flut" aria-hidden="true"></div><div class="licht" aria-hidden="true"></div>
+<h1 class="gross" aria-label="Juhu"><span>ju</span><span>hu</span></h1>
+<picture><source media="(max-width: 760px)" srcset="medien/raum-dose-hoch.webp"><img class="ersatz" src="medien/raum-dose.webp" alt="Dose Juhu Blutorange mit Wassertropfen"></picture><canvas aria-hidden="true"></canvas>
+<header><b>juhu</b><a class="knopf" href="#karton">Karton holen</a></header>
+<main>
+  <section><div class="fuss"><p id="satz">Quellwasser mit Blutorange. Kein Zucker drin, nur Kribbeln.</p><div class="sorten" role="group" aria-label="Sorte"></div></div></section>
+  <section class="rechts"><h2>Drei Dinge drin</h2><p id="drin">Wasser aus dem Toggenburg, Saft von anderthalb Blutorangen, Kohlensäure. 330 Milliliter, 21 Kalorien.</p></section>
+  <section><h2>Bei sechs Grad knallts</h2><p>Eine Stunde im Kühlschrank oder zwölf Minuten im Brunnen. Dann aufreissen, kurz horchen, trinken.</p></section>
+  <section id="karton"><div class="fuss"><div><h2>Alle drei im Zwölfer</h2><p style="margin-top:16px;max-width:22em">Vier von jeder Sorte, 28 Franken, übermorgen vor der Tür.</p></div><a class="knopf" href="#karton">Karton für 28 Franken</a></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+// ───────── Baukasten: in allen raum-Dateien gleich, einfach mitnehmen ─────────
+// Randpunkte: am Umriss kippen Normalen von der Kamera weg und ergeben dunkle Zähne. Eine Zeile für alle Materialien.
+THREE.ShaderChunk.normal_fragment_maps += '\n{ vec3 zurKamera=normalize(vViewPosition); normal=normalize(normal+zurKamera*max(0.,.08-dot(normal,zurKamera))); }';
+const V2 = (x, y) => new THREE.Vector2(x, y), V3 = (x, y, z) => new THREE.Vector3(x, y, z), klemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+// Eckige Punktliste [[x, y, radius], …] → feine Linie mit echten Radien und Stützpunkten (sonst wirken ebene Flächen «aufgeblasen»).
+function rund(p, zu = false, n = 9) {
+  const aus = [], L = p.length;
+  p.forEach(([x, y, r = 0], i) => {
+    if (!r || (!zu && (i === 0 || i === L - 1))) return aus.push(V2(x, y));
+    const a = p[(i - 1 + L) % L], b = p[(i + 1) % L], P = V2(x, y), u = V2(a[0] - x, a[1] - y), v = V2(b[0] - x, b[1] - y), lu = u.length(), lv = v.length(); u.normalize(); v.normalize();
+    const w = Math.acos(klemm(u.dot(v), -1, 1)); if (w > 3.12) return aus.push(P);
+    const t = Math.min(r / Math.tan(w / 2), lu * .48, lv * .48), R = t * Math.tan(w / 2), M = P.clone().add(u.clone().add(v).normalize().multiplyScalar(R / Math.sin(w / 2)));
+    const s = P.clone().addScaledVector(u, t), e = P.clone().addScaledVector(v, t), a0 = Math.atan2(s.y - M.y, s.x - M.x); let d = Math.atan2(e.y - M.y, e.x - M.x) - a0; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI;
+    aus.push(s.clone().addScaledVector(u, Math.min(.004, lu * .01))); for (let k = 0; k <= n; k++) aus.push(V2(M.x + Math.cos(a0 + d * k / n) * R, M.y + Math.sin(a0 + d * k / n) * R)); aus.push(e.clone().addScaledVector(v, Math.min(.004, lv * .01)));
+  });
+  return aus;
+}
+// Drehteil: Profil von unten Mitte → aussen → oben Mitte. uv.v folgt der Bogenlänge, damit Etiketten und Bürstung nicht verzerren.
+function drehteil(p, { seg = 128, n = 9, von = 0, bogen = Math.PI * 2 } = {}) {
+  const q = rund(p, false, n), g = new THREE.LatheGeometry(q, seg, von, bogen), s = [0]; for (let i = 1; i < q.length; i++) s.push(s[i - 1] + q[i].distanceTo(q[i - 1]));
+  for (let i = 0, k = 0; i <= seg; i++) for (let j = 0; j < q.length; j++, k++) g.attributes.uv.setY(k, s[j] / s.at(-1)); return g;
+}
+// Platte mit weicher Fase: wie ExtrudeGeometry mit bevel, aber mit gerechneten Normalen, daher ohne Facetten. Liegt in xy, Dicke in z.
+function platte(umriss, dicke, fase = .02, loecher = [], K = 6) {
+  const pos = [], nor = [], uv = [], idx = [], innen = [];
+  const rand = (q, loch) => { if (THREE.ShapeUtils.isClockWise(q) !== loch) q = q.slice().reverse(); const N = q.length, nn = q.map((_, i) => { const a = q[(i - 1 + N) % N], b = q[(i + 1) % N], t = V2(b.x - a.x, b.y - a.y).normalize(); return V2(t.y, -t.x); });
+    const reihen = []; for (let k = 0; k <= K; k++) reihen.push([k / K * Math.PI / 2, 1]); for (let k = K; k >= 0; k--) reihen.push([k / K * Math.PI / 2, -1]);
+    const start = pos.length / 3; let weg = 0; for (let i = 0; i <= N; i++) { const p = q[i % N], m = nn[i % N]; if (i) weg += p.distanceTo(q[i - 1]); for (const [w, z] of reihen) { const c = Math.sin(w), h = Math.cos(w), ein = fase * (1 - c); pos.push(p.x - m.x * ein, p.y - m.y * ein, z * (dicke / 2 - fase * (1 - h))); nor.push(m.x * c, m.y * c, z * h); uv.push(weg, pos.at(-1)); } }
+    const B = reihen.length; for (let i = 0; i < N; i++) for (let k = 0; k < B - 1; k++) { const a = start + i * B + k, b = a + B; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    innen.push(q.map((p, i) => V2(p.x - nn[i].x * fase, p.y - nn[i].y * fase))); };
+  rand(umriss, false); loecher.forEach(l => rand(l, true));
+  const form = new THREE.Shape(innen[0]); form.holes = innen.slice(1).map(l => new THREE.Path(l)); const d = new THREE.ShapeGeometry(form), dp = d.attributes.position, di = d.index.array;
+  for (const z of [1, -1]) { const o = pos.length / 3; for (let i = 0; i < dp.count; i++) { pos.push(dp.getX(i), dp.getY(i), z * dicke / 2); nor.push(0, 0, z); uv.push(dp.getX(i), dp.getY(i)); } for (let i = 0; i < di.length; i += 3) z > 0 ? idx.push(o + di[i], o + di[i + 1], o + di[i + 2]) : idx.push(o + di[i], o + di[i + 2], o + di[i + 1]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+}
+const kreis = (r, n = 96, x = 0, y = 0) => Array.from({ length: n }, (_, i) => V2(x + Math.cos(i / n * 2 * Math.PI) * r, y + Math.sin(i / n * 2 * Math.PI) * r));
+// Leinwand als Textur. farbe: true für Bilder und Etiketten, false für Daten (Bump, Rauheit, Normalen).
+function leinwand(b, h, malen, { farbe = false, wdh } = {}) {
+  const c = Object.assign(document.createElement('canvas'), { width: b, height: h }); malen(c.getContext('2d'), b, h); const t = new THREE.CanvasTexture(c);
+  if (farbe) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; t.wrapS = t.wrapT = THREE.RepeatWrapping; if (wdh) t.repeat.set(...wdh); return t;
+}
+// Bürstung: Striche laufen entlang uv.u. ganz = true: endlose Ringe (gedreht), sonst kurze Striche (geschliffen).
+const buerstung = (wdh, ganz) => leinwand(512, 512, (c, b, h) => { c.fillStyle = '#b4b4b4'; c.fillRect(0, 0, b, h); for (let i = 0; i < 2600; i++) { const g = 120 + Math.random() * 135 | 0; c.fillStyle = `rgba(${g},${g},${g},.28)`; const l = ganz ? b : 80 + Math.random() * 430, x = ganz ? 0 : Math.random() * b, y = Math.random() * h | 0; c.fillRect(x, y, l, 1); ganz || c.fillRect(x - b, y, l, 1); } }, { wdh });
+const korn = (wdh, g = 1) => leinwand(256, 256, (c, b, h) => { const d = c.createImageData(b, h); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = 128 + (Math.random() - .5) * 200 * g; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); }, { wdh });
+// Studio: farbige Kiste mit leuchtenden Flächen → PMREM. flaechen: { ort, mass, kraft, farbe }. Kraft 1 = Papierweiss, Softboxen 6–20.
+const verlauf = leinwand(128, 128, (c, b, h) => { c.fillStyle = '#9a9a9a'; c.fillRect(0, 0, b, h); const g = c.createRadialGradient(64, 64, 4, 64, 64, 84); g.addColorStop(0, '#fff'); g.addColorStop(.55, 'rgba(255,255,255,.72)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, b, h); }, { farbe: true });
+function studio(renderer, { decke, wand, boden, hinten = wand, flaechen, px = 512 }) {
+  const s = new THREE.Scene(), alt = [], F = f => new THREE.Color(f), roh = (f, side) => { const m = new THREE.MeshBasicMaterial({ color: f, side }); alt.push(m); return m; };
+  const kiste = new THREE.BoxGeometry(24, 16, 24); alt.push(kiste); const K = new THREE.Mesh(kiste, [wand, wand, decke, boden, wand, hinten].map(f => roh(F(f), THREE.BackSide))); K.position.y = 6; s.add(K);
+  for (const { ort, mass, kraft, farbe = '#fff', ziel = [0, 1.5, 0] } of flaechen) { const g = new THREE.PlaneGeometry(...mass), m = roh(F(farbe).multiplyScalar(kraft), THREE.DoubleSide); m.map = verlauf; alt.push(g); const e = new THREE.Mesh(g, m); e.position.set(...ort); e.lookAt(...ziel); s.add(e); }
+  const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(s, 0, .1, 60, { size: px, position: V3(0, 1.5, 0) }); pm.dispose(); alt.forEach(x => x.dispose()); return rt;
+}
+
+const SORTEN = {
+  Blutorange: { seite: '#ff8f66', gross: '#ffc2a0', tinte: '#5b0a1c', etikett: '#df1b3b', band: ['#ff7a1f', '#ffb23e', '#ffe3bd'], tief: '#7d0a22', satz: 'Quellwasser mit Blutorange. Kein Zucker drin, nur Kribbeln.', drin: 'Wasser aus dem Toggenburg, Saft von anderthalb Blutorangen, Kohlensäure. 330 Milliliter, 21 Kalorien.' },
+  Limette:    { seite: '#bfe04a', gross: '#e2f58f', tinte: '#0d3d20', etikett: '#0d7f43', band: ['#7ccb2c', '#d5ee4e', '#f8ffd9'], tief: '#064022', satz: 'Quellwasser mit Limette und Minze. Sauer genug, dass du kurz zuckst.', drin: 'Wasser aus dem Toggenburg, Saft einer ganzen Limette, Kohlensäure. Die Minze zieht vier Stunden kalt.' },
+  Heidelbeer: { seite: '#8db4f7', gross: '#c5daff', tinte: '#15185c', etikett: '#2c34b4', band: ['#ff6fa5', '#ffb0cb', '#fff0f4'], tief: '#12155e', satz: 'Quellwasser mit Heidelbeeren. Färbt die Zunge, versprochen.', drin: 'Wasser aus dem Toggenburg, eine Handvoll Heidelbeeren, Kohlensäure. 330 Milliliter, 24 Kalorien.' } };
+const NAMEN = Object.keys(SORTEN), STAND = [ // Kamera: Drehung, Höhe, Abstand, Blickhöhe, Versatz quer/hoch; Dose: Neigung, Drehung; text: Seite, die für Schrift frei wird
+  { az: 0, el: .06, d: 15.4, y: 0, q: [0, .02], h: [0, .17], w: 1.12, neig: -.13, dreh: 0, trio: 0, text: 0 },
+  { az: .3, el: -.04, d: 9.2, y: .5, yh: -.35, q: [-.46, 0], h: [0, .36], w: 1.5, neig: .1, dreh: -1.1, trio: 0, text: 1 },
+  { az: -.25, el: .82, d: 10, y: 1.5, q: [.42, -.06], h: [0, .3], w: 1.05, neig: -.05, dreh: -2.4, trio: 0, text: -1 },
+  { az: 0, el: .1, d: 18.5, y: 0, q: [0, .19], h: [0, .2], w: 1.12, neig: 0, dreh: -Math.PI * 2, trio: 1, text: 0 } ];
+const standbild = new URLSearchParams(location.search).has('standbild'); if (standbild) document.head.insertAdjacentHTML('beforeend', '<style>main,header,.schilder,svg,.gross,.licht,.flut,.ersatz{visibility:hidden!important}</style>'); // Rückfallbild: nur die Dose auf Transparenz; Seite mit ?standbild öffnen und fotografieren
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, klein = matchMedia('(max-width: 760px)').matches, $ = s => document.querySelector(s), flaeche = $('canvas'), C = f => new THREE.Color(f);
+let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: flaeche, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { throw new Error('Kein WebGL: Standbild bleibt stehen'); }
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.14; renderer.autoClear = false; renderer.setClearColor(0, 0);
+await Promise.race([Promise.all([document.fonts.load('400 100px "Bagel Fat One"', 'juhu'), document.fonts.load('700 40px Gabarito', 'abc')]), new Promise(r => setTimeout(r, 2500))]);
+const szene = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(24, 1, .5, 60);
+const sonne = new THREE.DirectionalLight('#fff3e2', 1.7); sonne.position.set(-5, 7, 6); sonne.layers.enableAll(); szene.add(sonne);
+
+// ───────── Etikett: Umfang × Mantelhöhe, nahtlos bei x = 0/b. Vorne und hinten je einmal das Wort, dazwischen Kleingedrucktes ─────────
+function scheibenbild(c, r, S, name) { // gezeichnete Frucht als Sonne auf dem Etikett
+  c.fillStyle = S.band[2]; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); if (name === 'Heidelbeer') { c.fillStyle = S.band[0]; c.beginPath(); c.arc(0, 0, r * .93, 0, 7); c.fill(); c.fillStyle = S.tief; c.beginPath(); for (let i = 0; i <= 20; i++) { const a = i / 20 * 6.2832 - 1.57, q = i % 2 ? .16 : .4; c.lineTo(Math.cos(a) * r * q, Math.sin(a) * r * q); } c.fill(); return; }
+  for (let i = 0; i < 10; i++) { c.save(); c.rotate(i / 10 * 6.2832); c.fillStyle = S.band[i % 2]; c.beginPath(); c.moveTo(r * .12, 0); c.arc(0, 0, r * .86, -.27, .27); c.closePath(); c.lineJoin = 'round'; c.lineWidth = r * .05; c.strokeStyle = c.fillStyle; c.fill(); c.stroke(); c.restore(); } }
+const etikett = name => leinwand(klein ? 2048 : 3584, klein ? 1536 : 2688, (c, B, H) => { const S = SORTEN[name], b = 3584, h = 2688; c.scale(B / b, H / h); c.fillStyle = S.etikett; c.fillRect(0, 0, b, h);
+  const welle = (y, a, farbe, ph, f = 4) => { c.fillStyle = farbe; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= b; x += 8) c.lineTo(x, y + Math.sin(x / b * 6.2832 * f + ph) * a); c.lineTo(b, h); c.fill(); };
+  for (const m of [b * .25, b * .75]) { c.save(); c.translate(m + 330, 700); scheibenbild(c, 420, S, name); c.restore(); }
+  welle(1010, 120, S.band[0], .4); welle(1290, 120, S.band[1], .9); welle(1580, 110, S.band[2], 1.5); welle(1850, 110, S.band[0], 2.1); welle(2130, 100, S.etikett, 2.6);
+  c.textAlign = 'center'; c.lineJoin = 'round'; for (const m of [b * .25, b * .75]) for (const [t, y, x] of [['ju', 1190, -40], ['hu', 1960, 30]]) { c.font = '400 960px "Bagel Fat One"'; c.save(); c.translate(m + x, y); c.rotate(-.05); c.fillStyle = c.strokeStyle = S.tief; c.lineWidth = 58; for (let i = 0; i <= 44; i += 4) { c.strokeText(t, i, i); } c.fillStyle = '#fffaf2'; c.fillText(t, 0, 0); c.restore(); }
+  c.fillStyle = S.tief; c.fillRect(0, 0, b, 128); c.fillRect(0, h - 210, b, 210); c.fillStyle = S.band[2]; c.font = '700 92px Gabarito'; for (let i = 0; i < 6; i++) { c.fillText(name.replace('beer', 'beere'), (i + .5) / 6 * b, h - 104); } c.font = '700 60px Gabarito'; for (let i = 0; i < 8; i++) c.fillText(i % 2 ? 'eiskalt' : 'Quellbrause', (i + .5) / 8 * b, 92);
+  for (const m of [b * .5, b]) for (const v of [0, -b]) { c.save(); c.translate(m + v, 0); c.fillStyle = '#fffaf2'; c.beginPath(); c.roundRect(-190, 1330, 380, 640, 40); c.fill(); c.fillStyle = S.tief; c.textAlign = 'left'; c.font = '700 44px Gabarito'; c.fillText('Nährwerte je 100 ml', -160, 1400, 320); c.font = '500 36px Gabarito'; ['Energie|27 kJ / 6 kcal', 'Fett|0 g', 'Kohlenhydrate|1,4 g', 'Eiweiss|0 g', 'Salz|0,01 g'].forEach((z, i) => { const [l, r] = z.split('|'); c.textAlign = 'left'; c.fillText(l, -160, 1462 + i * 50); c.textAlign = 'right'; c.fillText(r, 160, 1462 + i * 50); c.fillRect(-160, 1474 + i * 50, 320, 3); }); for (let x = -160, i = 0; x < 158; i++) { const w = 3 + (i * 7919 % 4) * 3; c.fillRect(x, 1740, w, 150); x += w + 4 + (i * 31 % 3) * 3; } c.textAlign = 'center'; c.font = '500 34px Gabarito'; c.fillText('7 610 033 218 40 5', 0, 1934); c.font = '400 170px "Bagel Fat One"'; c.fillStyle = '#fffaf2'; c.fillText('330 ml', 0, 2230, 420); c.restore(); }
+}, { farbe: true });
+
+// ───────── Tropfen: RG = Normale, A = Maske. Dichte Fläche ohne Überlappung, wenige grosse, viele kleine, ein paar Läufer ─────────
+const tropfen = (() => { const b = 2048, h = 1536, d = new Uint8Array(b * h * 4), zufall = (s => () => (s = Math.imul(s ^ s >>> 15, s | 1), s ^= s + Math.imul(s ^ s >>> 7, s | 61), ((s ^ s >>> 14) >>> 0) / 4294967296))(7), Z = 32, gitter = new Map(); for (let i = 0; i < d.length; i += 4) { d[i] = d[i + 1] = 128; d[i + 2] = 255; }
+  const male = (x, y, r, sy = 1) => { for (let j = Math.floor(-r * sy); j <= r * sy; j++) for (let i = Math.floor(-r); i <= r; i++) { const p = i / r, q = j / r / sy, l = Math.hypot(p, q); if (l > 1) continue; const Y = y + j | 0; if (Y < 0 || Y >= h) continue; const k = (Y * b + ((x + i | 0) + b) % b) * 4, s = .9 * l ** 1.5 / (l || 1); d[k] = 128 + p * s * 127; d[k + 1] = 128 + q * s * 127; d[k + 2] = 128 + Math.sqrt(1 - Math.min(.98, (l ** 1.5 * .9) ** 2)) * 127; d[k + 3] = 255 * klemm((1 - l) * r * .7); } };
+  const frei = (x, y, r) => { for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) for (const [X, Y, R] of gitter.get(((x / Z | 0) + i) + ',' + ((y / Z | 0) + j)) || []) if (Math.hypot(X - x, Y - y) < (R + r) * 1.08) return false; return true; }, setze = (x, y, r, s) => { if (!frei(x, y, r)) return; const k = (x / Z | 0) + ',' + (y / Z | 0); gitter.has(k) || gitter.set(k, []); gitter.get(k).push([x, y, r]); male(x, y, r, s); };
+  for (let i = 0; i < 9; i++) { let x = zufall() * b, y = h * (.35 + zufall() * .5), l = 90 + zufall() * 200; setze(x, y, 15 + zufall() * 5, 1.3); for (let k = 22; k < l; k += 7 + zufall() * 9) setze(x + Math.sin(k * .05) * 4, y + k + 8, 2 + zufall() * 5 * (1 - k / l), 1.2); }
+  for (const [n, von, bis] of [[70, 12, 21], [420, 7, 12], [1900, 3.6, 7], [7000, 1.6, 3.4]]) for (let i = 0; i < n; i++) setze(zufall() * b, zufall() * h, von + zufall() * (bis - von), 1 + zufall() * .16);
+  const t = new THREE.DataTexture(d, b, h); t.wrapS = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; })();
+function dosenlack(bildA) { // MeshPhysicalMaterial mit Zusatz: zweites Etikett zum Überblenden, Tropfen brechen das Etikett
+  const m = new THREE.MeshPhysicalMaterial({ map: bildA, metalness: .3, roughness: .36, normalMap: tropfen, clearcoat: 1, clearcoatRoughness: .05 }); m.zusatz = { mapB: { value: bildA }, misch: { value: 0 } };
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, m.zusatz); s.fragmentShader = s.fragmentShader.replace('#include <map_pars_fragment>', '#include <map_pars_fragment>\nuniform sampler2D mapB; uniform float misch;')
+    .replace('#include <map_fragment>', `vec4 tr=texture2D(normalMap,vNormalMapUv); vec2 tn=tr.xy*2.-1.; float tm=smoothstep(.25,.7,tr.a), rand=length(tn); vec2 q=vMapUv-tn*tm*vec2(.011,.015);
+      vec4 bild=mix(texture2D(map,q),texture2D(mapB,q),misch); bild.rgb*=mix(1.,(.62+1.15*smoothstep(-.35,.8,dot(tn,vec2(.55,-.75))))*(1.-.45*smoothstep(.72,.92,rand)),tm); diffuseColor*=bild;`)
+    .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,.05,tm);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mix(metalness,.05,tm);').replace('#include <clearcoat_normal_fragment_begin>', 'vec3 clearcoatNormal=normal;'); }; return m; }
+
+// ───────── Dose ─────────
+const alu = new THREE.MeshPhysicalMaterial({ color: '#cfd2d6', metalness: 1, roughness: .27, anisotropy: .5, anisotropyRotation: Math.PI / 2, roughnessMap: buerstung([1, 1], true) }), MITTE = 2.42;
+const G = { mantel: drehteil([[.82, .05], [.985, .34, .3], [1, .62, .5], [1, 4.08, .5], [.815, 4.6, .12], [.8, 4.66]], { seg: 160, n: 14 }), boden: drehteil([[0, .3], [.5, .2, .3], [.7, .02, .05], [.8, .02, .05], [.83, .08]], { seg: 96 }), deckel: drehteil([[.79, 4.63], [.8, 4.67, .01], [.865, 4.69, .025], [.865, 4.79, .035], [.805, 4.79, .02], [.775, 4.6, .025], [.72, 4.6, .025], [.695, 4.67, .02], [0, 4.68]], { seg: 200 }) };
+G.lasche = platte(rund([[-.2, -.3, .15], [.2, -.3, .15], [.17, .3, .165], [-.17, .3, .165]], true, 14), .035, .015, [rund([[-.1, -.2, .08], [.1, -.2, .08], [.09, -.02, .07], [-.09, -.02, .07]], true, 10)]); G.lasche.rotateX(-Math.PI / 2);
+G.niet = drehteil([[0, 0], [.07, 0, .01], [.065, .05, .02], [0, .055]], { seg: 40 }); G.kerbe = new THREE.TorusGeometry(.28, .009, 10, 90); G.kerbe.rotateX(Math.PI / 2); G.kerbe.scale(.86, 1, 1.12);
+function dose(name) { const g = new THREE.Group(), k = new THREE.Group(); k.position.y = -MITTE; const m = dosenlack(bilder[name]), t = (geo, mat, x = 0, y = 0, z = 0) => { const n = new THREE.Mesh(geo, mat); n.position.set(x, y, z); n.layers.set(1); k.add(n); return n; }; t(G.mantel, m); t(G.boden, alu); t(G.deckel, alu); t(G.lasche, alu, 0, 4.725, .1).rotation.x = -.05; t(G.niet, alu, 0, 4.7, -.06); t(G.kerbe, alu, 0, 4.678, -.36); g.add(k); g.lack = m; g.kern = k; szene.add(g); return g; }
+const bilder = Object.fromEntries(NAMEN.map(n => [n, etikett(n)])), haupt = dose('Blutorange'), links = dose('Limette'), rechts = dose('Heidelbeer');
+
+// ───────── Früchte: Scheibe, ganze Frucht, Blatt. Drei Ebenen, alles instanziert ─────────
+const schnitt = (saft, hellSaft, schale, weiss) => leinwand(1024, 1024, (c, b) => { const m = b / 2; c.fillStyle = schale; c.fillRect(0, 0, b, b); c.translate(m, m); c.fillStyle = weiss; c.beginPath(); c.arc(0, 0, m * .93, 0, 7); c.fill();
+  for (let i = 0; i < 10; i++) { c.save(); c.rotate(i / 10 * 6.2832 + .1 * Math.sin(i * 3)); const w = .285 + .02 * Math.sin(i * 5); c.beginPath(); c.moveTo(m * .1, 0); c.arc(0, 0, m * .84, -w, w); c.closePath(); const g = c.createRadialGradient(0, 0, m * .08, 0, 0, m * .86); g.addColorStop(0, hellSaft); g.addColorStop(.55, saft[i % saft.length]); g.addColorStop(1, saft[(i + 1) % saft.length]); c.fillStyle = c.strokeStyle = g; c.lineJoin = 'round'; c.lineWidth = m * .035; c.fill(); c.stroke(); c.clip();
+    for (let k = 0; k < 150; k++) { const a = (Math.random() - .5) * w * 2.1, r = m * (.12 + Math.random() * .66), l = m * (.07 + Math.random() * .13); c.save(); c.rotate(a); c.beginPath(); c.ellipse(r + l / 2, 0, l / 1.6, m * .014, 0, 0, 7); c.fillStyle = k % 3 ? 'rgba(255,255,255,.13)' : 'rgba(60,0,0,.1)'; c.fill(); c.restore(); } c.restore(); } }, { farbe: true });
+const blattbild = (a, b2, rippe) => leinwand(256, 512, (c, b, h) => { const g = c.createLinearGradient(0, 0, b, 0); g.addColorStop(0, a); g.addColorStop(.5, b2); g.addColorStop(1, a); c.fillStyle = g; c.fillRect(0, 0, b, h); c.strokeStyle = rippe; c.lineCap = 'round'; c.lineWidth = 6; c.beginPath(); c.moveTo(b / 2, h); c.lineTo(b / 2, 0); c.stroke(); c.lineWidth = 2.5; for (let i = 1; i < 9; i++) for (const s of [-1, 1]) { c.beginPath(); c.moveTo(b / 2, h - i * 54); c.quadraticCurveTo(b / 2 + s * 70, h - i * 54 - 26, b / 2 + s * 128, h - i * 54 - 74); c.stroke(); } }, { farbe: true });
+const pore = leinwand(512, 512, (c, b, h) => { c.fillStyle = '#ccc'; c.fillRect(0, 0, b, h); for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(40,40,40,${.12 + Math.random() * .25})`; c.beginPath(); c.arc(Math.random() * b, Math.random() * h, 1.5 + Math.random() * 2.4, 0, 7); c.fill(); } }, { wdh: [3, 2] });
+const schale = (grund, fleck, licht, dunkel) => leinwand(1024, 512, (c, b, h) => { c.fillStyle = grund; c.fillRect(0, 0, b, h); for (let i = 0; i < 46; i++) { const x = Math.random() * b, y = h * (.15 + Math.random() * .8), q = 50 + Math.random() * 150; for (const v of [0, -b, b]) { const g = c.createRadialGradient(x + v, y, 0, x + v, y, q); g.addColorStop(0, (i % 3 ? fleck : licht) + '50'); g.addColorStop(1, (i % 3 ? fleck : licht) + '00'); c.fillStyle = g; c.fillRect(0, 0, b, h); } } for (let i = 0; i < 2600; i++) { c.fillStyle = (i % 2 ? licht : dunkel) + '48'; c.beginPath(); c.arc(Math.random() * b, Math.random() * h, 1 + Math.random() * 1.6, 0, 7); c.fill(); } }, { farbe: true });
+const gScheibe = drehteil([[0, -.075], [1, -.075, .055], [1, .075, .055], [0, .075]], { seg: 96 }); { const p = gScheibe.attributes.position, u = gScheibe.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) * .492 + .5, p.getZ(i) * .492 + .5); }
+const frucht = f => { const g = new THREE.SphereGeometry(1, 72, 54), p = g.attributes.position, n = V3(), farbe = []; for (let i = 0; i < p.count; i++) { n.fromBufferAttribute(p, i); const [r, h = 1] = f(Math.acos(klemm(n.y, -1, 1)), Math.atan2(n.z, n.x)); p.setXYZ(i, n.x * r, n.y * r, n.z * r); farbe.push(h, h, h); } g.setAttribute('color', new THREE.Float32BufferAttribute(farbe, 3)); g.computeVertexNormals(); return g; }, stufe = (a, b, x) => { x = klemm((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const gRund = frucht((t) => [1 - .05 * Math.exp(-((t / .16) ** 2)) + .012 * Math.sin(t * 5), 1 - .35 * Math.exp(-((t / .1) ** 2))]), gOval = frucht(t => [1 + .1 * Math.exp(-((t / .3) ** 2)) + .07 * Math.exp(-(((Math.PI - t) / .28) ** 2)) + .1 * Math.cos(t) ** 2]);
+const gBeere = frucht((t, a) => { const zacke = .5 + .5 * Math.cos(a * 5), rand = .33 + .1 * zacke; return [.94 - .05 * Math.cos(t) ** 2 + .1 * zacke * stufe(.22, .32, t) * (1 - stufe(rand, rand + .1, t)) - .16 * (1 - stufe(.14, .3, t)), .3 + .7 * stufe(.2, .4, t)]; });
+const gBlatt = (() => { const g = new THREE.PlaneGeometry(1, 1, 14, 30), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) * 2, v = p.getY(i) + .5, w = .4 * Math.sin(Math.PI * Math.min(1, v ** .82)) ** .8 * (1 - v * .15) + .008; p.setXYZ(i, u * w, (v - .5) * 1.7, Math.abs(u) ** 1.4 * .14 - Math.sin(v * 2.9) * .26 + Math.sin(v * 17) * u * .02); } g.computeVertexNormals(); return g; })();
+const nass = (o, karte, leucht = 0) => new THREE.MeshPhysicalMaterial({ roughness: .42, clearcoat: .9, clearcoatRoughness: .12, ...o, ...(leucht ? { map: karte, emissive: '#fff', emissiveMap: karte, emissiveIntensity: leucht, bumpMap: karte, bumpScale: 1.4 } : {}) }), blattmat = k => new THREE.MeshPhysicalMaterial({ map: k, bumpMap: k, bumpScale: 1.2, side: THREE.DoubleSide, roughness: .5, clearcoat: .45, clearcoatRoughness: .3, emissive: '#fff', emissiveMap: k, emissiveIntensity: .1 });
+const bo = schnitt(['#d3142c', '#f0431f', '#b10d2b'], '#ff8a4a', '#ff7a14', '#ffe9cf'), li = schnitt(['#8fce3a', '#a9dc4e', '#7dc231'], '#e4f7a4', '#3f9a22', '#f3fbd8');
+const ERNTE = { Blutorange: { S: [gScheibe, nass({}, bo, .22)], F: [gRund, nass({ map: schale('#ff7d1a', '#d62012', '#ffc060', '#96140a'), bumpMap: pore, bumpScale: 2.6, vertexColors: true, roughness: .5, clearcoat: .35, clearcoatRoughness: .28 })], B: [gBlatt, blattmat(blattbild('#1f6a2c', '#3f9440', '#9fd07a'))] },
+  Limette: { S: [gScheibe, nass({}, li, .24)], F: [gOval, nass({ map: schale('#4f9c22', '#2c7a1e', '#b9d94a', '#1c5212'), bumpMap: pore, bumpScale: 2.2, vertexColors: true, roughness: .5, clearcoat: .35, clearcoatRoughness: .28 })], B: [gBlatt, blattmat(blattbild('#2f9a4a', '#5cc466', '#c4f0b0'))] },
+  Heidelbeer: { S: [gBeere, nass({ color: '#3c4fb0', roughness: .55, clearcoat: .25, clearcoatRoughness: .4, sheen: 1, sheenColor: '#a9bcff', sheenRoughness: .5, vertexColors: true })], F: [gBeere, nass({ color: '#33439f', roughness: .55, clearcoat: .25, clearcoatRoughness: .4, sheen: 1, sheenColor: '#a9bcff', sheenRoughness: .5, vertexColors: true })], B: [gBlatt, blattmat(blattbild('#2a7a56', '#4fa477', '#b9e2c8'))] } };
+const PLATZ = [ // Art, x, y, z, Grösse, Ebene (0 hinten, 1 Mitte, 2 vorne)
+  ['S', -2.45, 1.35, .3, .86, 1], ['F', 2.45, -1.15, .5, .84, 1], ['S', 2.35, 1.7, -1, .74, 1], ['F', -2.3, -1.35, -.9, .66, 1], ['B', -1.62, .1, 1.1, .62, 1], ['B', 1.62, .75, 1, .56, 1], ['B', 3.3, .15, -.6, .7, 1], ['S', -3.9, -.2, -1.4, .62, 1], ['F', 1.3, -2.55, 1.2, .3, 1], ['B', -1.35, -2.5, .7, .5, 1], ['F', -1.5, 2.55, -.4, .34, 1],
+  ['F', -4.5, 3.75, -5, .85, 0], ['S', 6.9, 1.15, -5, 1.0, 0], ['F', 4.6, 3.6, -5, .75, 0], ['S', -5.6, -2.5, -4.6, .95, 0], ['B', -3, 3.6, -4, .8, 0], ['F', -6.6, .3, -5.6, .7, 0], ['B', 3.7, -3.1, -4, .8, 0],
+  ['S', -3.35, .55, 5.8, .72, 2], ['F', 3.35, -.2, 6.2, .56, 2], ['B', 2.75, 1.25, 5.6, .5, 2], ['B', -2.1, -1.95, 5.8, .5, 2] ];
+const koerbe = {}, H0 = new THREE.Object3D(); for (const n of NAMEN) { koerbe[n] = { da: n === 'Blutorange' ? 1 : 0, liste: [] }; for (const art of 'SFB') for (const e of [0, 1, 2]) { const p = PLATZ.filter(q => q[0] === art && q[5] === e); if (!p.length) continue; const m = new THREE.InstancedMesh(ERNTE[n][art][0], ERNTE[n][art][1], p.length); m.layers.set(e); m.frustumCulled = false; szene.add(m); koerbe[n].liste.push({ m, p, art, beere: n === 'Heidelbeer' && art !== 'B' }); } }
+// Wasserperlen: billiger Tropfen-Shader statt echter Transmission
+const perlen = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 28, 20), new THREE.ShaderMaterial({ uniforms: { f: { value: C('#ff8f66') } }, vertexShader: 'varying vec3 n,v; void main(){ vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.); n=normalMatrix*mat3(instanceMatrix)*normal; v=-p.xyz; gl_Position=projectionMatrix*p; }', fragmentShader: `uniform vec3 f; varying vec3 n,v; void main(){ vec3 N=normalize(n); float k=1.-max(dot(N,normalize(v)),0.); vec3 c=mix(f*1.35+.08,f*.45,smoothstep(-.5,.9,N.y-.35*N.x)); c=mix(c,vec3(1.),pow(k,3.)*.45); c+=smoothstep(.965,.985,dot(N,normalize(vec3(-.5,.62,.6))))*1.6; gl_FragColor=vec4(c,1.);
+  #include <colorspace_fragment>
+  }` }), 34); perlen.layers.set(1); perlen.frustumCulled = false; szene.add(perlen); const PERLEN = Array.from({ length: 34 }, (_, i) => { const a = i * 2.39996, r = 1.5 + (i * .618 % 1) * 2.6; return [Math.cos(a) * r, Math.sin(a) * r * .95, Math.sin(i * 7) * 1.4, .035 + (i * .377 % 1) ** 3 * .12]; });
+
+// ───────── Studio ─────────
+let umgebung; function lichtbau(n) { const f = C(SORTEN[n].seite), neu = studio(renderer, { px: 512, decke: f.clone().multiplyScalar(.7), wand: f.clone().multiplyScalar(.4), hinten: f, boden: f.clone().multiplyScalar(.2), flaechen: [
+  { ort: [-7, 1.5, 4.4], mass: [3.2, 11], kraft: 6.5, ziel: [0, 0, 0] }, { ort: [7.5, 1, 1.2], mass: [1.3, 11], kraft: 8, ziel: [0, 0, 0] }, { ort: [4.6, 1, 8], mass: [.5, 9], kraft: 2.2, ziel: [0, 0, 0] }, { ort: [0, 9.5, 1], mass: [6, 5], kraft: 4.5, ziel: [0, 0, 0] }, { ort: [1.5, 0, 11], mass: [13, 13], kraft: .95, ziel: [0, 0, 0] } ] }); umgebung?.dispose(); umgebung = neu; szene.environment = neu.texture; perlen.material.uniforms.f.value.copy(f); }
+
+// ───────── Ebenen: 0 und 2 klein rendern, scheibenförmig weichzeichnen, vormultipliziert übereinander legen ─────────
+const kam2 = new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1), vs = 'varying vec2 u; void main(){ u=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }';
+const dreieck = (fs, un) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: un, vertexShader: vs, fragmentShader: fs, depthTest: false, depthWrite: false, transparent: true, premultipliedAlpha: true })); m.frustumCulled = false; const s = new THREE.Scene(); s.add(m); return { un, mal: z => { renderer.setRenderTarget(z); renderer.render(s, kam2); } }; };
+const weich = dreieck(`varying vec2 u; uniform sampler2D t; uniform vec2 s; void main(){ vec4 c=vec4(0.); float g=0.; for(int i=0;i<44;i++){ float r=sqrt((float(i)+.5)/44.), a=float(i)*2.399963, w=.75+.5*r; vec4 p=min(texture2D(t,u+vec2(cos(a),sin(a))*r*s),vec4(6.)); c+=p*w; g+=w; } gl_FragColor=c/g; }`, { t: { value: null }, s: { value: V2(0, 0) } });
+const legen = dreieck(`varying vec2 u; uniform sampler2D t; void main(){ vec4 c=texture2D(t,u); float a=clamp(c.a,0.,1.); if(a<.002) discard; gl_FragColor=vec4(c.rgb/a,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  gl_FragColor=vec4(gl_FragColor.rgb*a,a); }`, { t: { value: null } });
+let ebenen = [], B, H, orte = [0]; function mass() { B = innerWidth; H = flaeche.clientHeight; const dpr = Math.min(devicePixelRatio, klein ? 1.75 : 2); renderer.setPixelRatio(dpr); renderer.setSize(B, H, false); kamera.aspect = B / H; ebenen.flatMap(e => [e.a, e.b]).forEach(t => t.dispose());
+  ebenen = [[.5, 3.2], [.34, 15]].map(([f, r]) => { const w = Math.round(B * f), h = Math.round(H * f), o = { type: THREE.HalfFloatType }; r *= klein ? .6 : B / 1440; return { a: new THREE.WebGLRenderTarget(w, h, { ...o, samples: 4 }), b: new THREE.WebGLRenderTarget(w, h, { ...o, depthBuffer: false }), r: V2(r / B, r / H) }; }); orte = [...document.querySelectorAll('section')].map(t => t.offsetTop + (t.offsetHeight - innerHeight) * (klein ? 1 : .5)); orte[0] = 0; orte[orte.length - 1] = document.documentElement.scrollHeight - innerHeight; }
+function ebene(nr, i) { const e = ebenen[i]; kamera.layers.set(nr); renderer.setRenderTarget(e.a); renderer.clear(); renderer.render(szene, kamera); weich.un.t.value = e.a.texture; weich.un.s.value.copy(e.r); renderer.setRenderTarget(e.b); renderer.clear(); weich.mal(e.b); legen.un.t.value = e.b.texture; legen.mal(null); }
+
+// ───────── Sortenwechsel ─────────
+let sorte = 'Blutorange', wechsel = null; const flut = $('.flut'); function waehle(n) { if (n === sorte) return; const alt = sorte, S = SORTEN[n], w = document.documentElement.style; sorte = n; knoepfe(); $('#satz').textContent = S.satz; $('#drin').textContent = S.drin; w.setProperty('--gross', S.gross); w.setProperty('--tinte', S.tinte);
+  haupt.lack.map = bilder[alt]; haupt.lack.zusatz.mapB.value = bilder[n]; haupt.lack.zusatz.misch.value = 0; if (wechsel) for (const k of NAMEN) if (k !== n && k !== alt) koerbe[k].da = 0; wechsel = { t: 0, alt, n, licht: false }; const andere = NAMEN.filter(k => k !== n); [links, rechts].forEach((d, i) => { if (S3.trio < .02) d.lack.map = bilder[andere[i]]; });
+  flut.style.background = S.seite; const fertig = () => { w.setProperty('--seite', S.seite); flut.style.background = ''; }; if (ruhig) return fertig(); flut.getAnimations().forEach(a => a.cancel()); const a = flut.animate({ clipPath: ['circle(0 at 50% 52%)', 'circle(110vmax at 50% 52%)'] }, { duration: 1000, delay: 130, easing: 'cubic-bezier(.55,.05,.25,1)', fill: 'forwards' }); a.finished.then(() => { if (sorte === n) { fertig(); a.cancel(); } }, () => {}); }
+const knoepfe = () => document.querySelectorAll('.sorten button').forEach(b => b.setAttribute('aria-pressed', b.textContent === sorte)); NAMEN.forEach(n => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => waehle(n); $('.sorten').append(b); }); knoepfe();
+
+// ───────── Bild ─────────
+const S3 = { trio: 0 }, zeiger = { x: 0, y: 0, a: 0, b: 0 }; let lauf = 0, vorher = 0, zeit = 0, dreher = 0, tempo = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { zeiger.x = e.clientX / innerWidth - .5; zeiger.y = e.clientY / innerHeight - .5; } }, { passive: true });
+const federn = t => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2, weg = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+function bild(t) {
+  requestAnimationFrame(bild); const dt = klemm((t - vorher) / 1000, 0, .05); vorher = t; if (!ruhig) zeit += dt;
+  const y = scrollY; let i = 0; while (i < orte.length - 2 && y > orte[i + 1]) i++; const soll = i + klemm((y - orte[i]) / (orte[i + 1] - orte[i])), vor = lauf; lauf = ruhig ? soll : lauf + (soll - lauf) * (1 - Math.exp(-dt * 5)); tempo += ((lauf - vor) / Math.max(dt, .004) - tempo) * .1;
+  const k = Math.min(STAND.length - 2, Math.floor(lauf)), f = lauf - k, e = f * f * f * (f * (f * 6 - 15) + 10), a = STAND[k], b = STAND[k + 1], m = n => a[n] + (b[n] - a[n]) * e, hoch = B / H < .9, va = hoch ? a.h : a.q, vb = hoch ? b.h : b.q; S3.trio = m('trio');
+  zeiger.a += (zeiger.x - zeiger.a) * .06; zeiger.b += (zeiger.y - zeiger.b) * .06;
+  const az = m('az') + zeiger.a * .14, el = m('el') + zeiger.b * .08, d = m('d') * (hoch ? Math.max(1, .5 * H / B) * m('w') : Math.max(1, 1.42 * H / B)), Y = hoch ? (a.yh ?? a.y) + ((b.yh ?? b.y) - (a.yh ?? a.y)) * e : m('y'); kamera.position.set(Math.sin(az) * Math.cos(el) * d, Y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d); kamera.lookAt(0, Y, 0); kamera.updateProjectionMatrix(); const P = kamera.projectionMatrix.elements; P[8] = -(va[0] + (vb[0] - va[0]) * e); P[9] = -(va[1] + (vb[1] - va[1]) * e); kamera.projectionMatrixInverse.copy(kamera.projectionMatrix).invert();
+  if (wechsel) { wechsel.t = ruhig ? 1 : Math.min(1, wechsel.t + dt / 1.5); const w = wechsel.t; dreher = weg(klemm(w / .86)) * Math.PI * 4; haupt.lack.zusatz.misch.value = stufe(.34, .46, w); koerbe[wechsel.alt].da = 1 - klemm(w / .42); koerbe[wechsel.n].da = klemm((w - .3) / .7); if (!wechsel.licht && w > .4) { wechsel.licht = true; lichtbau(wechsel.n); } if (w >= 1) { haupt.lack.map = bilder[wechsel.n]; haupt.lack.zusatz.misch.value = 0; dreher = 0; wechsel = null; } }
+  if (klein) $('main').style.setProperty('--nebel', klemm(lauf * 1.6)); if (klein) ABSCHNITTE.forEach((s, j) => { if (j < ABSCHNITTE.length - 1) s.style.opacity = klemm(1.15 - (y - orte[j]) / (innerHeight * .3)); }); // Text geht, bevor er über die Dose läuft
+  const TS = hoch ? 0 : m('text'), T = S3.trio, schweb = Math.sin(zeit * .9) * .07 * (1 - T); haupt.rotation.set(m('neig') * .5 + zeiger.b * .1, 0, m('neig') + Math.sin(zeit * .7) * .015); haupt.position.y = schweb; haupt.kern.rotation.y = -Math.PI / 2 - .12 + m('dreh') + dreher + zeiger.a * .5 + Math.sin(zeit * .5) * .06 * (1 - T);
+  [links, rechts].forEach((g, j) => { const s = j ? 1 : -1, q = federn(klemm(T * 1.25 - j * .12)); g.visible = T > .01; g.position.set(s * (hoch ? 1.75 + (1 - q) * 5 : 2.55 + (1 - q) * 7), (1 - q) * -.6, hoch ? -1.9 : -.55); g.rotation.z = s * (-.05 - (1 - q) * .5); g.kern.rotation.y = -Math.PI / 2 - s * .22 + (1 - q) * s * 3; });
+  const eng = hoch ? [.52, 1.18, .72] : [1, 1, 1]; for (const n of NAMEN) { const K = koerbe[n]; for (const { m: M, p, beere } of K.liste) { M.visible = K.da > 0 && !standbild; if (!M.visible) continue; p.forEach(([, x, y0, z, s, eb], q) => { const nr = q * 2.4 + x * 1.7 + y0, tief = hoch && y0 < -2.2 ? -1.7 : y0 + (T > 0 && y0 < -2 ? T * 1.4 : 0), v = klemm(K.da * 1.5 - ((Math.abs(nr * 1.37) % 1) * .5)), g = wechsel && n === wechsel.alt ? v * v : federn(v), raus = 1 + (1 - v) * (wechsel && n === wechsel.alt ? .5 : -.55);
+      H0.position.set(x * eng[0] * raus * (1 + T * (eb === 1 ? .75 : .1)) + (eb === 2 ? Math.sign(x) * (Math.abs(m('text')) * 3 + T * 1.6) : TS * klemm(x * TS) * (eb ? 4.5 : 3.4)), (tief * eng[1] + Math.sin(zeit * .8 + nr) * .1) * raus - tempo * z * .05 + (eb === 2 ? T * .9 : 0), eb === 1 ? z - T * 2.6 - (hoch && z > .55 ? 2.4 : 0) : z); H0.rotation.set(1.15 + Math.sin(nr * 3) * .6 + zeit * .11 * Math.sin(nr), nr + zeit * .16 * Math.cos(nr * 2), Math.cos(nr * 5) * .5 + (1 - v) * 3 + tempo * .1); H0.scale.setScalar(Math.max(.0001, s * g * eng[2] * (beere ? .62 : 1))); H0.updateMatrix(); M.setMatrixAt(q, H0.matrix); }); M.instanceMatrix.needsUpdate = true; } }
+  perlen.visible = !standbild; const platzen = wechsel ? Math.sin(Math.PI * klemm(wechsel.t * 1.3)) : 0; PERLEN.forEach(([x, y0, z, s], q) => { H0.position.set(x * eng[0] * 1.15 * (1 + platzen * .5) + TS * klemm(x * TS * 2) * 4, y0 + Math.sin(zeit + q) * .08 + platzen * .3, z); H0.rotation.set(0, 0, 0); H0.scale.set(s, s * (1 + .12 * Math.sin(zeit * 3 + q)), s).multiplyScalar(1 + platzen * .7); H0.updateMatrix(); perlen.setMatrixAt(q, H0.matrix); }); perlen.instanceMatrix.needsUpdate = true;
+  $gross.style.transform = `translate3d(${zeiger.a * -30}px, ${-lauf * 16}vh, 0) scale(${1 + lauf * .06})`; $gross.style.opacity = klemm(1 - (lauf - .25) * 2.2) + klemm((lauf - 2.6) * 2.4) * 0;
+  renderer.setRenderTarget(null); renderer.clear(); if (!standbild) ebene(0, 0); renderer.setRenderTarget(null); renderer.clearDepth(); kamera.layers.set(1); renderer.render(szene, kamera); if (!standbild) ebene(2, 1);
+  if (++bilderZahl === 2) { flaeche.classList.add('da'); $('.ersatz').classList.add('weg'); }
+}
+const ABSCHNITTE = [...document.querySelectorAll('section')]; let bilderZahl = 0; const $gross = $('.gross'); let breite = 0; addEventListener('resize', () => { if (innerWidth !== breite || !klein) { breite = innerWidth; mass(); } }); mass(); lichtbau(sorte); requestAnimationFrame(bild); window.waehle = waehle;
+</script>
+</body>
+</html>

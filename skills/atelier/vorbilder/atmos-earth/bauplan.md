@@ -1,0 +1,14 @@
+# Atmos – Umweltmagazin mit einem Bild als Titelseite
+**Warum es wirkt:** Ein einziges Makrofoto füllt den Schirm bis an die Kante, und die Schrift benimmt sich wie auf einem Heftcover: Logo oben links, Titel unten links, dazwischen nichts. Es gibt keinen Knopf, keinen Verlauf, keinen Untertitel.
+**Erster Bildschirm:** Foto 100 % Breite und Höhe. Logo 397 px breit (28 vw) mit nur 10 px Rand. Titel dreizeilig unten links, 805 px breit (56 vw), 10 px vom linken und unteren Rand. Drei Motivteile sind angeschnitten (Tropfen oben, unten rechts, unten links). Rechts oben bleibt eine ruhige dunkle Fläche von rund 40 %. Der Blick geht Tropfen → Titel → Logo.
+**Schrift:** Titel SircaDisplay 90 px (6,25 vw), 400, Zeilenhöhe 0,85, Versalien, Laufweite 0 (die Schrift ist von Haus aus eng zugerichtet). Zweite Stufe 50 px / 0,9, dritte 35 px / 0,9. Kartentitel in JannonText (Garamond-Art), 16 px / 1,2. Navigation ABC Monument Grotesk 13 px. Rubrik ABC Monument Grotesk Mono 11 px, Versalien, +0,02 em.
+Frei: Marcellus in Versalien mit −0,05 em für den Titel, EB Garamond 500 für Kartentitel, Instrument Sans 13 px, Geist Mono 11 px.
+**Farbe:** Die Oberfläche hat nur #000 und #fff. Alle Farbe kommt aus den Fotos: im Hero Tannengrün #2b412a (ca. 40 %), Schwarzgrün #191f11 (20 %), Graublau #43645e (10 %).
+**Bildsprache:** Makro und Totale im Wechsel: Tropfen, Koralle, Blüte vor Schwarz (d1), dann Salzsee von oben und Figur in Landschaft (d5). Kräftige, leicht filmische Farben, nie Freisteller. Selbst machen: Fotosuche nach «macro», «aerial», «single figure landscape»; pro Seite ein Bild mit nur einer Farbfamilie wählen und stark hineinzoomen, bis das Motiv angeschnitten ist.
+**Abfolge:** Cover-Bild → vier Geschichten in vier Grössen → halbe Seite Blüte plus kleiner Text → 3D-Hefte → zwei Bilder Kante an Kante → Punktewolke «biome» als Mitgliederaufruf → Reihe mit sechs gleichen Kacheln → wieder Vollbild (Sternenhimmel). Voll, luftig, voll, luftig.
+**Bewegung:** Beim Laden ist das Logo so breit wie der Schirm und das Foto unscharf. Danach schrumpft das Logo in die Ecke, das Foto wird scharf, der Titel erscheint. Neben der Maus läuft ein Wort «Read More» mit, statt eines Knopfs.
+**Nimm davon:**
+1. Kartenreihe mit ungleichen Breiten auf 12 Spalten, 10 px Fuge: 3 / 4 / 2 / 3 Spalten (344 / 461 / 226 / 344 px), Formate 1:1, 3:4, 4:3, 1:1, alle auf einer gemeinsamen Mittelachse (`align-items:center`). Sofort Magazin statt Raster.
+2. Seitenrand 10 px statt 80 px. Grosse Schrift direkt an der Bildkante wirkt gedruckt.
+3. Logo-Auftritt: Wortmarke von 100 vw auf 28 vw (`transform-origin: 0 0`), Hintergrund von `blur(20px)` auf 0.
+**Lass weg:** Weisser Text ohne Abdunklung auf hellen Bildern (d5 links) verliert Lesbarkeit. Der helle Streifen rechts in d0 ist nur die Scrollleiste. Ohne starke Fotos fällt das ganze Konzept zusammen.

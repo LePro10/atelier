@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v6-festival-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links schüttet den Namen KIESWERK aus plastischen Kieselsteinen auf knalliges Pink und zieht das Material durch die ganze Seite: Freitag läuft auf Förderbändern, Samstag liegt im Kies freigeräumt, der Schluss «BIS 3 UHR» ist wieder aus Stein. Rechts hat dieselbe Grundidee, doch die kleinen grauen Vielecke wirken wie Konfetti hinter dem Text, die untere Hälfte des ersten Schirms bleibt fast leer, und ab «Gut zu wissen» wird es eine gewöhnliche Infoseite ohne ein einziges Bild.",
+  "v6-festival-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Schirm: KIESWERK aus einzelnen Steinen mit einem gelben Kiesel, der beim Laden herunterprasselt, dicht gefolgt vom Samstag-Line-up, um dessen Namen der Kies Platz macht.",
+   "schwaechen": [
+    "Der feste Ticket-Knopf unten rechts verdeckt Inhalte, etwa das Ende von «Die Untermieter» und Teile der Förderbänder",
+    "Das Silo-Bild mit dem flachen rosa Lichtfleck wirkt unsauber montiert und ist schwer zu deuten",
+    "Das Publikumsfoto beim Förderband ist ein austauschbares Konzertmotiv, und der gerenderte Becher wirkt etwas künstlich"
+   ]
+  },
+  "ohne-festival-2": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Das zweigeteilte Line-up in Orange und Dunkelrot, in dem jeder Name über die Schriftbreite auf dieselbe Zeilenlänge gezogen ist.",
+   "schwaechen": [
+    "Die Steine sind kleine graue Vielecke, die wie Schmutz hinter Navigation und Lauftext liegen und das Lesen stören",
+    "Die untere Hälfte des ersten Schirms ist beim Laden leer, die Steine kommen spät und bauen kaum Wucht auf",
+    "Kein Foto und keine Festivalstimmung, dazu ein einfach gezeichnetes Förderband und ein nüchterner Block «Gut zu wissen» auf Grau"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-festival-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts wird der Name KIESWERK aus 1'800 fallenden Steinen gebaut, und das Material trägt die ganze Seite: Freitags-Line-up auf Förderbändern, Samstagsnamen im Kiesbett freigeräumt, Schlussbild «BIS 3 UHR» aus Steinen. Links hat mit fallendem Kies dieselbe Grundidee und eine starke Schrift, aber die Steine wirken wie graues Konfetti hinter und unter dem Text, und ohne ein einziges Foto spürt man weder Ort noch Festival.",
+  "ohne-festival-2": {
+   "studio": 6,
+   "ki_look": 4,
+   "beste_stelle": "Das Line-up als geteiltes Plakat in Orange und Dunkel, jeder Name mit variabler Schriftbreite exakt auf Spaltenbreite gezogen",
+   "schwaechen": [
+    "Die kleinen grauen Steine im ersten Bildschirm liegen hinter Navigation und Lauftext, stören das Lesen und wirken eher wie Schmutz als wie Kies",
+    "Kein Foto von Ort, Publikum oder Bühne; das Silo ist nur ein rosa Kreis mit Ringen, das Förderband eine einfache Vektorgrafik",
+    "Nach dem Line-up fällt die Spannung ab: «Gut zu wissen» ist eine nüchterne Textliste auf Grau, und die untere Hälfte des ersten Bildschirms bleibt beim Laden lange leer"
+   ]
+  },
+  "v6-festival-1": {
+   "studio": 9,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: KIESWERK aus plastischen Steinen mit Schatten auf Pink, ein einzelner gelber Stein im I, der die Farbe des Ticketknopfs aufnimmt",
+   "schwaechen": [
+    "Der feste Ticketknopf unten rechts verdeckt Inhalte, etwa das Ende von «Die Untermieter» und die grosse 9 im Silo",
+    "Der gerenderte Becher wirkt kantig und künstlich, und sein Bild hat oben eine harte Kante zum dunklen Grund",
+    "Sehr viele laute Flächen direkt aneinander, Titel wie «Förderband» und «Silo» kleben fast am oberen Rand ihrer Abschnitte"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-festival-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links wird der Name KIESWERK aus Hunderten plastischer Kieselsteine geschüttet, und das Material trägt die ganze Seite: Acts auf Gummi-Förderbändern, Samstag-Namen im Kiesbett, pinker Becher im Kies, «BIS 3 UHR» als Schlussbild. Rechts steckt derselbe Gedanke in kleinen grauen Vieleck-Krümeln, die wie Konfetti hinter und durch den Text fallen, dazu eine halb leere erste Ansicht und ein nüchterner «Gut zu wissen»-Block ohne ein einziges Foto.",
+  "v6-festival-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: KIESWERK aus echten wirkenden Steinen auf knalligem Pink mit einem einzigen gelben Stein, der beim Scrollen wieder zerfällt; dicht gefolgt vom Freitag-Line-up auf schrägen Förderbändern.",
+   "schwaechen": [
+    "Der feste Ticket-Knopf unten rechts verdeckt Bandnamen wie «Die Untermieter» und «Obertor»",
+    "Das Silo-Bild mit dem flachen pinken Lichtfleck wirkt grob nachbearbeitet und matschig, die Konzertmenge ist ein bekanntes Stockmotiv",
+    "Der Becher ist als 3D-Rendering erkennbar, mit kantiger Form und harter Bildkante oben"
+   ]
+  },
+  "ohne-festival-2": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Das zweigeteilte Line-up in Orange und Dunkelrot, bei dem jeder Name über die variable Schriftbreite auf volle Spaltenbreite gezogen ist.",
+   "schwaechen": [
+    "Die Steine sind billige graue Vielecke, die wie Schmutz hinter Navigation und Fliesstext liegen und das Lesen stören",
+    "Die untere Hälfte des ersten Bildschirms bleibt beim Laden lange leer rosa, die Steine kommen zu spät",
+    "Kein Foto, keine Festivalstimmung: Silo ist nur ein Kreis mit Ringen, «Gut zu wissen» eine graue Standardliste"
+   ]
+  }
+ }
+]

@@ -1,0 +1,1 @@
+Bau mir eine Landingpage, die richtig Werbung macht für meinen neuen Kopfhörer. Infos im Ordner produkt/. Man soll ihn sofort haben wollen. Speicher sie in ausgabe/ (index.html), direkt im Browser zu öffnen.

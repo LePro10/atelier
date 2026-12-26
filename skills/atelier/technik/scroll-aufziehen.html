@@ -1,0 +1,145 @@
+<!doctype html>
+<!--
+WOFÜR  Haus, Reise, Restaurant, Film, Auto: überall, wo EIN Bild die Hauptsache ist und die Überschrift es ankündigt.
+WIRKT, WEIL  das Fenster wächst nicht über die Schrift, es SCHIEBT sie weg: jedes Wort hängt an der Kante, die ihm am nächsten ist.
+  Erst öffnet die Breite, dann die Höhe. Danach dieselbe Bewegung rückwärts mit neuem Sinn: Man ist hindurchgegangen und sieht
+  dasselbe Bild jetzt von innen, durch das grosse Fenster. Unter dem Fenster beginnt der nächste Abschnitt.
+NICHT NEHMEN, WENN  das Bild klein nicht lesbar ist (viele Details, Gesichter am Rand) oder schon ein zweites Vollbild folgt.
+STELLSCHRAUBEN
+  Fenster in der Zeile: 1.5–2.4em breit, .74–.84em hoch · Strecke 380–480svh · Versatz Breite/Höhe .10–.22 · Bild klein .38–.55
+  Fensterlage innen: INNEN = oben/seitlich/unten in Anteilen der Bühne · Radius klein 10–20 px, läuft auf 0
+STOLPERFALLEN
+  1. clip-path sitzt auf der ruhenden Hülle, die Bewegung auf dem Bild darin. Beides auf einem Element: Radius und Kanten verzerren.
+  2. Platzhalter einmal messen (Laden, Schrift da, Grössenwechsel), nie im Scrolltakt und nie, während seine Zeile sich bewegt.
+  3. Worte mit derselben Zahl verschieben wie die Kante, nicht mit eigener Animation, sonst klafft oder überlappt es.
+  4. Die Wand für den nächsten Abschnitt erst einschalten, wenn das Bild alles deckt; dann ist der Wechsel unsichtbar.
+  5. Das kleine Bild muss das Fenster immer decken: Bildmassstab >= Fensterbreite / Bühnenbreite.
+HANDY / WENIGER BEWEGUNG  Gleiche Rechnung, andere Schriftgrösse und INNEN-Werte. Ohne JS oder bei «weniger Bewegung» steht das
+  Bild als normales Bild im Fenster der Zeile und danach gross im nächsten Abschnitt.
+Foto: Adriel Kloppenburg (Unsplash).
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haus am Grat – ein Fenster, neun Meter</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="medien/scroll-aufziehen-huegel.webp">
+<style>
+:root{--luft:#d5e5f0;--tinte:#17276b;--wand:#1a2a6e;--korn:#f2c884;--rand:clamp(20px,3.4vw,52px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--luft);color:var(--tinte);font:500 18px/1.5 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.buehne{position:relative;min-height:100svh;overflow:hidden;background:var(--luft)}
+.kopf{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:26px var(--rand);font-weight:600;z-index:1}
+.kopf a{text-decoration:none}.kopf a:last-child{border-bottom:2px solid}
+h1{position:absolute;left:var(--rand);right:0;top:50%;translate:0 -52%;font:400 min(12.5vw,25svh)/1.02 "Young Serif",Georgia,serif;letter-spacing:-.035em}
+h1 .schmal{display:none}h1 .z{display:block;white-space:nowrap}h1 .w{display:inline-block;will-change:transform}
+.fenster{display:inline-block;width:2.02em;height:.8em;margin:0 .17em 0 .13em;vertical-align:-.075em;border-radius:14px;overflow:hidden;background:#b98a4e url(medien/scroll-aufziehen-huegel.webp) 50% 62%/150%}
+.neben{position:absolute;right:var(--rand);bottom:clamp(24px,5svh,56px);width:min(19em,60vw);font-size:clamp(17px,1.35vw,21px);line-height:1.42;text-wrap:pretty}
+.blick,.rahmen,.wand{display:none}
+/* innen */
+html:not(.faehrt) .innen{margin-top:100svh}html:not(.faehrt) h1{top:50svh}html:not(.faehrt) .neben{bottom:auto;top:83svh}
+.innen{background:var(--wand);color:#eef3fb}
+.innen .gross{display:block;width:100%;height:auto}
+.satz{padding:5svh var(--rand) 0;display:grid;grid-template-columns:1.5fr 1fr;gap:2em 6vw;align-items:start}
+.satz h2{font:400 clamp(34px,4.7vw,76px)/1.03 "Young Serif",Georgia,serif;letter-spacing:-.028em;text-wrap:balance}
+.satz p{font-size:clamp(17px,1.35vw,21px);max-width:24em;padding-top:.5em}
+.mehr{background:var(--wand);color:#eef3fb;padding:14svh var(--rand) 15svh}
+.mehr dl{display:grid;grid-template-columns:1fr 1fr;gap:9svh 6vw}
+.mehr dt{font:400 clamp(64px,13vw,210px)/.86 "Young Serif",Georgia,serif;letter-spacing:-.05em;color:var(--korn)}
+.mehr dd{margin-top:.9em;max-width:22em;font-size:clamp(17px,1.35vw,21px)}
+.mehr div:nth-child(2){margin-top:22svh}
+.frei{display:inline-block;margin-top:12svh;padding:.62em 1.1em .68em;background:var(--korn);color:var(--tinte);font:400 clamp(22px,2.2vw,34px)/1.1 "Young Serif",Georgia,serif;text-decoration:none;border-radius:4px;transition:background .25s,translate .35s cubic-bezier(.2,.9,.2,1)}
+.frei:hover{background:#fff;translate:0 -4px}.frei:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* Fahrt */
+.faehrt .strecke{height:440svh}
+.faehrt .buehne{position:sticky;top:0;height:100svh}
+.faehrt .fenster{background:none}
+.faehrt .blick,.faehrt .rahmen,.faehrt .wand{display:block;position:absolute;inset:0}
+.faehrt .wand{background:var(--wand);visibility:hidden}
+.faehrt .blick{will-change:clip-path;z-index:2;overflow:hidden}
+.blick>div{position:absolute;inset:0;will-change:transform}
+.blick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:zug 14s ease-in-out infinite alternate}
+@keyframes zug{from{transform:scale(1.06) translateX(-1.6%)}to{transform:scale(1.06) translateX(1.6%)}}
+.faehrt .rahmen{z-index:3;visibility:hidden;pointer-events:none;transform-origin:0 0;border:solid #0e1a4c;border-width:12px 12px 20px;box-shadow:inset 0 26px 34px -20px #050b2a99,inset 14px 0 26px -16px #050b2a77;outline:3px solid var(--wand)}
+.rahmen::before,.rahmen::after{content:"";position:absolute;top:0;bottom:0;width:9px;margin-left:-4px;left:33.33%;background:#0e1a4c}.rahmen::after{left:66.66%}
+.faehrt .innen{position:absolute;inset:auto 0 0;z-index:4;background:none;visibility:hidden}
+.faehrt .innen .gross{display:none}
+.faehrt .satz{padding:0 var(--rand) 5svh}
+@media (max-width:760px){
+  h1{font-size:18.6vw;line-height:1.04;translate:0 -58%}.fenster{width:1.62em;border-radius:12px;margin:0 .14em 0 0}h1 .breit{display:none}h1 .schmal{display:inline}h1 .links{display:block}
+  .kopf{padding-top:20px;font-size:17px}
+  .satz{grid-template-columns:1fr;gap:.9em}.satz h2{font-size:36px}.satz p{padding:0}
+  .faehrt .satz{padding-bottom:4svh}.rahmen::after{display:none}.rahmen::before{left:50%}.faehrt .rahmen{border-width:8px 8px 14px}
+  .mehr dl{grid-template-columns:1fr}.mehr div:nth-child(2){margin-top:0}.mehr dt{font-size:32vw}
+}
+</style></head><body><main>
+<section class="strecke"><div class="buehne">
+  <header class="kopf"><a href="#haus">Haus am Grat</a><a href="#frei">Freie Nächte</a></header>
+  <h1 aria-label="Ein Haus mit nur einem Fenster."><span class="z oben" aria-hidden="true"><span class="w">Ein Haus<span class="breit"> mit</span></span></span><span class="z" aria-hidden="true"><span class="w links"><span class="schmal">mit </span>nur</span><span class="fenster"></span><span class="w rechts">einem</span></span><span class="z unten" aria-hidden="true"><span class="w">Fenster.</span></span></h1>
+  <p class="neben">Dafür ist es neun Meter breit und geht nach Osten. Zwei Betten, ein Ofen, kein Empfang.</p>
+  <div class="wand"></div>
+  <div class="blick"><div><img src="medien/scroll-aufziehen-huegel.webp" alt="Goldene Hügel im ersten Licht, im Tal liegt noch Nebel"></div></div>
+  <div class="rahmen"></div>
+  <div class="innen" id="haus"><img class="gross" src="medien/scroll-aufziehen-huegel.webp" alt="Blick aus dem Fenster über goldene Hügel">
+    <div class="satz"><h2>So sieht das um zehn nach sechs vom Bett aus.</h2><p>Der Nebel zieht gegen sieben ab. Vorhänge haben wir keine, eine Schlafmaske liegt auf dem Kissen.</p></div></div>
+</div></section>
+<section class="mehr"><dl>
+  <div><dt>9 m</dt><dd>Glas am Stück, dreifach, auf dem letzten Kilometer von zwölf Leuten getragen.</dd></div>
+  <div><dt>4 km</dt><dd>bis zum nächsten Nachbarn. Er heisst Wiremu und hat Eier.</dd></div>
+</dl><a class="frei" id="frei" href="#haus">Nächste freie Nacht: 14. März</a></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script>
+(() => {
+  if (!window.gsap || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger, CustomEase);
+  document.documentElement.classList.add('faehrt');
+  const $ = s => document.querySelector(s), buehne = $('.buehne'), blick = $('.blick'), bild = $('.blick>div'), rahmen = $('.rahmen');
+  const teile = { oben: $('.oben .w'), unten: $('.unten .w'), links: $('.links'), rechts: $('.rechts') };
+  const weit = CustomEase.create('weit', 'M0,0 C0.5,0 0.2,1 1,1'), auf = CustomEase.create('auf', 'M0,0 C0.2,0 0,1 1,1');
+  const klemm = gsap.utils.clamp(0, 1), teil = (p, a, b) => klemm((p - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t;
+  let W, H, F, I, schmal, z = { start: .03, zoom: 0, zurueck: 0 };
+
+  function messen() {
+    const b = buehne.getBoundingClientRect(), f = $('.fenster').getBoundingClientRect(); schmal = innerWidth <= 760;
+    W = b.width; H = b.height; F = { l: f.left - b.left, t: f.top - b.top, r: W - (f.right - b.left), b: H - (f.bottom - b.top) };
+    const satz = $('.satz').offsetHeight;                                          // Fenster endet knapp über dem Text
+    I = { l: schmal ? 20 : W * .034, r: schmal ? 20 : W * .034, t: schmal ? 20 : H * .045, b: Math.min(H * .55, satz + (schmal ? 26 : 34)) };
+    gsap.set(rahmen, { width: W - I.l - I.r, height: H - I.t - I.b });
+  }
+  function zeichne() {
+    // Phase 1: Breite läuft der Höhe voraus
+    const x = weit(teil(z.zoom, 0, .86)), y = weit(teil(z.zoom, .15, 1)), hoch = H - F.t - F.b, zu = (1 - z.start) * hoch / 2 * (1 - y);
+    let l = F.l * (1 - x), r = F.r * (1 - x), t = F.t * (1 - y), b = F.b * (1 - y);
+    teile.links.style.transform = schmal ? `translateY(${t - F.t}px)` : `translateX(${l - F.l}px)`; teile.rechts.style.transform = `translateX(${F.r - r}px)`;
+    teile.oben.style.transform = `translateY(${t - F.t}px)`; teile.unten.style.transform = `translateY(${F.b - b}px)`;
+    // Bild: klein auf das Fenster gerichtet, gross in der Mitte der Bühne
+    const s = mix(.46, 1, Math.max(x, y)), cx = mix((F.l + W - F.r) / 2, W / 2, x), cy = mix((F.t + H - F.b) / 2, H / 2, y);
+    // Phase 2: zurücktreten, das Vollbild wird zum Fenster von innen
+    const q = z.zurueck, innen = z.zoom >= 1;
+    if (innen) { l = I.l * q; r = I.r * q; t = I.t * q; b = I.b * q; }
+    bild.style.transform = `translate(${cx - W / 2}px,${cy - H / 2 - (innen ? q * I.b * .34 : 0)}px) scale(${s})`;
+    blick.style.clipPath = `inset(${t + zu}px ${r}px ${b + zu}px ${l}px round ${innen ? 0 : mix(14, 0, y)}px)`;
+    rahmen.style.visibility = $('.wand').style.visibility = $('.innen').style.visibility = innen && q > .001 ? 'visible' : 'hidden';
+    if (innen) rahmen.style.transform = `translate(${l}px,${t}px) scale(${(W - l - r) / (W - I.l - I.r)},${(H - t - b) / (H - I.t - I.b)})`;
+  }
+  messen(); zeichne();
+  // Auftritt: das Fenster geht als Schlitz auf, die Worte rücken nach
+  gsap.to(z, { start: 1, duration: 1.7, delay: .15, ease: 'auf', onUpdate: zeichne });
+  gsap.from('.oben,.unten', { y: i => [34, -34][i], duration: 1.7, delay: .15, ease: 'auf' });   // die Fensterzeile selbst bleibt ruhig: sie wird gemessen
+  gsap.from('.neben', { y: 24, opacity: 0, duration: 1, delay: .7, ease: 'power3.out' });
+
+  const t = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: zeichne, scrollTrigger: { trigger: '.strecke', start: 'top top', end: 'bottom bottom', scrub: .55 } });
+  t.to(z, { zoom: 1, duration: 52 }, 0)
+   .to('.kopf,.neben', { opacity: 0, duration: 7 }, 1)
+   .to(z, { zurueck: 1, duration: 32, ease: 'weit' }, 58)
+   .fromTo('.satz h2', { y: () => innerHeight * .3 }, { y: 0, duration: 26, ease: 'power3.out' }, 68)
+   .fromTo('.satz p', { y: () => innerHeight * .3 }, { y: 0, duration: 26, ease: 'power3.out' }, 71)
+   .to({}, { duration: 3 }, 97);
+  ScrollTrigger.addEventListener('refreshInit', messen); ScrollTrigger.addEventListener('refresh', zeichne);
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body></html>

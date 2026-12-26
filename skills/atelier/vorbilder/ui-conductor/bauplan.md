@@ -1,0 +1,13 @@
+# Conductor – Leitstand für mehrere parallele Code-Agenten
+**Warum es wirkt:** Drei Spalten beantworten drei Fragen: was läuft (links), was ist passiert (Mitte), was habe ich davon (rechts). Farbe ist fast ganz für das Ergebnis reserviert, deshalb findet man den grünen Kopf «Ready to merge» sofort.
+**Aufbau:** Fenster ca. 1400×865 px (Schätzung, Bild ist 2x). Links 255 px, Mitte 800 px, rechts 345 px, getrennt nur durch 1-px-Linien. Kopfzeile 40 px läuft durch alle Spalten. Zeilen links 38 px, Dateizeilen rechts 32 px. Sichtbar: 10 Läufe, 10 Dateien, 1 vollständiger Verlauf, Eingabefeld 150 px hoch. Rechts ist nochmals horizontal geteilt (Dateien 60 %, Run/Terminal 40 %).
+**Schrift:** eine Grotesk (wirkt wie Geist), fast alles 14 px (Fliesstext 14/24), Gruppentitel und Zeiten 12 px. Mono nur für Diff-Zahlen und Commit-Kürzel. Frei: Geist + Geist Mono.
+**Farbe:** dunkel: Seitenleiste #1b1918, Mitte #13110f, Auswahl #272523, Nutzerblase #271e1d (warm rötlich), Kopf rechts #1f3827, Knopf #49a055. Hell: #fdfdfd / #ffffff / #f0f0f0, Kopf #f4fcf5. Warmes Schwarz statt Blaugrau. Grün unter 3 % der Fläche, Sandton für aktive Tabs.
+**Was steht wo und warum zuerst:** Der Blick geht nach rechts oben: PR-Nummer, Zustand als Satz, ein gefüllter Knopf. Danach die Mitte: Ergebnis «Done and pushed.» steht als Klartext, der Weg dorthin steckt in «17 tool calls, 3 messages». Links sucht man erst, wenn man wechseln will.
+**Zustände und Status:** Ungelesener Lauf = fett und hell; gelesen = grau; laufend oder geändert = 2-px-Grünstrich links; Auswahl = Fläche. Vier Zustände ohne ein einziges Etikett. Dateiart als Kästchen: grün +, rot −, gelb Punkt.
+**Details:** Dateipfad gekürzt und grau, Dateiname weiss und nie gekürzt. Strichleiste am rechten Rand der Mitte = Mini-Karte des Verlaufs, aktueller Ort weiss. Laufzeit «2m, 4s» unter der Antwort. Kürzel im Knopf (⌘R) und im leeren Feld («⌘L to focus»). Personen und Dateien als Chips im Text.
+**Nimm davon:**
+1. Zustandskopf: rechte Spalte bekommt eine 40-px-Kopfzeile, deren Grund die Statusfarbe mit ca. 20 % Deckung trägt, dazu Zustand als Satz und genau ein gefüllter Knopf.
+2. Protokoll falten: jede Folge von Zwischenschritten wird eine 24-px-Zeile «› 17 Schritte» in Grau; das Ergebnis steht offen darunter mit 4–7 konkreten Punkten.
+3. Pfad/Name-Trennung: `<span grau, kürzbar>` + `<span hell, fest>` + rechtsbündige Mono-Zahlen. Macht jede Dateiliste sofort lesbar.
+**Lass weg:** Zwei Reihen Tabs plus Unter-Tabs nur, wenn Nutzer den ganzen Tag darin arbeiten. Das leere Run-Feld unten rechts ist im Mockup tote Fläche: dort etwas Laufendes zeigen.

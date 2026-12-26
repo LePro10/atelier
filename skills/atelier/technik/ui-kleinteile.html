@@ -1,0 +1,176 @@
+<!doctype html>
+<!--
+KLEINTEILE, DIE SOFTWARE HOCHWERTIG MACHEN (Szene: Bestellung bei der Glacediele «Polo»)
+Wofür: Formulare, Einstellungen, Bestellstrecken: Ziffernwalze, Knopf mit Zustandsfolge, Umschalter, Reiter mit gleitender
+  Marke, sortierbare Liste, Wischen zum Entfernen, Meldungen mit Zurück, Ziehregler.
+Wirkt, weil: alles hängt an EINER Federmaschine. Jede Bewegung lässt sich mitten drin greifen und übernimmt das Tempo der
+  Hand. Und jede Bedienung hat eine Folge im Bild: Liste sortieren stapelt die Kugeln wirklich um.
+Nicht nehmen, wenn: Eingaben hundertfach am Tag vorkommen (dann k hoch, d hoch, unter 150 ms) oder kein Bild dazu existiert.
+Stellschrauben: Feder k (Steife 120–700) und d (Dämpfung; kritisch = 2·√k, darunter schwingt es) · Reiter: vordere Kante k 520,
+  hintere 210, der Unterschied macht die Dehnung · Wischschwelle 38 % der Breite oder 700 px/s · Knopf lädt mind. 900 ms.
+Stolperfallen: CSS-Übergänge starten beim Unterbrechen neu und verlieren das Tempo; darum Federn für alles, was man zieht.
+  Zeitschritt auf 1/240 s unterteilen, sonst explodieren steife Federn bei Ruckeln. Beim Ziehen erst ab 6 px die Richtung
+  festlegen (waagrecht = wischen, senkrecht = sortieren), touch-action:pan-y setzen, am Griff none. Ziffern als Spalten mit
+  echtem Text daneben für Vorleseprogramme. Knopf behält seine Breite im Layout; geschrumpft wird per clip-path.
+Handy / weniger Bewegung: Bild oben, Bedienung darunter, Bestellknopf klebt unten. Ohne Bewegung springen Federn ans Ziel.
+-->
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glacediele Polo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#43201f;--f:#5a302d;--f2:#6d3d38;--t:#ffe9e2;--l:#e3b5a9;--p:#cdeb7c;--r:#ff86a4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--g);color:var(--t);font:500 17px/1.3 Gabarito,system-ui,sans-serif;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+main{display:grid;grid-template-columns:1fr minmax(0,590px);min-height:100dvh;max-width:1500px;margin:auto}
+.bild{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.bild svg{position:sticky;top:0;width:100%;height:100dvh;max-height:980px;display:block;overflow:visible}
+.pult{padding:34px 56px 34px 10px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.kopf{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--l)}.kopf b{font-weight:800;font-size:23px;color:var(--t);letter-spacing:-.02em}
+h1{font-size:clamp(44px,4.5vw,66px);line-height:.92;font-weight:800;letter-spacing:-.045em}
+.schalter{display:inline-flex;align-items:center;gap:11px;padding:6px 0;font-weight:600;color:var(--t);user-select:none}
+.schalter i{position:relative;width:54px;height:32px;border-radius:16px;background:var(--f2);overflow:hidden;flex:none}.schalter i::before{content:"";position:absolute;inset:0;background:var(--p);clip-path:circle(calc(var(--e,0)*62px) at calc(16px + 22px*var(--e,0)) 50%)}.schalter u{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 2px 5px #0005;transform-origin:50% 50%}
+.kopf .schalter i{transform:scale(.8)}
+.reiter{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--f);border-radius:16px;padding:5px;isolation:isolate}.reiter button{padding:13px 6px;font-weight:700;font-size:18px;border-radius:12px;color:var(--l);transition:color .2s}.reiter [aria-selected=true]{color:#2f1415}
+.reiter i{position:absolute;z-index:-1;left:0;top:5px;bottom:5px;width:100%;background:var(--p);clip-path:inset(0 calc(100% - var(--b,33%)) 0 var(--a,0%) round 12px)}
+.liste{position:relative;touch-action:pan-y}
+.kugel{position:absolute;left:0;right:0;top:0;height:60px;border-radius:15px;user-select:none;-webkit-user-select:none;will-change:transform;touch-action:pan-y}
+.kugel .weg{position:absolute;inset:1px;border-radius:15px;background:#e23c4e;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;font-weight:700;opacity:0;color:#fff}.kugel .weg span{transform-origin:100% 50%}
+.kugel .vorn{position:absolute;inset:0;background:var(--f);border-radius:15px;display:flex;align-items:center;gap:14px;padding:0 8px 0 13px;font-weight:700;font-size:19px;cursor:grab}.kugel.zieht .vorn{cursor:grabbing}.kugel small{font-weight:500;font-size:15.5px;color:var(--l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kugel .pt{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset -4px -5px 0 #0002,inset 4px 5px 0 #fff4}
+.kugel .griff{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;touch-action:none;flex:none}.griff svg{width:20px;height:14px;stroke:var(--l);stroke-width:2.6;stroke-linecap:round}
+.dazu{display:flex;flex-wrap:wrap;gap:8px;margin-top:-10px}.dazu button{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border-radius:12px;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px var(--f2);transition:background .15s}.dazu button:hover{background:var(--f)}.dazu b{color:var(--p);font-size:19px;line-height:1;margin-left:-1px}.dazu i{width:18px;height:18px;border-radius:50%}.dazu [disabled]{opacity:.4;cursor:default}
+.paar{display:flex;gap:34px;font-size:18px}
+.regler{position:relative;height:88px;touch-action:none;cursor:grab;outline-offset:6px;border-radius:12px;user-select:none}.regler:active{cursor:grabbing}
+.regler .wort{display:flex;justify-content:space-between;font-weight:700;font-size:18px}.regler .wort span{color:var(--l);font-weight:500;font-size:16px}
+.spur{position:absolute;left:0;right:0;bottom:12px;height:34px;transform-origin:0 50%}.spur .st{position:absolute;bottom:0;width:3px;height:30px;margin-left:-1.5px;border-radius:2px;background:var(--l);transform-origin:50% 100%}.spur .st.an{background:var(--p)}
+.knauf{position:absolute;left:0;bottom:0;width:0;height:0}.knauf b{position:absolute;left:-41px;bottom:-1px;width:82px;height:42px;border-radius:14px;background:#fff;color:#2f1415;display:grid;place-items:center;font-size:18px;font-weight:800;box-shadow:0 6px 16px #0006;transform-origin:50% 100%}
+.kasse{display:flex;align-items:center;gap:22px}
+.preis{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;font-variant-numeric:tabular-nums}.preis{min-width:3.55em}.walze:first-child{transition:width .4s cubic-bezier(.3,1,.3,1),opacity .25s}.preis small{font-size:20px;font-weight:600;letter-spacing:0;margin-right:8px;color:var(--l)}
+.walze{display:inline-block;position:relative;width:.6em;height:1em;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);vertical-align:bottom}.walze span{position:absolute;left:0;right:0;text-align:center;line-height:1;will-change:transform}
+.nur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.los{position:relative;flex:1;height:68px;font-weight:800;font-size:21px;color:#2f1415}.los .fl{position:absolute;inset:0;background:var(--p);clip-path:inset(0 var(--i,0px) round var(--ra,18px));transition:background-color .35s}.los.fertig .fl{background:#fff}
+.los span{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap}.los svg{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;fill:none;stroke:#2f1415;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.meldungen{position:fixed;left:32px;bottom:28px;width:min(370px,calc(100vw - 24px));height:64px;z-index:20;pointer-events:none}
+.meldung{position:absolute;left:0;right:0;bottom:0;height:62px;border-radius:16px;background:#fff;color:#2f1415;display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;font-weight:600;box-shadow:0 14px 34px -8px #0009;pointer-events:auto;touch-action:pan-y;user-select:none;transform-origin:50% 100%;will-change:transform,opacity}.meldung button{margin-left:auto;font-weight:800;padding:12px 13px;border-radius:11px;background:#f3e3de;flex:none}
+@media(max-width:1000px){main{grid-template-columns:1fr minmax(0,480px)}.pult{padding-right:28px}}
+@media(max-width:760px){main{display:block}.bild{height:43dvh;min-height:330px}.bild svg{position:static;height:100%}.pult{padding:0 16px 118px;gap:20px}.kopf{position:absolute;left:16px;right:16px;top:12px}h1{font-size:41px}.kasse{position:fixed;left:0;right:0;bottom:0;background:var(--g);padding:12px 16px 16px;z-index:10;gap:16px;box-shadow:0 -14px 24px var(--g)}.preis{font-size:40px}.preis small{font-size:16px;margin-right:5px}.los{height:60px;font-size:19px}.meldungen{left:12px;bottom:102px}.paar{gap:26px}.dazu button{padding:10px 13px 10px 10px}}
+</style></head><body>
+<main><div class="bild"><svg viewBox="0 -150 600 960" role="img" aria-label="Deine Glace"><defs>
+ <radialGradient id="li" cx=".34" cy=".24" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".32" stop-color="#fff" stop-opacity=".12"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a0d1c" stop-opacity=".34"/></radialGradient>
+ <linearGradient id="wf" x1="0" x2="1"><stop offset="0" stop-color="#e9a657"/><stop offset=".45" stop-color="#d98a3a"/><stop offset="1" stop-color="#9c5520"/></linearGradient>
+ <pattern id="wa" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45) skewX(-8)"><path d="M0 0H34M0 0V34" stroke="#8a4718" stroke-width="5" opacity=".5"/><path d="M3 4H34M4 3V34" stroke="#ffd08a" stroke-width="2.500" opacity=".5"/></pattern>
+ <pattern id="be" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="23" height="46" fill="#ff86a4"/></pattern>
+ <linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0a12" stop-opacity=".38"/></linearGradient></defs>
+ <ellipse cx="300" cy="800" rx="150" ry="13" fill="#2a1010" id="boden"/>
+ <g id="alles"><g id="hinten"><g id="g-0"><path d="M178 418h244L312 792q-12 16-24 0z" fill="url(#wf)"/><path d="M178 418h244L312 792q-12 16-24 0z" fill="url(#wa)"/><path d="M166 404q134-26 268 0l-8 34q-126 24-252 0z" fill="url(#wf)"/><path d="M166 404q134-26 268 0" fill="none" stroke="#ffd08a" stroke-width="4" opacity=".7"/></g></g>
+ <g id="kugeln"></g><g id="oben"><g id="rahm"><path d="M-74 20C-96-6-70-34-46-34-60-58-34-78-12-74-14-98 6-112 12-132 26-112 44-96 34-72 60-72 70-46 52-32 78-30 92 0 72 20 40 40-44 40-74 20Z" fill="#fff6ee"/><path d="M-46-34C-16-22 24-22 52-32M-12-74C4-66 22-66 34-72M-74 20C-30 4 40 4 72 20" fill="none" stroke="#e6c9bd" stroke-width="6" stroke-linecap="round"/></g><g id="streusel"></g></g>
+ <g id="vorn"><g id="g-1"><path d="M160 392h280l-38 390q-102 20-204 0z" fill="#fff"/><path d="M160 392h280l-38 390q-102 20-204 0z" fill="url(#be)"/><path d="M160 392h280l-38 390q-102 20-204 0z" fill="url(#sc)"/><rect x="148" y="378" width="304" height="26" rx="13" fill="#fff"/></g><g id="g-2"><path d="M120 470h360l-22 300q-158 26-316 0z" fill="#cdeb7c"/><path d="M120 470h360l-22 300q-158 26-316 0z" fill="url(#sc)"/><rect x="106" y="452" width="388" height="32" rx="12" fill="#e4f6b4"/><text x="300" y="664" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="92" letter-spacing="-5" fill="#43201f">Polo</text></g></g></g></svg></div>
+<div class="pult"><div class="kopf"><b>Polo</b><button class="schalter" role="switch" aria-checked="false" id="lupe">Zeitlupe<i><u></u></i></button></div>
+ <h1>Bau dir eine Glace</h1>
+ <div class="reiter" role="tablist" aria-label="Gefäss"><i></i><button role="tab">Waffel</button><button role="tab">Becher</button><button role="tab">Kübel</button></div>
+ <div class="liste" role="list" aria-label="Kugeln von oben nach unten. Pfeiltasten verschieben, Entfernen löscht."></div>
+ <div class="dazu" aria-label="Kugel dazu"></div>
+ <div class="paar"><button class="schalter" role="switch" aria-checked="true" id="s-rahm"><i><u></u></i>Rahm</button><button class="schalter" role="switch" aria-checked="false" id="s-str"><i><u></u></i>Streusel</button></div>
+ <div class="regler" role="slider" tabindex="0" aria-label="Abholen in Minuten" aria-valuemin="5" aria-valuemax="60"><div class="wort">Abholen<span class="um"></span></div><div class="spur"></div><div class="knauf"><b></b></div></div>
+ <div class="kasse"><div class="preis"><small>Fr.</small><span class="walzen" aria-hidden="true"></span><span class="nur" aria-live="polite"></span></div><button class="los"><div class="fl"></div><span class="w1">Bestellen</span><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" stroke-dasharray="60 95" opacity="0"/><path d="M9 20l7 7 14-16" stroke-dasharray="32" stroke-dashoffset="32"/></svg><span class="w2"></span></button></div></div></main>
+<div class="meldungen" role="status"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],NS='http://www.w3.org/2000/svg',ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,kl=(v,a,b)=>Math.max(a,Math.min(b,v));
+// ---------- Federmaschine: ein Takt für alles, jederzeit unterbrechbar ----------
+let tempo=1;const wach=new Set();let laeuft=false,vor=0;
+class Feder{constructor(x,k,d,tu){this.x=this.z=x;this.v=0;this.k=k;this.d=d;this.tu=tu}
+ zu(z,v){this.z=z;if(v!==undefined)this.v=v;if(ruhig){this.x=z;this.v=0;this.tu?.(this.x,0);this.ende?.();return this}wach.add(this);takt();return this}
+ setz(x){this.x=this.z=x;this.v=0;wach.delete(this);this.tu?.(x,0);return this}
+ stoss(v){this.v+=v;if(!ruhig){wach.add(this);takt()}return this}
+ schritt(dt){this.v+=(-this.k*(this.x-this.z)-this.d*this.v)*dt;this.x+=this.v*dt}}
+function takt(){if(laeuft)return;laeuft=true;vor=performance.now();requestAnimationFrame(bild)}
+function bild(n){let dt=Math.min(.05,(n-vor)/1000)*tempo;vor=n;const m=Math.max(1,Math.ceil(dt*240));for(const f of [...wach]){for(let i=0;i<m;i++)f.schritt(dt/m);const eps=f.eps||.02;if(Math.abs(f.v)<eps*12&&Math.abs(f.x-f.z)<eps){f.x=f.z;f.v=0;wach.delete(f);f.tu?.(f.x,0);const e=f.ende;f.ende=null;e?.()}else f.tu?.(f.x,f.v)}
+ if(wach.size)requestAnimationFrame(bild);else laeuft=false}
+const spaeter=(ms,f)=>{let r=ms,l=performance.now(),t;const g=()=>{const n=performance.now();r-=(n-l)*tempo;l=n;r<=0?f():t=setTimeout(g,Math.min(60,r/tempo+4))};t=setTimeout(g,Math.min(60,ms));return {halt:()=>clearTimeout(t)}};
+$$('button').forEach(b=>{const f=new Feder(1,600,24,x=>b.style.scale=x);f.eps=.001;b.addEventListener('pointerdown',()=>f.zu(b.classList.contains('los')?.975:.95));['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,()=>f.z!==1&&f.zu(1)))});
+// ---------- Umschalter ----------
+function schalter(b,start,tu){let an=start;const u=$('u',b),i=$('i',b),f=new Feder(an?1:0,420,27,(x,v)=>{const s=Math.min(.34,Math.abs(v)*.034);u.style.transform=`translateX(${x*22}px) scale(${1+s},${1-s*.45})`;i.style.setProperty('--e',kl(x,0,1.05))});f.eps=.002;f.setz(f.x);b.setAttribute('aria-checked',an);
+ const setze=(w,still)=>{an=w;b.setAttribute('aria-checked',an);f.zu(an?1:0);if(!still)tu(an)};b.addEventListener('click',()=>setze(!an));return {setze,get an(){return an}}}
+schalter($('#lupe'),false,a=>tempo=a?.22:1);
+// ---------- Ziffernwalze: jede Stelle eine Feder, immer der kürzere Weg ----------
+class Walze{constructor(p,stellen){this.s=stellen.map((c,i)=>{if(c==='.'){const e=document.createElement('span');e.textContent='.';p.append(e);return null}const e=document.createElement('span');e.className='walze';const a=[0,1].map(()=>{const s=document.createElement('span');e.append(s);return s});p.append(e);
+   const f=new Feder(0,170-i*14,21,x=>{const u=Math.floor(x),r=x-u;a[0].textContent=((u%10)+10)%10;a[1].textContent=((u+1)%10+10)%10;a[0].style.transform=`translateY(${-r*100}%)`;a[1].style.transform=`translateY(${(1-r)*100}%)`});f.eps=.002;f.e=e;f.setz(0);return f}).filter(Boolean)}
+ zeig(t,sofort){const z=t.replace('.','').padStart(this.s.length,'0');this.s.forEach((f,i)=>{const n=+z[i],akt=((f.z%10)+10)%10;let d=n-akt;if(d>5)d-=10;if(d<-5)d+=10;const nu=i===0&&n===0;f.e.style.width=nu?'0':'';f.e.style.opacity=nu?0:1;sofort?f.setz(n):f.zu(f.z+d)})}}
+const W=new Walze($('.walzen'),['1','1','.','1','1']);
+// ---------- Bild: Kugeln, Gefäss, Rahm, Streusel ----------
+const SORTE={erdbeer:['Erdbeere','aus Thurgauer Beeren','#ff7d98','#d43b5f'],pistazie:['Pistazie','geröstet, leicht salzig','#b9d077','#6d8a2e'],schoggi:['Schoggi','72 Prozent','#7a4030','#3f1c14'],vanille:['Vanille','mit echter Schote','#ffe7ad','#6b4a2a'],mango:['Mango','Sorbet, ohne Milch','#ffae3b','#e37b12'],heidel:['Heidelbeere','vom Uetliberg','#8f7be0','#4a3799']};
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p?.append(e);return e},FORM='M-118 8C-124-72-66-124 0-124S124-72 118 8c14 10 12 30-2 36-12 5-24 0-30-7-7 17-31 19-42 4-9 16-37 17-47 0-10 15-39 14-46-4-10 13-33 11-39-4-11 8-27 6-33-5-5-11-3-20 3-20Z';
+const KU=$('#kugeln'),OB=$('#oben'),BASIS=[392,374,452];let art=0,nr=0,kugeln=[];const rauschen=n=>{const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)};
+const obenX=new Feder(300,150,15,maleOben),obenY=new Feder(0,190,17,maleOben);function maleOben(){OB.setAttribute('transform',`translate(${obenX.x.toFixed(1)} ${obenY.x.toFixed(1)})`)}
+const gross=new Feder(1,120,17,s=>$('#alles').setAttribute('transform',`translate(300 795) scale(${s}) translate(-300 -795)`));gross.eps=.001;
+function kugelBild(id,y){const [,,c,c2]=SORTE[id],g=el('g',{},KU);el('ellipse',{cy:44,rx:96,ry:20,fill:'#2a0a12',opacity:.24},g);el('path',{d:FORM,fill:c},g);for(let i=0;i<13;i++){const w=rauschen(i+id.length*9)*6.28,r=Math.sqrt(rauschen(i*3+id.charCodeAt(0)))*92;el('ellipse',{cx:Math.cos(w)*r,cy:Math.sin(w)*r*.88-24,rx:id==='vanille'?2.2:5+rauschen(i)*4,ry:id==='vanille'?2.2:3,fill:c2,opacity:id==='schoggi'?.55:.5,transform:`rotate(${i*40} ${Math.cos(w)*r} ${Math.sin(w)*r*.88-24})`},g)}el('path',{d:FORM,fill:'url(#li)'},g);
+ const k={g,sx:1};const m=()=>g.setAttribute('transform',`translate(${k.x.x.toFixed(1)} ${k.y.x.toFixed(1)}) scale(${(k.b.x*(1+(1-k.q.x)*.55)).toFixed(3)} ${(k.b.x*k.q.x).toFixed(3)})`);k.x=new Feder(300,130,13,m);k.y=new Feder(y,190,17,m);k.q=new Feder(1,330,13,m);k.q.eps=.002;k.b=new Feder(1,220,19,m);k.b.eps=.002;m();return k}
+const platzY=i=>BASIS[art]-(kugeln.length-1-i)*126-6; // i=0 liegt oben
+function stapel(){kugeln.forEach((k,i)=>{const z=platzY(i);if(Math.abs(k.b1.y.z-z)>1){k.b1.y.zu(z)}});[...kugeln].reverse().forEach(k=>KU.append(k.b1.g));gross.zu([1,1.16,1.1,.99,.85][kugeln.length]*(art===2?.96:1));obenX.zu(300);obenY.zu(platzY(0))}
+const rahm=new Feder(1,230,14,s=>$('#rahm').setAttribute('transform',`translate(-7 -112) scale(${Math.max(0,s)})`));rahm.eps=.003;rahm.setz(1);
+const SF=['#cdeb7c','#ff4f7b','#fff','#ffc24b','#7fd3ff'],streu=Array.from({length:30},(_,i)=>{const w=-Math.PI*(.09+.82*rauschen(i+3)),r=70+rauschen(i*7)*44,x=Math.cos(w)*r,y=Math.sin(w)*r-6,e=el('rect',{x:-9,y:-3,width:18,height:6,rx:3,fill:SF[i%5]},$('#streusel')),d=rauschen(i*11)*180;const f=new Feder(-700,150,16,v=>{const h=rahm.z?-34+Math.abs(x)*.42:0;e.setAttribute('transform',`translate(${x*(rahm.z?.62:1)} ${y+v+h}) rotate(${d+v*.9})`);e.setAttribute('opacity',v<-520?0:1)});f.setz(-700);return f});
+const gef=[0,1,2].map(i=>{const e=$('#g-'+i),f=new Feder(i?1:0,170,18,v=>{e.setAttribute('transform',`translate(0 ${v*430})`);e.setAttribute('opacity',kl(1.15-v*1.6,0,1))});f.eps=.003;f.setz(i?1:0);return f});
+// ---------- Reiter: zwei Kanten, zwei Federn ----------
+const R=$('.reiter'),RT=$$('button',R),RM=$('i',R),kA=new Feder(0,300,30,x=>RM.style.setProperty('--a',x+'px')),kB=new Feder(100,300,30,x=>RM.style.setProperty('--b',x+'px'));
+function reiter(i,sofort){const b=RT[i],a=b.offsetLeft,e=a+b.offsetWidth,rechts=a>kA.z;RT.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});if(sofort){kA.setz(a);kB.setz(e);return}[kA.k,kA.d,kB.k,kB.d]=rechts?[210,25,520,36]:[520,36,210,25];kA.zu(a);kB.zu(e)}
+RT.forEach((t,i)=>{t.onclick=()=>{if(i===art)return;const alt=art;art=i;reiter(i);gef[alt].k=260;gef[alt].d=30;gef[alt].zu(1);spaeter(70,()=>{gef[i].k=170;gef[i].d=17;gef[i].zu(0)});spaeter(60,()=>{stapel();kugeln.forEach((k,j)=>{k.b1.y.stoss(-420-60*(kugeln.length-j));spaeter(250+j*30,()=>k.b1.q.stoss(-2.4))})});preis()};
+ t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+3)%3;RT[n].focus();RT[n].click()}}});
+// ---------- Liste: greifen, sortieren, wischen ----------
+const LI=$('.liste'),HOCH=66;
+function neu(id,i=0,sofort){const k={id,nr:++nr},e=k.e=document.createElement('div');e.className='kugel';e.tabIndex=0;e.setAttribute('role','listitem');e.setAttribute('aria-label',SORTE[id][0]);e.innerHTML=`<div class="weg"><span>Weg damit</span></div><div class="vorn"><i class="pt" style="background:${SORTE[id][2]}"></i>${SORTE[id][0]}<small>${SORTE[id][1]}</small><span class="griff"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M2 2h16M2 7h16M2 12h16"/></svg></span></div>`;LI.append(e);
+ const v=$('.vorn',e),w=$('.weg',e),ws=$('span',w);k.ly=new Feder(i*HOCH,420,33,m);k.lx=new Feder(0,420,34,x=>{v.style.transform=`translateX(${x}px)`;const b=e.offsetWidth||400,q=kl(-x/(b*.38),0,1);w.style.opacity=x<-2?1:0;if((q>=1)!==k.reif){k.reif=q>=1;k.wort.zu(k.reif?1.14:.9)}});k.ls=new Feder(1,520,30,m);k.ls.eps=.001;k.lo=new Feder(1,300,30,o=>e.style.opacity=kl(o,0,1));k.lo.eps=.005;k.wort=new Feder(.9,520,22,s=>ws.style.transform=`scale(${s})`);k.wort.eps=.003;k.wort.setz(.9);function m(){e.style.transform=`translateY(${k.ly.x}px) scale(${k.ls.x})`;e.style.boxShadow=k.ls.x>1.004?`0 ${(k.ls.x-1)*500}px ${(k.ls.x-1)*1100}px #0007`:''}
+ kugeln.splice(i,0,k);const y=platzY(i);k.b1=kugelBild(id,sofort?y:y-620);if(!sofort){k.b1.y.zu(y,900);k.b1.y.k=150;k.b1.y.d=17;spaeter(300,()=>{k.b1.q.stoss(-4.2);kugeln.slice(kugeln.indexOf(k)+1).forEach((n,j)=>spaeter(j*45,()=>n.b1.q.stoss(-2.6+j*.6)));k.b1.y.k=190});k.lo.setz(0);k.lo.zu(1);k.ls.setz(.92);k.ls.zu(1)}else k.ly.setz(i*HOCH);greife(k);ordne(sofort);return k}
+// Höhe springt im Layout, das Auge sieht nur Federn: vorher messen, ändern, Unterschied ausfedern
+const PU=$$('.pult>*');function nachruecken(tu,sofort){const a=PU.map(e=>e.getBoundingClientRect().top);tu();if(sofort||ruhig)return;PU.forEach((e,i)=>{const d=a[i]-e.getBoundingClientRect().top;if(Math.abs(d)<.5)return;e.f??=new Feder(0,300,30,y=>e.style.transform=y?`translateY(${y}px)`:'');e.f.setz(e.f.x+d);e.f.zu(0)})}
+function ordne(sofort){kugeln.forEach((k,i)=>{if(!k.zieht&&k.ly.z!==i*HOCH)k.ly.zu(i*HOCH);k.e.setAttribute('aria-posinset',i+1)});nachruecken(()=>LI.style.height=Math.max(1,kugeln.length)*HOCH-6+'px',sofort);stapel();preis(sofort);dazu()}
+function weg(k,v=0){const i=kugeln.indexOf(k);if(i<0)return;if(kugeln.length===1){k.lx.zu(0);k.lx.stoss(-500);melde('Eine Kugel muss schon sein.');return}kugeln.splice(i,1);k.lx.zu(-(k.e.offsetWidth+80),Math.min(v,-900));k.lo.zu(0);k.lx.ende=()=>k.e.remove();if(ruhig)k.e.remove();
+ const b=k.b1,s=i%2?1:-1;b.x.k=b.y.k=30;b.x.d=b.y.d=4;b.x.zu(300+s*700,s*760);b.y.zu(1100,-560);b.x.ende=()=>b.g.remove();if(ruhig)b.g.remove();spaeter(90,()=>{ordne();spaeter(220,()=>kugeln.forEach((n,j)=>n.b1.q.stoss(-2+j*.3)))});melde(`${SORTE[k.id][0]} ist weg.`,()=>{if(kugeln.length<4)neu(k.id,Math.min(i,kugeln.length))})}
+function tausche(k,nach){const i=kugeln.indexOf(k);if(nach<0||nach>=kugeln.length||nach===i)return;kugeln.splice(i,1);kugeln.splice(nach,0,k);const o=kugeln[nach>i?nach-1:nach+1];k.b1.x.stoss(1500);o&&o.b1.x.stoss(-1300);spaeter(330,()=>kugeln.forEach((n,j)=>n.b1.q.stoss(-1.7)));ordne()}
+function greife(k){const e=k.e;let id=null,x0,y0,l0,art2=null,vx=0,lx=0,lt=0;
+ e.addEventListener('pointerdown',p=>{if(p.button)return;id=p.pointerId;x0=p.clientX-k.lx.x;y0=p.clientY;l0=k.ly.x;art2=p.target.closest('.griff')?'v':null;lx=p.clientX;lt=p.timeStamp;vx=0;if(art2){hebe()}e.setPointerCapture(id)});
+ const hebe=()=>{k.zieht=true;e.classList.add('zieht');e.style.zIndex=5;k.ls.zu(1.035)};
+ e.addEventListener('pointermove',p=>{if(p.pointerId!==id)return;const dx=p.clientX-x0,dy=p.clientY-y0;if(!art2){if(Math.hypot(dx,dy)<6)return;if(Math.abs(dx)>Math.abs(dy))art2='h';else if(p.pointerType==='mouse'){art2='v';hebe()}else return}
+  if(art2==='h'){const dt=Math.max(1,p.timeStamp-lt);vx=vx*.6+(p.clientX-lx)/dt*1000*.4;lx=p.clientX;lt=p.timeStamp;k.lx.setz(dx>0?dx*.22:dx)}else{const roh=l0+dy,mx=(kugeln.length-1)*HOCH,y=roh<0?roh*.3:roh>mx?mx+(roh-mx)*.3:roh;k.ly.setz(y);const n=kl(Math.round(y/HOCH),0,kugeln.length-1);if(n!==kugeln.indexOf(k))tausche(k,n)}});
+ const los=()=>{if(id===null)return;id=null;if(art2==='h'){const x=k.lx.x,b=e.offsetWidth;(x<-b*.38||vx<-700&&x<-40)?weg(k,vx):k.lx.zu(0,vx*.5)}else if(art2==='v'){k.zieht=false;e.classList.remove('zieht');k.ls.zu(1);k.ly.zu(kugeln.indexOf(k)*HOCH);spaeter(300,()=>e.style.zIndex='')}art2=null};
+ e.addEventListener('pointerup',los);e.addEventListener('pointercancel',los);
+ e.addEventListener('keydown',t=>{const d={ArrowUp:-1,ArrowDown:1}[t.key];if(d){t.preventDefault();tausche(k,kugeln.indexOf(k)+d);k.e.focus()}if(t.key==='Delete'||t.key==='Backspace'){t.preventDefault();const n=kugeln[kugeln.indexOf(k)+1]||kugeln[kugeln.indexOf(k)-1];weg(k);n?.e.focus()}})}
+function dazu(){const D=$('.dazu');if(!D.childElementCount){for(const id in SORTE){const b=document.createElement('button');b.innerHTML=`<i style="background:${SORTE[id][2]}"></i>${SORTE[id][0]}<b>+</b>`;b.setAttribute('aria-label',SORTE[id][0]+' dazu');b.onclick=()=>{if(kugeln.length>=4){kugeln.forEach((k,j)=>k.b1.x.stoss((j%2?-1:1)*620));melde('Mehr als vier Kugeln kippen um.');return}neu(id,0)};D.append(b)}}}
+// ---------- Preis ----------
+const summe=()=>[0,.5,3][art]+kugeln.length*3.8+(sr?.an?1.2:0)+(ss?.an?.6:0);function preis(sofort){const t=summe().toFixed(2);W.zeig(t,sofort);$('.preis .nur').textContent='Franken '+t}
+let sr,ss;
+// ---------- Ziehregler ----------
+const G=$('.regler'),SP=$('.spur'),KN=$('.knauf'),KB=$('b',KN),ST=Array.from({length:45},(_,i)=>{const e=document.createElement('i');e.className='st';SP.append(e);return e});let min=20,breite=1,zieh=false;
+const kipp=new Feder(0,260,13,a=>KB.style.transform=`rotate(${a}deg)`),dehn=new Feder(1,420,22,s=>{SP.style.transform=`scaleX(${s})`});dehn.eps=.0005;
+const pos=new Feder(0,480,36,(x,v)=>{const lx=kl(x,-14,breite+14);KN.style.transform=`translateX(${kl(lx,41,breite-41)}px)`;ST.forEach((e,i)=>{const p=i/44*breite,n=Math.exp(-(((p-lx)/40)**2));e.style.transform=`scaleY(${.34+(i%4===0?.2:0)+n*.36})`;e.classList.toggle('an',p<=lx)});if(!zieh)kipp.z=0});
+function minuten(m,sofort){min=kl(m,5,60);KB.textContent=min+' min';G.setAttribute('aria-valuenow',min);const d=new Date(2026,6,14,14,5+min);$('.um').textContent=`bereit um ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;const x=(min-5)/55*breite;sofort?pos.setz(x):pos.zu(x)}
+{let id=null,lx=0,lt=0;const geh=p=>{const b=G.getBoundingClientRect(),x=p.clientX-b.left,ue=x<0?x:x>breite?x-breite:0;const m=Math.round(kl(x/breite,0,1)*11)*5+5;if(m!==min)minuten(m);pos.setz(kl(x,0,breite)+Math.sign(ue)*Math.min(12,Math.abs(ue)*.12));dehn.setz(1+Math.min(.035,Math.abs(ue)*.0003));SP.style.transformOrigin=ue<0?'100% 50%':'0 50%';const v=(p.clientX-lx)/Math.max(4,p.timeStamp-lt);lx=p.clientX;lt=p.timeStamp;kipp.zu(kl(-v*14,-24,24))};
+ G.addEventListener('pointerdown',p=>{if(p.button)return;id=p.pointerId;zieh=true;lx=p.clientX;lt=p.timeStamp;G.setPointerCapture(id);const b=G.getBoundingClientRect();pos.zu(p.clientX-b.left);const m=Math.round(kl((p.clientX-b.left)/breite,0,1)*11)*5+5;minuten(m)});G.addEventListener('pointermove',p=>p.pointerId===id&&geh(p));const los=()=>{if(id===null)return;id=null;zieh=false;minuten(min);dehn.zu(1);kipp.zu(0)};G.addEventListener('pointerup',los);G.addEventListener('pointercancel',los);
+ G.addEventListener('keydown',e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();minuten(min+d);kipp.stoss(-d*36)}if(e.key==='Home')minuten(5);if(e.key==='End')minuten(60)})}
+// ---------- Knopf: bereit, lädt, fertig ----------
+const L=$('.los'),FL=$('.fl',L),K=$('circle',L),H=$('path',L),W1=$('.w1',L),W2=$('.w2',L);let zust=0;
+const ein=new Feder(0,260,26,x=>{const b=L.offsetWidth,h=L.offsetHeight;FL.style.setProperty('--i',Math.max(0,x)*(b-h)/2+'px');FL.style.setProperty('--ra',18+kl(x,0,1)*(h/2-18)+'px')});ein.eps=.002;
+const t1=new Feder(1,380,34,x=>{W1.style.opacity=kl(x*1.6-.6,0,1);W1.style.transform=`translateY(${(1-x)*-16}px)`}),t2=new Feder(0,300,26,x=>{W2.style.opacity=kl(x*1.5-.5,0,1);W2.style.transform=`translateY(${(1-x)*16}px)`}),ha=new Feder(0,120,20,x=>H.setAttribute('stroke-dashoffset',32*(1-kl(x,0,1)))),hx=new Feder(0,260,26,x=>H.parentNode.style.transform=`translateX(${x}px)`);[t1,t2,ha].forEach(f=>f.eps=.004);t2.setz(0);
+let dreh=0,dl=0;function kreis(n){if(zust!==1){K.setAttribute('opacity',0);return}dreh+=Math.min(50,n-dl)*tempo*.42;dl=n;K.setAttribute('transform',`rotate(${dreh} 19 19)`);K.setAttribute('stroke-dasharray',`${46+Math.sin(dreh/70)*26} 95`);requestAnimationFrame(kreis)}
+L.onclick=()=>{if(zust===1)return;if(zust===2){zurueck();return}zust=1;L.setAttribute('aria-busy','true');t1.zu(0);ein.zu(1);spaeter(170,()=>{K.setAttribute('opacity',1);dl=performance.now();requestAnimationFrame(kreis)});
+ spaeter(1700,()=>{zust=2;L.removeAttribute('aria-busy');L.classList.add('fertig');W2.textContent='Nummer 47';ha.zu(1);spaeter(260,()=>{ein.zu(0);hx.zu(-82);t2.zu(1)});kugeln.forEach((k,j)=>spaeter((kugeln.length-j)*45,()=>{k.b1.y.stoss(-900);spaeter(330,()=>k.b1.q.stoss(-3))}));obenY.stoss(-1000);melde(`Bestellt. Deine Glace ist ${$('.um').textContent.replace('bereit ','')} bereit.`);spaeter(4200,()=>zust===2&&zurueck())})};
+function zurueck(){zust=0;L.classList.remove('fertig');t2.zu(0);ha.zu(0);hx.zu(0);spaeter(120,()=>t1.zu(1))}
+// ---------- Meldungen: Stapel, fächert auf, wegwischen ----------
+const M=$('.meldungen');let stap=[],offen=false;
+function melde(t,rueck){const e=document.createElement('div');e.className='meldung';const s=document.createElement('span');s.textContent=t;e.append(s);const m={e};const mal=()=>{e.style.transform=`translate(${m.x.x}px,${m.y.x}px) scale(${m.s.x})`;e.style.opacity=kl(m.o.x,0,1)};m.x=new Feder(0,380,32,mal);m.y=new Feder(90,260,24,mal);m.s=new Feder(1,300,28,mal);m.s.eps=.001;m.o=new Feder(0,260,30,mal);m.o.eps=.005;
+ if(rueck){const b=document.createElement('button');b.textContent='Zurück';b.onclick=()=>{rueck();fort(m)};e.append(b)}M.append(e);stap.unshift(m);mal();legen();
+ let id=null,x0;e.addEventListener('pointerdown',p=>{if(p.target.closest('button'))return;id=p.pointerId;x0=p.clientX-m.x.x;e.setPointerCapture(id)});e.addEventListener('pointermove',p=>p.pointerId===id&&m.x.setz(p.clientX-x0));const los=()=>{if(id===null)return;id=null;Math.abs(m.x.x)>90?fort(m,Math.sign(m.x.x)):m.x.zu(0)};e.addEventListener('pointerup',los);e.addEventListener('pointercancel',los);
+ const uhr=()=>m.t=spaeter(5200,()=>offen?uhr():fort(m));uhr()}
+function legen(){stap.forEach((m,i)=>{m.e.style.zIndex=9-i;m.y.zu(offen?-i*70:-i*11);m.s.zu(offen?1:1-i*.055);m.o.zu(i>2&&!offen?0:1);if(i>4)fort(m)})}
+function fort(m,s=0){const i=stap.indexOf(m);if(i<0)return;stap.splice(i,1);m.t?.halt();m.o.zu(0);s?m.x.zu(s*420):m.y.zu(m.y.x+30);m.o.ende=()=>m.e.remove();if(ruhig)m.e.remove();if(!stap.length)offen=false;legen()}
+M.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!offen){offen=true;legen()}});M.addEventListener('pointerout',e=>{if(!M.contains(e.relatedTarget)){offen=false;legen()}});
+// ---------- Start: alles steht sofort da ----------
+sr=schalter($('#s-rahm'),true,a=>{rahm.k=a?230:420;rahm.d=a?13:36;rahm.zu(a?1:0);kugeln[0]?.b1.q.stoss(a?-2:1);streu.forEach((f,i)=>ss.an&&f.stoss(-300));preis()});
+ss=schalter($('#s-str'),false,a=>{streu.forEach((f,i)=>spaeter(a?i*22:i*8,()=>{f.k=a?150:60;f.d=a?17:12;f.zu(a?0:-700)}));preis()});
+['schoggi','pistazie','erdbeer'].forEach(id=>neu(id,0,true));kugeln.forEach((k,i)=>{k.ly.setz(i*HOCH);k.b1.y.setz(platzY(i))});gross.setz(gross.z);obenX.setz(300);obenY.setz(platzY(0));
+function masse(){breite=G.clientWidth;ST.forEach((e,i)=>e.style.left=i/44*100+'%');reiter(art,true);minuten(min,true)}addEventListener('resize',masse);masse();preis(true);document.fonts.ready.then(masse);
+// kleine Begrüssung: die Kugeln setzen sich einmal
+if(!ruhig)spaeter(350,()=>{kugeln.forEach((k,j)=>spaeter((2-j)*70,()=>{k.b1.y.stoss(-520);spaeter(290,()=>k.b1.q.stoss(-3))}));obenY.stoss(-640)});
+</script></body></html>

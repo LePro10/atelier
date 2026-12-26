@@ -1,0 +1,15 @@
+{
+  "name": "atelier",
+  "description": "Atelier, a design studio as a skill for Claude Code.",
+  "owner": {
+    "name": "Leandro Probst",
+    "url": "https://github.com/LePro10"
+  },
+  "plugins": [
+    {
+      "name": "atelier",
+      "source": "./",
+      "description": "A design studio as a Claude Code skill."
+    }
+  ]
+}

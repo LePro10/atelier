@@ -1,0 +1,13 @@
+# Anime.js – Programmbibliothek, gezeigt als Maschine
+**Warum es wirkt:** Das unsichtbare Produkt (Code) bekommt einen erfundenen Körper: einen Motor, dessen Bauteile die Funktionen sind. Dasselbe Objekt trägt die ganze Seite, einmal als Linse von vorn, dann zerlegt, dann als Strichzeichnung mit Beschriftung.
+**Erster Bildschirm:** Fast schwarze Fläche. Mittig ein runder Apparat, Ring 575 px breit (40vw, 64 % der Höhe), nach oben hinten perspektivisch verlängert. Titel links oben bei x=64/y=140, 3 Zeilen, nur 300 px breit. Unten zwei kleine Zeilen in den Ecken (Installationsbefehl links, Sponsorenplatz rechts). Rechte Hälfte neben dem Ring bleibt leer. Blick: Ring, Titel, Befehl.
+**Schrift:** DIN 64 px (4,4vw) Gewicht 700, Zeile 0.87, Laufweite 0; Kapiteltitel 56 px/700/0.87; Text 20 px/600/1.25. Bedienung und Etiketten in Mono 12 px/600, Versalien, 0.01em. Frei: Barlow 700 + JetBrains Mono 600.
+**Farbe:** #151514 und #1D1C1B zusammen ca. 90 %; Schrift #F6F4F2, Nebentext ca. #9A9896. Ring aus 8 Leuchtsegmenten (u. a. #FFE22A, #FFA828, #8DFF55) unter 2 %, rotes Raster #FF4B4B gedämpft ca. 4 %. Ein einziges helles Feld #DEDAD3 im Editorbild.
+**Bildsprache:** 3D mit harter Toon-Schattierung: Flächen in 2–3 Dunkelgrau, schwarze Kantenlinien, genau ein pfirsichfarbenes Glanzband (ca. #FFC9A8). Selbst machen: Blender mit Color Ramp auf «Constant» + Line Art, oder three.js MeshToonMaterial (3 Stufen) + EdgesGeometry. Zylinder, Ringe und Lamellen als Arrays reichen.
+**Abfolge:** Hero mit Linse → Motor explodiert im Raum → Editorfenster, in dem derselbe Motor als Strichzeichnung mit 11 beschrifteten Hinweislinien steckt → 8 Kapitel zu je 900 px mit eigener Leitfarbe → heller API-Teil → Sponsoren.
+**Bewegung:** Die rote Kurve und das Linienfeld in der Linse formen sich laufend um (auftritt). Beim Scrollen läuft die Zeitleiste im gezeigten Editor mit (600 → 960 → 1211 → 1456 ms) und dreht den Motor; Etiketten werden als Buchstabensalat ein- und ausgeblendet.
+**Nimm davon:**
+1. Funktionsliste als technische Zeichnung statt Karten: Objekt 45° gekippt, 1-px-Linien mit einem Knick, Etiketten 12 px Mono rechtsbündig in 16-px-Zeilen oben rechts, linksbündig unten links.
+2. Farbring als Inhaltsverzeichnis: n Kapitel = n Bogensegmente (5 px stark, 1° Lücke, weicher Schein); jede Kapitelüberschrift übernimmt ihre Segmentfarbe, sonst bleibt alles grau.
+3. Das Produktbild steuert sich selbst: Scrollposition → Zahl im gezeigten Zähler + Abspielkopf, im selben Bild sichtbar.
+**Lass weg:** Die vielen kleinen Parameterfelder sind nur für Fachpublikum lesbar. Ohne echte 3D-Form bleibt der Ring blosser Neonkreis.

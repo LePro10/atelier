@@ -1,0 +1,13 @@
+# Aren – Software für Pflegekräfte, als Collage erzählt
+**Warum es wirkt:** Das Papierformular der Pflege (Übergabebogen, Vitalwerte) ist die Grafik der ganzen Seite. Was andere mit Punktraster oder Verlauf füllen, ist hier Material aus dem Beruf.
+**Erster Bildschirm:** Links nur Text ab x=30: H1 50px (3.5vw), zwei Zeilen, auf halber Höhe (y 345–460), darunter 15px-Text auf 300px Breite; die Fläche darüber bleibt leer. Rechts drei überlappende Bilder, zusammen rund 40 % der Fläche: Malerei 477×543 (oben rechts, läuft aus dem Schirm), Hand mit Telefon 442×518 mit Radius 40 (vorn, Mitte x=970), Arm mit Spritze 329×373 (unten, vom Falz angeschnitten, eckig). Dahinter das Formular in Hellblau. Unten rechts Meldungskarte 360×118. Der Blick springt zum Telefon und läuft dann diagonal.
+**Schrift:** Sprig Sans 400, 50/1.2, −0.02em; Text 18/1.3 und 15/1.37. Dazu Redward Mono 13px versal, +0.03em, für Menü, Etiketten, Tabellen. Frei: Familjen Grotesk + Courier Prime.
+**Farbe:** #e8e4e2 warmes Grau (Hero und untere Hälfte), #b2ccff Hellblau (zweiter Abschnitt vollflächig, Linien der Formulare), #112a33 Text, #0f60ff nur Knöpfe und Nummern, #fe63d3 Pink nur in Statistikkarten und als kurzes Aufleuchten, #f7f4f1 Karten.
+**Bildsprache:** Nahaufnahmen von Händen und Geräten, nie Gesichter bei der Arbeit. Blaue Handschuhe tragen die Markenfarbe ins Foto. Eine blaue Farbstudie als Gegenstück zum Foto. Selbst: Fotosuche «blue nitrile gloves», Sättigung in Blau hoch, Hintergrund sandfarben; Farbstudie einscannen oder generieren und auf zwei Töne (Blau/Mint) abbilden; Formular als HTML-Tabelle in Mono 12px, 1px-Linien.
+**Abfolge:** Hero grau→blau · 4 Fotokarten mit Nummer aus Punkten · Linientabelle 1+3×2 · Statistik in Pink auf Grau · Zitate neben Pausenknopf · Beirat 3+4 Porträts, Hintergründe vereinheitlicht (#9a918d) · 2 grosse Karten · Foto mit Punktzahl «44». Jeder Abschnitt hat einen anderen Bau, die Nummern (1)–(4) halten zusammen.
+**Bewegung:** Titel läuft beim Laden durch Blau und Pink in Dunkel über, dann Text, dann Bilder nacheinander. Tabellenlinien zeichnen sich Strich für Strich, Ziffern rollen, Text wird getippt (d3).
+**Nimm davon:**
+- Ein echtes Formular der Branche als HTML/SVG nachbauen, in Akzent-Hellton (#b2ccff auf #e8e4e2) hinter die Bilder legen und in jedem zweiten Abschnitt angeschnitten wiederholen.
+- Drei Bilder, drei Formate, drei Eckenarten (0, 8, 40px), jedes überlappt das nächste um 80–230px, zwei laufen aus dem Schirm.
+- Hintergrund ab y=600 in den Ton des nächsten Abschnitts verlaufen lassen: kein harter Schnitt nach dem Hero.
+**Lass weg:** Das Formular ist stellenweise zu blass zum Lesen; 13px-Text über Fotos in den Karten ist an hellen Stellen schwach.

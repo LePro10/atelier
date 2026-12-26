@@ -1,0 +1,172 @@
+<!doctype html>
+<!--
+WOFÜR  Programm, Tagesablauf, vier Produktvarianten, vier Argumente: alles, was sonst als Kartenreihe endet.
+WIRKT, WEIL  EIN Gegenstand die ganze Strecke trägt: dieselbe Scheibe ist Sonne, Dotter, Platte, Mond. Grösse, Anschnitt, Farbe und
+  Bedeutung wechseln zusammen, jeder Halt ist ein eigenes Plakat mit eigener Schriftbreite. Man wartet auf die nächste Verwandlung.
+NICHT NEHMEN, WENN  die Zustände keine gemeinsame Form haben (dann schneiden) oder mehr als 5 Halte nötig sind.
+STELLSCHRAUBEN
+  HALT / FAHRT im Verhältnis 5:5 bis 6:4 · Strecke 130–170svh je Zustand · scrub .5–.9 · Scheibe von 22 % bis 170 % der Höhe:
+  der Unterschied muss gross sein (Faktor 5 und mehr), mindestens ein Zustand angeschnitten, einer klein mit viel Fläche
+  Reihenfolge je Fahrt: alter Text raus 0–30 %, Scheibe 5–90 %, Fläche 15–75 %, Beiwerk 40–95 %, neuer Text 55–100 %
+STOLPERFALLEN
+  1. Scheibe in der GRÖSSTEN Grösse anlegen und verkleinern. Umgekehrt wird sie beim Vergrössern matschig.
+  2. Neues Gesicht per clip-path aus der Mitte wachsen lassen, nicht überblenden: halbe Deckkraft sieht nach Diaschau aus.
+  3. Flächenwechsel je Übergang anders (Kreis, von rechts, von oben), sonst wird es eine Vorlage.
+  4. Ohne echte Haltezone liest niemand den Text; die Fahrt darf nie sofort nach dem Ankommen wieder beginnen.
+  5. Dauerbewegung (Platte dreht) auf ein inneres Element, nie auf das gescrollte.
+HANDY / WENIGER BEWEGUNG  Eigene Lagen je Zustand (LAGEN.hoch), Text unten. Bei «weniger Bewegung» springt die Bühne hart von
+  Plakat zu Plakat. Ohne JS steht Plakat 1, die übrigen Sendungen folgen als Text darunter.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Föhn 98.4 – ein Tag, vier Sendungen</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap" rel="stylesheet">
+<style>
+:root{--gelb:#ffdc52;--rot:#e8361b;--gruen:#0c8a4d;--nacht:#1c2ccf;--schwarz:#131211;--papier:#fbf6e6;--rand:clamp(18px,2.8vw,42px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--nacht);color:var(--schwarz);font:560 18px/1.4 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit}
+.buehne{position:relative;height:100svh;overflow:hidden;background:var(--gelb)}
+.fl,.bei{position:absolute;inset:0}
+.fl{visibility:hidden;will-change:clip-path}.f2{background:var(--rot)}.f3{background:var(--gruen)}.f4{background:var(--nacht)}
+.bei{pointer-events:none}.bei svg{position:absolute;display:block;overflow:visible}
+/* 1 Früh: Meer schneidet die Sonne */
+.meer{position:absolute;left:0;right:0;top:67%;height:70%;background:#123c6b;z-index:3}
+.meer i{position:absolute;height:1.5svh;border-radius:9px;background:var(--rot)}
+/* 2 Mittag */
+.eiweiss{left:0;top:0;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;transform-origin:50% 50%}
+.gabel{right:8vw;top:-6svh;height:96svh;width:auto}
+/* 3 Feierabend */
+.arm{right:8vw;top:1svh;height:92svh;width:auto;z-index:4;transform-origin:78% 9%}
+/* 4 Nacht */
+.strasse{left:0;bottom:-1px;width:100%;height:46svh}
+.sterne{inset:0;width:100%;height:100%}
+/* die Scheibe */
+.scheibe{position:absolute;left:0;top:0;width:130svh;height:130svh;border-radius:50%;overflow:hidden;background:var(--rot);z-index:2;transform:translate(calc(66vw - 65svh),calc(62svh - 65svh)) scale(.52);will-change:transform}
+.ges{position:absolute;inset:-1px;border-radius:50%;clip-path:circle(0% at 50% 50%);will-change:clip-path}
+.dotter{background:#ffb30f}.dotter::before{content:"";position:absolute;inset:9% 9%;border-radius:50%;border:solid #ffd978;border-width:3.4svh 0 0 0;rotate:-42deg;clip-path:inset(0 22% 60% 22%)}
+.platte{background:#151413}
+.platte .rillen{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#151413 0 .55%,#2b2927 .6% .72%,#151413 .78% 1.05%)}
+.platte .glanz{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 8%,#fff3 14%,#fff0 20% 56%,#ffffff2b 63%,#fff0 70%)}
+.platte svg{position:absolute;inset:0;width:100%;height:100%;animation:dreh 5.4s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.mond{background:#f7efcf}.mond b{position:absolute;border-radius:50%;background:#e2d6a4}
+.mond .schatten{position:absolute;inset:-1%;border-radius:50%;background:var(--nacht)}
+/* Text: jedes Plakat mit eigener Schriftbreite */
+.kopf{position:absolute;z-index:8;left:var(--rand);right:var(--rand);top:22px;display:flex;justify-content:space-between;font-weight:750;font-size:19px;letter-spacing:-.01em}
+.kopf a{text-decoration:none}
+.text{position:absolute;z-index:5;left:var(--rand)}
+.text h1,.text h2{font-weight:850;letter-spacing:-.045em;line-height:.8;margin-left:-.05em}
+.maske{display:block;overflow:hidden;padding:.06em .06em .14em 0;margin-bottom:-.1em}.maske>em{display:block;font-style:normal;will-change:transform}
+.text p{font-size:clamp(18px,1.62vw,25px);line-height:1.28;max-width:19em;letter-spacing:-.01em;text-wrap:pretty}
+.text p+p{margin-top:.5em;font-weight:800}
+.t1{top:15svh}.t1 h1{font-size:min(20vw,38svh);font-stretch:125%}.t1 p{margin-top:0}.t1 .unter{position:absolute;top:58.5svh;color:var(--papier);width:22em}
+.t2{left:33vw;bottom:14svh}.t2 h2{font-size:min(23vw,52svh);font-stretch:62%;font-weight:900;letter-spacing:-.035em;margin-bottom:.12em}.t2 p{margin-left:20.5vw}
+.t3{bottom:15svh;color:var(--papier)}.t3 h2{font-size:min(12.6vw,24svh);font-stretch:88%;line-height:.86;margin-bottom:.32em}
+.t4{bottom:15svh;color:var(--papier)}.t4 h2{font-size:min(17vw,32svh);font-stretch:125%;font-weight:300;letter-spacing:-.07em;margin-bottom:.2em}
+/* Tagesskala: zugleich Fortschritt und Sprungmarken */
+.skala{color:var(--papier);position:absolute;z-index:8;left:var(--rand);right:var(--rand);bottom:18px;height:44px;display:grid;grid-template-columns:repeat(4,1fr)}
+.skala button{appearance:none;background:none;border:0;border-top:2px solid;text-align:left;padding:7px 0 0;font-weight:700;font-size:16px;cursor:pointer;min-height:44px}
+.skala button:focus-visible{outline:3px solid;outline-offset:3px}
+.skala i{position:absolute;left:0;top:-9px;width:100%;height:20px;pointer-events:none}.skala i::before{content:"";position:absolute;left:-2px;width:5px;height:20px;background:currentColor}
+.ohne .t2,.ohne .t3,.ohne .t4,.ohne .f2,.ohne .f3,.ohne .f4{display:none}
+/* Strecke */
+.faehrt .strecke{height:600svh}.faehrt .buehne{position:sticky;top:0}
+.faehrt .text{visibility:hidden}.faehrt .t1{visibility:visible}
+.f2~.bei{visibility:hidden}
+.ende{background:var(--nacht);color:var(--papier);padding:16svh var(--rand) 12svh;display:grid;grid-template-columns:auto 1fr;gap:6svh 7vw;align-items:end}
+.ende b{font-size:min(38vw,560px);line-height:.74;font-weight:900;font-stretch:62%;letter-spacing:-.04em;margin-left:-.03em}
+.ende p{font-size:clamp(20px,2.3vw,34px);line-height:1.2;max-width:17em;letter-spacing:-.02em}.ende a{display:inline-block;margin-top:1.4em;background:var(--gelb);color:var(--schwarz);padding:.6em .9em;text-decoration:none;font-weight:800;transition:background .2s}.ende a:hover{background:#fff}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .text{right:var(--rand)}
+  .t1{top:11svh}.t1 h1{font-size:29vw}.t1 .unter{top:60svh;width:52vw}.meer i{translate:13vw 0}
+  .t2{left:var(--rand);bottom:104px}.t2 h2{font-size:41vw}.t2 p{margin-left:0}
+  .t3{bottom:auto;top:11svh}.t3 h2{font-size:23.5vw}
+  .t4{bottom:104px}.t4 h2{font-size:29vw}
+  .gabel{right:17.5vw;height:45svh}.gabel path{fill:var(--schwarz)}.strasse{width:122%}.arm{height:36svh;top:25svh;right:-3vw}
+  .ende{grid-template-columns:1fr}.ende b{font-size:62vw}
+}
+@media (prefers-reduced-motion:reduce){.platte svg{animation:none}}
+</style></head><body><main>
+<section class="strecke"><div class="buehne">
+  <div class="fl f2"></div><div class="fl f3"></div><div class="fl f4"></div>
+  <div class="bei b2"><svg class="eiweiss" viewBox="-500 -500 1000 1000"><path fill="#fffaf0" d="M-318-86C-340-214-214-318-92-292-4-274 40-334 142-306 262-274 246-168 318-98 398-20 356 128 246 158 168 180 166 262 62 292-52 326-106 238-196 226-330 208-396 96-352 8-338-22-312-48-318-86Z"/></svg>
+    <svg class="gabel" viewBox="0 0 150 900"><path fill="#fbf6e6" d="M0 0V250C0 330 46 350 52 380V900H98V380C104 350 150 330 150 250V0H128V236H105V0H86V236H64V0H45V236H22V0Z"/></svg></div>
+  <div class="bei b3"><svg class="arm" viewBox="0 0 300 800"><circle cx="234" cy="72" r="62" fill="#fbf6e6"/><circle cx="234" cy="72" r="26" fill="#131211"/><path d="M234 72V430L84 660" fill="none" stroke="#fbf6e6" stroke-width="17" stroke-linejoin="round"/><path d="M104 612 32 720 72 748 140 640Z" fill="#e8361b"/></svg></div>
+  <div class="bei b4"><svg class="sterne" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="#f7efcf"><circle cx="140" cy="170" r="3"/><circle cx="330" cy="96" r="4.5"/><circle cx="520" cy="250" r="3"/><circle cx="700" cy="120" r="3.5"/><circle cx="1290" cy="150" r="3"/><circle cx="1180" cy="330" r="4.5"/><circle cx="840" cy="330" r="2.6"/><circle cx="1370" cy="420" r="3.4"/><circle cx="60" cy="380" r="3"/></svg>
+    <svg class="strasse" viewBox="0 0 1440 420" preserveAspectRatio="none"><path fill="#1521a3" d="M0 150C220 60 380 120 560 132 800 150 900 40 1120 30 1260 24 1360 70 1440 96V420H0Z"/><path fill="#0c145f" d="M0 260C260 190 520 236 780 226 1040 216 1210 150 1440 176V420H0Z"/><path fill="#131211" d="M1022 209 1040 208 1500 420H620Z"/><path fill="#ffdc52" d="M1029 212H1033L1041 236H1030ZM1031 252H1043L1057 300H1032ZM1034 324H1064L1088 420H1036Z"/></svg></div>
+  <div class="scheibe"><div class="ges dotter"></div>
+    <div class="ges platte"><div class="rillen"></div><svg viewBox="-500 -500 1000 1000"><g transform="scale(.8)"><circle r="172" fill="#ffdc52"/><circle r="172" fill="none" stroke="#131211" stroke-width="6"/><path id="bogen" d="M0 118A118 118 0 1 1 .1 118" fill="none"/><text font-family="Archivo" font-weight="850" font-size="40" fill="#131211"><textPath href="#bogen" textLength="690">Föhn Platten, Seite A, 33 Touren</textPath></text><circle r="66" fill="#e8361b"/><circle r="15" fill="#0c8a4d"/></g></svg><div class="glanz"></div></div>
+    <div class="ges mond"><b style="left:20%;top:26%;width:17%;height:17%"></b><b style="left:33%;top:58%;width:24%;height:24%"></b><b style="left:14%;top:52%;width:9%;height:9%"></b><b style="left:48%;top:16%;width:10%;height:10%"></b><div class="schatten"></div></div></div>
+  <div class="meer"><i style="left:51%;width:29%;top:4%"></i><i style="left:55%;width:25%;top:10%"></i><i style="left:53%;width:20%;top:16%"></i><i style="left:60%;width:15%;top:22%"></i><i style="left:61%;width:8%;top:28%"></i></div>
+  <header class="kopf"><a href="#oben">Radio Föhn</a><span>98.4</span></header>
+  <div class="text t1"><h1><span class="maske"><em>Früh</em></span></h1><div class="unter"><p>Selma Ruf liest den Seewetterbericht, dann erst die Nachrichten.</p><p>5 bis 10 Uhr</p></div></div>
+  <div class="text t2"><h2><span class="maske"><em>Mittag</em></span></h2><p>Kochen am offenen Mikrofon. Man hört, wenn es anbrennt.</p><p>10 bis 16 Uhr, mit Beat Zgraggen</p></div>
+  <div class="text t3"><h2><span class="maske"><em>Feier</em></span><span class="maske"><em>abend</em></span></h2><p>Eine Platte, ganz, auch die schlechte Seite.</p><p>16 bis 22 Uhr, mit Noor Haddad</p></div>
+  <div class="text t4"><h2><span class="maske"><em>Nacht</em></span></h2><p>Für alle, die noch fahren. Verkehrsfunk, sehr leise.</p><p>22 bis 5 Uhr, niemand moderiert</p></div>
+  <nav class="skala" aria-label="Sendungen"><button type="button">5</button><button type="button">10</button><button type="button">16</button><button type="button">22</button><i></i></nav>
+</div></section>
+<section class="ende"><b>98.4</b><div><p>Zwischen Göschenen und Airolo müssen Sie uns kurz entbehren. Sonst überall.</p><a href="#oben">Jetzt einschalten</a></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script>
+(() => {
+  const wurzel = document.documentElement; if (!window.gsap) return wurzel.classList.add('ohne');
+  gsap.registerPlugin(ScrollTrigger, CustomEase); wurzel.classList.add('faehrt');
+  const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, $ = s => document.querySelector(s);
+  CustomEase.create('schwung', 'M0,0 C0.45,0 0.12,1 1,1'); CustomEase.create('raus', 'M0,0 C0.6,0 0.9,0.6 1,1');
+  const HALT = 5.6, FAHRT = 4.6, K = HALT + FAHRT, ENDE = 3 * K + HALT + .8;
+  // Mitte x in vw, y in svh, Durchmesser in svh (quer) bzw. vw (hoch)
+  const LAGEN = { quer: [[66, 62, 68], [24, 45, 48], [75, 53, 168], [74, 27, 25]], hoch: [[58, 50, 86], [40, 34, 66], [72, 80, 190], [72, 24, 38]] };
+  let t, st, lage;
+
+  function baue() {
+    const p = t ? st.progress : 0; if (t) { st.kill(); t.kill(); gsap.set('.fl,.ges,.scheibe,.text,.text em,.text p,.bei,.bei svg,.meer,.schatten,.skala i,.kopf,.skala', { clearProps: 'all' }); }
+    const W = innerWidth, H = $('.buehne').offsetHeight, hoch = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches, e = (hoch ? W : H) / 100;
+    lage = LAGEN[hoch ? 'hoch' : 'quer'].map(([x, y, d]) => ({ x: x * W / 100, y: y * H / 100, d: d * e }));
+    const G = Math.max(...lage.map(l => l.d)), an = l => ({ x: l.x - G / 2, y: l.y - G / 2, scale: l.d / G });
+    gsap.set('.scheibe', { width: G, height: G, ...an(lage[0]) }); gsap.set('.eiweiss', { x: lage[1].x, y: lage[1].y, scale: 0, rotation: -70, width: lage[1].d * 2.35, height: lage[1].d * 2.35, margin: 0, xPercent: -50, yPercent: -50 });
+    t = gsap.timeline({ paused: ruhig, defaults: { ease: 'none' } });
+    const raus = (n, z) => t.to(`.t${n} em`, { yPercent: -118, duration: 1.4, ease: 'raus', stagger: .12 }, z).to(`.t${n} p`, { y: -40, opacity: 0, duration: 1, ease: 'raus', stagger: .1 }, z).set(`.t${n}`, { visibility: 'hidden' }, z + 1.8);
+    const rein = (n, z) => t.set(`.t${n}`, { visibility: 'visible' }, z).fromTo(`.t${n} em`, { yPercent: 118 }, { yPercent: 0, duration: 2, ease: 'schwung', stagger: .22 }, z).fromTo(`.t${n} p`, { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out', stagger: .2, immediateRender: false }, z + .7);
+    const kreis = l => `at ${l.x}px ${l.y}px`, weit = Math.hypot(W, H) * 1.05;
+    // 1 → 2: Sonne steigt aus dem Meer, wird Dotter; Rot läuft kreisförmig aus ihr heraus
+    let z = HALT; raus(1, z);
+    t.to('.meer', { yPercent: 110, duration: 2.6, ease: 'power2.in' }, z + .1)
+     .to('.scheibe', { ...an(lage[1]), duration: 4.1, ease: 'schwung' }, z + .2)
+     .set('.f2', { visibility: 'visible' }, z + .9).fromTo('.f2', { clipPath: `circle(0px ${kreis(lage[0])})` }, { clipPath: `circle(${weit}px ${kreis(lage[1])})`, duration: 2.6, ease: 'power2.inOut' }, z + .9)
+     .fromTo('.dotter', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(72% at 50% 50%)', duration: 1.6, ease: 'power2.inOut' }, z + 1.3)
+     .set('.b2', { visibility: 'visible' }, z + 1.7).to('.eiweiss', { scale: 1, rotation: 0, duration: 2.7, ease: 'back.out(1.5)' }, z + 1.9)
+     .fromTo('.gabel', { yPercent: -112 }, { yPercent: 0, duration: 2.2, ease: 'schwung' }, z + 2.3); t.to('.skala', { color: '#131211', duration: .7 }, z + 1.6); rein(2, z + 2.5);
+    // 2 → 3: Platte wächst aus dem Dotter, Grün schiebt von rechts
+    z = K + HALT; raus(2, z);
+    t.to('.gabel', { yPercent: -112, duration: 1.5, ease: 'raus' }, z).to('.eiweiss', { scale: 0, rotation: 50, duration: 1.9, ease: 'power2.in' }, z + .1)
+     .to('.scheibe', { ...an(lage[2]), duration: 4.2, ease: 'schwung' }, z + .3)
+     .fromTo('.platte', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(72% at 50% 50%)', duration: 2.5, ease: 'power2.inOut' }, z + .7)
+     .set('.f3', { visibility: 'visible' }, z + 1).fromTo('.f3', { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 2.2, ease: 'power3.inOut' }, z + 1).set('.b2', { visibility: 'hidden' }, z + 2.1)
+     .set('.b3', { visibility: 'visible' }, z + 2.4).fromTo('.arm', { rotation: -46 }, { rotation: 0, duration: 2.2, ease: 'schwung' }, z + 2.4)
+     .to('.kopf,.skala', { color: '#fbf6e6', duration: .7 }, z + 1.9); rein(3, z + 2.5);
+    // 3 → 4: Platte schrumpft zum Mond, die Nacht fällt von oben, der Schatten macht die Sichel
+    z = 2 * K + HALT; raus(3, z);
+    t.to('.arm', { rotation: -62, duration: 1.7, ease: 'power2.in' }, z).set('.b3', { visibility: 'hidden' }, z + 1.8)
+     .to('.scheibe', { ...an(lage[3]), duration: 4.1, ease: 'schwung' }, z + .2)
+     .fromTo('.mond', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(72% at 50% 50%)', duration: 1.9, ease: 'power2.inOut' }, z + .8)
+     .set('.f4', { visibility: 'visible' }, z + .6).fromTo('.f4', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 2.4, ease: 'power2.inOut' }, z + .6)
+     .fromTo('.schatten', { xPercent: 104, yPercent: -30 }, { xPercent: 34, yPercent: -13, duration: 2.6, ease: 'schwung' }, z + 2)
+     .set('.b4', { visibility: 'visible' }, z + 1.6).fromTo('.strasse', { yPercent: 104 }, { yPercent: 0, duration: 2.5, ease: 'schwung' }, z + 1.9)
+     .fromTo('.sterne circle', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .9, stagger: .12, ease: 'back.out(3)' }, z + 2.3); rein(4, z + 2.5);
+    t.fromTo('.skala i', { xPercent: 0 }, { xPercent: 96, duration: ENDE }, 0).set({}, {}, ENDE);
+    st = ScrollTrigger.create({ trigger: '.strecke', start: 'top top', end: 'bottom bottom', ...(ruhig
+      ? { onUpdate: s => t.time(Math.min(3, Math.floor((s.progress * ENDE + FAHRT / 2) / K)) * K + HALT * .5) }
+      : { animation: t, scrub: .65 }) });
+    ScrollTrigger.refresh();
+  }
+  baue(); document.fonts.ready.then(() => ScrollTrigger.refresh());
+  let w = innerWidth, uhr; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(uhr); uhr = setTimeout(baue, 180); });
+  if (!ruhig) { gsap.from('.t1 em', { yPercent: 70, duration: 1.5, ease: 'schwung' }); gsap.from('.meer i', { scaleX: .15, duration: 1.7, ease: 'schwung', stagger: .08 }); }
+  document.querySelectorAll('.skala button').forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: st.start + (st.end - st.start) * (i * K + HALT * .45) / ENDE, behavior: ruhig ? 'auto' : 'smooth' })));
+})();
+</script>
+</body></html>

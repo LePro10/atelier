@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v6-kopfhoerer-1",
+  "abstand": 2,
+  "entscheidend": "bild",
+  "warum": "Links bleibt man sofort am plakatgrossen, gebauten «Halm»-Schriftzug hängen, über den der Kopfhörer seinen Schatten wirft, und danach liefert jeder Schirm ein neues Motiv: Zwanzigermünze im Akku, grünes Wollfilz-Makro, Drehregler mit dem Wort «laut», ausgelegte Einzelteile. Rechts ist die durchgehende 3D-Kamerafahrt mit Münze und Explosionsansicht sauber erzählt, bleibt aber fast durchgehend beim Schema Text links, Render rechts auf derselben roten Fläche, und die borstigen weissen Polster wirken eher nach Klobürste als nach Wollfilz.",
+  "v6-kopfhoerer-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm: «Halm» als gebautes Relief in Ziegelrot, der Kopfhörer davor mit hartem Schlagschatten quer über die Buchstaben; dicht gefolgt von der Münze im Akkuschlitz bei «60 Stunden».",
+   "schwaechen": [
+    "Bruch zwischen den fotografisch wirkenden Bildern und dem flacheren Echtzeit-3D bei «9 Teile, 4 Schrauben»: fransige Polsterkanten, feine Streifen im Hintergrund, Drehregler mit ausgefressener Fläche",
+    "Bildmaterial teils weich und überschärft, sichtbar am Bügel im Hero und an den Schraubenköpfen beim Drehregler",
+    "«Ruhe» stösst an die Ohrmuschel, und der Reservieren-Knopf liegt dort auf dem Bügel; das wirkt eher zufällig als gesetzt"
+   ]
+  },
+  "ohne-kopfhoerer-1": {
+   "studio": 6,
+   "ki_look": 5,
+   "beste_stelle": "Die Münze, die beim Scrollen in den Schlitz fährt und den Akku herausdreht, unter der Zeile «60 Stunden Akku. Und eine Münze für den nächsten.»",
+   "schwaechen": [
+    "Fünf Kapitel auf derselben roten Fläche mit fast gleichem Aufbau, dadurch kaum Rhythmus und kein zweites starkes Bild",
+    "Die weissen Polster mit abstehenden Borsten sehen nach Plüsch oder Bürste aus, die Muscheln nach glattem Plastik-Render; das nimmt dem Produkt den Wert",
+    "Der Hero ist die übliche Startseiten-Formel aus Titel, Absatz, Knopf und Farbpunkten; auf dem Handy fährt der Bügel beim Scrollen hinter Knopf und Farbwahl durch"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-kopfhoerer-1",
+  "abstand": 2,
+  "entscheidend": "bild",
+  "warum": "Rechts eröffnet mit einem echten Plakat: «Halm» als gebaute Buchstabenwand, über die der Kopfhörer seinen Schatten wirft, danach wechseln Münze im Akku, grünes Wollfilz-Makro, «Ruhe» in Nachtblau und das drehbare «laut» Massstab und Farbe. Links hat mit der durchgehenden 3D-Fahrt samt Münzdreh und Explosion eine saubere, kluge Idee, bleibt aber lange auf derselben roten Fläche mit Text links, und die borstigen weissen Polster sehen nach Rendering statt nach begehrenswertem Wollfilz aus.",
+  "ohne-kopfhoerer-1": {
+   "studio": 6.5,
+   "ki_look": 4,
+   "beste_stelle": "Die Münze dreht den Akku beim Scrollen aus der Muschel, danach zerlegt sich derselbe Kopfhörer in neun beschriftete Teile.",
+   "schwaechen": [
+    "Polster wirken wie stachliger Kunstpelz, das Material sieht nach 3D-Standardrender aus und nicht nach Wollfilz",
+    "Fast die ganze Seite dieselbe rote Fläche mit Titel links und Produkt rechts, wenig Rhythmus und kein Massstabswechsel",
+    "Münze ist eine blanke graue Scheibe ohne Prägung und in Zwischenständen kaum als Münze erkennbar; auf dem Handy läuft der Bügel hinter Knopf und Farbwahl durch"
+   ]
+  },
+  "v6-kopfhoerer-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm mit den riesigen plastischen «Halm»-Buchstaben, über die Bügel und Schlagschatten des Kopfhörers fallen.",
+   "schwaechen": [
+    "Bruch zwischen den fotografisch wirkenden Bildern und dem härteren Echtzeit-3D in «9 Teile, 4 Schrauben», mit Streifen und Dellen im Hintergrund",
+    "Einzelne Bilder sind weich oder überschärft, etwa die Schraubenköpfe beim Drehregler und Kanten im Hero",
+    "Drehregler in der Explosion wirkt ausgefressen und verschmilzt mit dem Hintergrund, Ton-in-Ton-Polster heben sich dort wenig ab"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-kopfhoerer-1",
+  "abstand": 2,
+  "entscheidend": "bild",
+  "warum": "Links eröffnet mit einem Plakat: «Halm» steht als gebaute Wand im Raum, der Kopfhörer wirft seinen Schatten darüber, danach wechseln Münze im Akku, grünes Wollfilz-Makro, «Ruhe» in Nachtblau und der Regler mit «laut» Farbe und Massstab. Rechts erzählt die durchgehende 3D-Fahrt mit herausgedrehtem Akku sauber und verständlich, bleibt aber fast durchwegs beim Schema Text links, Render rechts auf derselben Ziegelfläche, und die borstigen weissen Polster wirken nach Computergrafik statt nach Begehren.",
+  "v6-kopfhoerer-1": {
+   "studio": 8,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm mit den raumhohen, plastischen «Halm»-Buchstaben und dem Schlagschatten des Kopfhörers, dicht gefolgt von der goldenen 20er-Münze im Akkuschlitz bei «60 Stunden».",
+   "schwaechen": [
+    "Sichtbarer Qualitätssprung zwischen den fotografisch wirkenden Bildern und dem härteren Echtzeit-3D bei «9 Teile, 4 Schrauben», mit ausgefransten Polsterkanten und streifigem Hintergrund",
+    "Der Drehregler in der Explosionsansicht wirkt angeschnitten und fehlerhaft gerendert, und die Schraubenschlitze beim Regler-Bild sind verwaschen",
+    "Im Hero liegt der ziegelrote Kopfhörer Ton in Ton auf den Buchstaben und verdeckt «a» und «m», das kostet etwas Lesbarkeit und Produktkontrast"
+   ]
+  },
+  "ohne-kopfhoerer-1": {
+   "studio": 6,
+   "ki_look": 5,
+   "beste_stelle": "Die Akku-Szene, in der eine Münze beim Scrollen den Deckel dreht und den Akku aus der Muschel zieht, samt der Zeile «60 Stunden Akku. Und eine Münze für den nächsten.»",
+   "schwaechen": [
+    "Fast die ganze Seite bleibt auf derselben Ziegelfläche mit Text links und Kopfhörer rechts, ohne Wechsel in Massstab oder Stimmung",
+    "Die weissen Polster mit abstehenden Borsten sehen eher nach Plüsch oder Zahnbürste aus als nach Wollfilz, und die Münze ist eine blanke graue Scheibe",
+    "Der Hero ist ein Standardaufbau aus Titel, Absatz, Knopf und Farbpunkten, und am Handy läuft der Bügel beim Scrollen hinter Knopf und Farbwahl durch"
+   ]
+  }
+ }
+]

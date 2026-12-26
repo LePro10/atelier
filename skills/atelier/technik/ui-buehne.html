@@ -1,0 +1,196 @@
+<!doctype html>
+<!--
+SOFTWARE ALS HELD (Szene: «Krume», Planung für Bäckereien, nachts um vier in der Backstube)
+Wofür: Startseite einer Software. Statt Browserrahmen mit Glühen steht der Bildschirm an einem echten Ort.
+Wirkt, weil: vier Eckpunkte im Foto legen den Bildschirm in dessen Flucht; das Brotblech davor verdeckt ihn, ein Teil des
+  Ortes liegt also VOR der Software. Die Kamera richtet beim Heranfahren die Perspektive auf. Eine Sache geschieht
+  (Bestellung tippen, Ofen ordnet sich, zugesagt), dann springt die Uhr auf sechs und die Sonne kommt.
+Nicht nehmen, wenn: die Oberfläche langweilig oder nur behauptet ist; dann hilft auch der Raum nicht.
+Stellschrauben: NEIG Restperspektive in der Nahaufnahme (0–.12) · ECK Bildschirmecken als Anteil am Foto · BLICK Ausschnitte der Fahrt in Oberflächen-Pixeln ·
+  TIEFE Eigenbewegung des Vordergrunds (.1–.35) · Fahrten 1.2–1.8 s mit weicher Kurve · Tippen 45–90 ms je Zeichen.
+Stolperfallen: Kamera = vier Ecken, die wandern, daraus je Bild eine matrix3d für Foto UND Oberfläche. Nicht Foto und
+  Fenster getrennt skalieren, sonst schwimmt der Bildschirm. Foto vorher in Hintergrund ohne Vordergrund und
+  freigestellten Vordergrund trennen. Tag und Nacht sind zwei gleiche Bilder, nur opacity blendet; kein filter je Bild.
+  will-change nur während der Fahrt, danach entfernen, sonst bleibt die Schrift nach dem Zoom unscharf.
+  Echte Inhalte erfinden: Namen, krumme Zahlen, Uhrzeiten, die zusammenpassen.
+Handy / weniger Bewegung: eigene Ausschnitte je Gerät (h). Ohne Bewegung steht das fertige Bild, Kapitel schalten hart um.
+Foto: Pexels (frei), Backstube Berlin.
+-->
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krume plant deine Backstube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="medien/ui-ofen-nacht.webp">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#121314}
+body{font-family:"Wix Madefor Text",system-ui,sans-serif;color:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.buehne{position:relative;height:100dvh;min-height:560px;overflow:hidden;background:#121314}
+.ebene{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.ebene img{display:block;width:100%;height:100%}
+#platte{width:1500px;height:1000px}#platte img{position:absolute;inset:0}
+#blech{width:900px;height:262.5px}#blech img{position:absolute;inset:0}
+.tag,#weich{opacity:0}
+.schatten{position:absolute;inset:0;background:linear-gradient(90deg,#0c0d0ecc,#0c0d0e99 24%,#0c0d0e00 46%)}
+.kopf{position:absolute;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;gap:30px;padding:22px 36px;font-size:15.5px;font-weight:500}
+.marke{font:700 23px/1 "Wix Madefor Display";letter-spacing:-.03em;display:flex;gap:9px;align-items:center;margin-right:auto}.marke svg{width:25px;height:25px}
+.kopf a:not(.marke):hover{text-decoration:underline;text-underline-offset:4px}
+.wort{position:absolute;z-index:9;left:36px;top:clamp(104px,15.5vh,170px);width:min(500px,36vw)}
+h1,.danach{font:600 clamp(40px,4.7vw,76px)/.98 "Wix Madefor Display",sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.danach{position:absolute;left:0;top:0;width:100%;visibility:hidden}
+.wort p{font-size:clamp(16px,1.3vw,20px);line-height:1.45;margin:22px 0 24px;max-width:33ch;color:#e4e0d8;text-wrap:pretty}
+.los{display:inline-block;background:#ffc83d;color:#221703;font-weight:700;font-size:16.5px;padding:14px 21px;border-radius:9px;transition:background .2s,transform .2s}.los:hover{background:#ffd76d}.los:active{transform:scale(.98)}
+.film{position:absolute;z-index:11;left:36px;bottom:26px;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600;background:#111314;box-shadow:0 8px 24px #0006;border-radius:11px;padding:4px}
+.film button{padding:10px 14px;border-radius:8px;position:relative;overflow:hidden;color:#c8c9c7;white-space:nowrap;transition:color .2s}.film button:hover{color:#fff}
+.film .kap::before{content:"";position:absolute;inset:0;background:#ffffff26;transform:scaleX(var(--f,0));transform-origin:0 0}.film .kap.an{color:#fff}.film .kap span{position:relative}
+.film .pause{width:42px;padding:10px 0;display:grid;place-items:center}.film .pause svg{width:15px;height:15px;fill:currentColor}
+/* ---------- Bildschirm und Oberfläche (1200 x 750) ---------- */
+#geraet{width:1200px;height:750px;pointer-events:none;color:#1c1a17}
+#geraet::before{content:"";position:absolute;inset:-15px -15px -17px;border-radius:20px;background:#0b0c0d;box-shadow:0 0 0 1.5px #55585b,0 0 0 3px #17191a,-26px 34px 46px #000c,-60px 80px 130px #000b}
+.ui{position:absolute;inset:0;border-radius:7px;overflow:hidden;background:#fff;display:grid;grid-template-columns:186px 1fr 256px;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+.sonne{position:absolute;inset:0;border-radius:7px;overflow:hidden;opacity:0}.sonne i{position:absolute;width:300px;height:296px;background:#ffdf9d;transform:skewX(-19deg);filter:blur(11px);opacity:.27;mix-blend-mode:multiply}
+.links{background:#f1f2f0;padding:16px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #e2e4e0}
+.links .haus{display:flex;gap:9px;align-items:center;font-weight:700;padding:0 6px 14px;line-height:1.15}.links .haus i{width:28px;height:28px;border-radius:7px;background:#1c1a17;display:grid;place-items:center}.links .haus svg{width:18px;color:#ffc83d}.links .haus small{display:block;font-size:12px;font-weight:500;color:#6a6b66}
+.links a{display:flex;align-items:center;gap:9px;padding:6.5px 8px;border-radius:7px;font-weight:500;color:#4a4b47}.links a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.links a b{margin-left:auto;font-weight:600;font-size:12.5px;color:#6a6b66}
+.links a.hier{background:#fff;color:#1c1a17;font-weight:600;box-shadow:0 1px 2px #0002}
+.links h3{font-size:12.5px;font-weight:600;color:#6a6b66;padding:18px 8px 6px}
+.links .leute{display:flex;align-items:center;gap:8px;padding:4.5px 8px;font-weight:500}.links .leute i{width:21px;height:21px;border-radius:50%;font:700 10px/21px "Wix Madefor Text";text-align:center;color:#fff;font-style:normal}.links .leute span{margin-left:auto;font-size:12.5px;color:#6a6b66}
+.mitte{padding:15px 18px 0;position:relative;min-width:0}
+.zeile1{display:flex;align-items:center;gap:14px;height:40px}.zeile1 h2{font:600 21px/1 "Wix Madefor Display";letter-spacing:-.02em}.zeile1 .uhr{font:600 21px/1 "Wix Madefor Display";color:#6a6b66;font-variant-numeric:tabular-nums}
+.stat{margin-left:auto;display:flex;gap:16px;color:#6a6b66;font-size:13.5px}.stat b{color:#1c1a17;font-weight:700}
+.feld{position:relative;margin-top:9px;height:44px;border:1.5px solid #d6d8d3;border-radius:10px;display:flex;align-items:center;padding:0 9px 0 13px;font-size:16px;gap:9px;background:#fff;z-index:4}
+.feld .platzhalter{color:#74766f}.feld kbd{margin-left:auto;font:600 12px/1 "Wix Madefor Text";padding:4px 7px;border-radius:5px;background:#eef0ec;color:#6a6b66}
+.feld .rand{position:absolute;inset:-1.5px;border-radius:10px;border:2px solid #2447d6;box-shadow:0 0 0 4px #2447d624;opacity:0}
+.feld .text{font-weight:600;white-space:pre}.feld .strich{width:2px;height:20px;background:#2447d6;margin-left:-8px;opacity:0}
+.vorschau{position:absolute;left:18px;right:18px;top:103px;background:#fff;border-radius:12px;box-shadow:0 18px 44px -10px #1c1a1759,0 0 0 1px #1c1a1714;padding:13px;z-index:5;visibility:hidden;opacity:0}
+.teile{display:flex;gap:7px;margin-bottom:12px}.teile span{padding:6px 11px;border-radius:7px;background:#eef1fd;color:#1d37a6;font-weight:600;font-size:15px;opacity:0;white-space:nowrap}.teile span small{font-size:12.5px;font-weight:500;color:#5468b8;margin-right:5px}
+.rat{display:flex;align-items:center;gap:10px;font-size:15px}.rat b{font-weight:700}.rat .ein{margin-left:auto;background:#1c1a17;color:#fff;padding:8px 13px;border-radius:8px;font-weight:600;white-space:nowrap}
+.plan{margin-top:14px;position:relative;height:478px}
+.stunden{position:relative;height:22px;margin-left:92px;font-size:12.5px;color:#6a6b66;font-weight:500}.stunden span{position:absolute;transform:translateX(-50%)}.stunden span:first-child{transform:none}
+.reihe{display:grid;grid-template-columns:92px 1fr;height:74px;border-top:1px solid #e6e8e4}.reihe>div:first-child{padding-top:18px;font-weight:600;font-size:13.5px;line-height:1.25}.reihe small{display:block;font-weight:500;color:#6a6b66;font-size:12.5px}
+.gitter{position:absolute;left:92px;right:0;top:22px;bottom:10px;background:repeating-linear-gradient(90deg,#edefeb 0 1px,transparent 1px calc(100%/7));pointer-events:none}
+.bl{position:absolute;left:0;top:0;height:61px;border-radius:9px;padding:11px 11px;font-weight:600;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;color:var(--t,#2a1a04);background:var(--b)}
+.bl small{display:block;font-weight:500;font-size:12.5px}.bl .gar{position:absolute;inset:0;background:#fff;opacity:.55;transform:scaleX(0);transform-origin:0 0}
+.bl .eng{position:absolute;inset:0;border-radius:8px;border:2.5px solid #d92b16;opacity:0}
+.jetzt{position:absolute;top:17px;bottom:0;left:92px;width:2px;background:#2447d6;z-index:3}.jetzt::before{content:"";position:absolute;left:-4px;top:-3px;width:10px;height:10px;border-radius:50%;background:#2447d6}
+.teige{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e2e4e0;margin:0 -18px;padding:12px 18px;gap:18px;background:#fafbf9;height:118px}.teige div{font-weight:600;font-size:13.5px}.teige small{display:block;font-weight:500;color:#6a6b66;font-size:12.5px;margin:1px 0 9px}.teige i{display:block;height:7px;border-radius:4px;background:#e4e6e1;position:relative;overflow:hidden}.teige i::before{content:"";position:absolute;inset:0;background:var(--b);transform:scaleX(var(--v));transform-origin:0 0;border-radius:4px}
+.rechts{border-left:1px solid #e2e4e0;padding:16px 14px;position:relative}
+.rechts h2{font-size:15px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}.rechts h2 span{color:#6a6b66;font-weight:500;font-size:13px}
+.lf{position:relative;display:grid;grid-template-columns:26px 1fr auto;gap:2px 9px;padding:10px 4px;border-top:1px solid #e9ebe7;font-size:14px}.lf>b{font-weight:600;white-space:nowrap}.lf time{font-weight:600}.lf small{grid-column:2/4;color:#6a6b66;font-size:12.5px;white-space:nowrap}
+.lf svg{width:24px;height:24px;grid-row:1/3;align-self:center}.lf circle{fill:none;stroke-width:3.2;stroke:#e4e6e1}.lf circle+circle{stroke:#3c8f4e;stroke-dasharray:57;stroke-dashoffset:var(--o,57);transform:rotate(-90deg);transform-origin:50% 50%}.lf path{fill:none;stroke:#3c8f4e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14}
+.lf .hell{position:absolute;inset:2px -7px;border-radius:9px;background:#fff3cf;opacity:0;z-index:-1}.rechts .liste{position:relative;z-index:0}
+.zusage{display:flex;justify-content:center;align-items:center;margin-top:13px;height:42px;border-radius:9px;background:#e4e6e1;color:#6a6b66;font-weight:700;font-size:14.5px;position:relative;overflow:hidden}.zusage i{position:absolute;inset:0;background:#2447d6;opacity:0}.zusage .k1,.zusage .k2,.zusage .k3{position:absolute}.zusage .k2,.zusage .k3{color:#fff;opacity:0}
+.rechts .tour{margin-top:24px}.tz{border-top:1px solid #e9ebe7;padding:9px 4px;font-size:13.5px;color:#6a6b66;white-space:nowrap}.tz b{color:#1c1a17;font-weight:600}.tz span{float:right}
+.post{position:absolute;right:14px;top:14px;width:300px;background:#fff;border-radius:13px;box-shadow:0 22px 50px -12px #1c1a1766,0 0 0 1px #1c1a1712;padding:13px 14px;font-size:14px;line-height:1.38;z-index:20;opacity:0}.post b{display:flex;justify-content:space-between;font-weight:700;margin-bottom:3px}.post b span{font-weight:500;color:#6a6b66;font-size:12.5px}
+.walze{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:-.25em}.walze span{display:block}
+#zeiger{position:absolute;left:0;top:0;width:25px;height:29px;z-index:40;filter:drop-shadow(0 3px 4px #0005)}
+.flug{position:absolute;left:0;top:0;z-index:30;opacity:0}
+@media(max-width:760px){
+ .kopf{padding:16px 18px;gap:18px}.kopf a:not(.marke):not(.mob){display:none}.wort{left:18px;right:18px;width:auto;top:74px}h1,.danach{font-size:43px;max-width:8.5em}.wort p{font-size:16.5px;margin:12px 0 16px;max-width:36ch}.los{padding:12px 18px;font-size:16px}
+ .film{left:10px;right:10px;bottom:12px;justify-content:space-between;font-size:14px}.film button{padding:12px 9px}.film .pause{width:38px}
+ .buehne::after{content:"";position:absolute;inset:0 0 auto;height:50%;background:linear-gradient(#121314 60%,#12131400);z-index:8;opacity:var(--oben,1);pointer-events:none}
+}
+</style></head><body>
+<main class="buehne">
+ <header class="kopf"><a class="marke" href="ui-buehne.html"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M2 15C2 8 7 4 12.500 4S23 8 23 15c0 4-4 6-10.500 6S2 19 2 15Z" fill="#ffc83d"/><path d="M7.500 9.500 10 14M12.500 8v5.500M17.500 9.500 15 14" stroke="#221703" stroke-width="2" stroke-linecap="round"/></svg>Krume</a><a href="#preise">Preise</a><a href="#backstuben">Backstuben</a><a class="mob" href="#anmelden">Anmelden</a></header>
+ <div class="ebene" id="platte"><img src="medien/ui-ofen-nacht.webp" alt="Backofen in einer Backstube bei Nacht"><img class="tag" src="medien/ui-ofen-morgen.webp" alt=""><div class="schatten"></div><img id="weich" src="medien/ui-ofen-weich.jpg" alt=""></div>
+ <div class="ebene" id="geraet" aria-hidden="true"><div class="ui">
+  <aside class="links"><div class="haus"><i><svg viewBox="0 0 25 25"><path d="M2 15C2 8 7 4 12.500 4S23 8 23 15c0 4-4 6-10.500 6S2 19 2 15Z" fill="currentColor"/></svg></i><span>Bäckerei Rohr<small>Rindermarkt, Zürich</small></span></div>
+   <a class="hier"><svg viewBox="0 0 16 16"><path d="M2 6.500h12M2 13V3.500h12V13zM5 2v3M11 2v3"/></svg>Heute</a><a><svg viewBox="0 0 16 16"><path d="M3 2h10v12l-2-1.300L9.500 14 8 12.700 6.500 14 5 12.700 3 14zM6 6h4M6 9h4"/></svg>Bestellungen<b class="wz">17</b></a><a><svg viewBox="0 0 16 16"><path d="M4 2h9v12H4a1.500 1.500 0 0 1 0-3h9"/></svg>Rezepte<b>64</b></a><a><svg viewBox="0 0 16 16"><path d="M2 5l6-3 6 3v6l-6 3-6-3zM2 5l6 3 6-3M8 8v6"/></svg>Lager</a><a><svg viewBox="0 0 16 16"><path d="M1.500 4h8v7h-8zM9.500 6.500h3l2 2.500v2h-5zM4 12.500h.1M12 12.500h.1"/></svg>Touren<b>3</b></a>
+   <h3>In der Stube</h3><div class="leute"><i style="background:#a4431f">MR</i>Marco<span>seit 2:30</span></div><div class="leute"><i style="background:#2f6f63">AK</i>Ayşe<span>seit 3:00</span></div><div class="leute"><i style="background:#6b4fa0">JB</i>Jonas<span>ab 4:30</span></div>
+   <h3>Geht zur Neige</h3><div class="leute">Butter<span>bis Sonntag</span></div><div class="leute">Mohn<span>2,1 kg</span></div><h3>Mehl im Silo</h3><div class="leute">Typ 550<span>410 kg</span></div><div class="leute">Ruchmehl<span>185 kg</span></div></aside>
+  <section class="mitte"><div class="zeile1"><h2>Samstag, 14. März</h2><div class="uhr">04:12</div><div class="stat"><span><b class="stk">1284</b> Stück</span><span><b>5</b> Öfen</span><span>alles draussen <b class="raus">06:21</b></span></div></div>
+   <div class="feld"><div class="rand"></div><span class="platzhalter">Bestellung tippen, zum Beispiel «20 Zöpfe Laden 7 Uhr»</span><span class="text"></span><span class="strich"></span><kbd>⌘ N</kbd></div>
+   <div class="vorschau"><div class="teile"><span><small>Stück</small>60</span><span><small>Ware</small>Buttergipfel</span><span><small>Für</small>Hotel Storchen</span><span><small>Bis</small>06:30</span></div><div class="rat"><span><b>Geht auf,</b> wenn das Ruchbrot in den Steinofen wechselt.</span><span class="ein">Einplanen ↵</span></div></div>
+   <div class="plan"><div class="gitter"></div><div class="stunden"></div>
+    <div class="reihe"><div>Ofen 1<small>oben, 230°</small></div><div></div></div><div class="reihe"><div>Ofen 1<small>unten, 210°</small></div><div></div></div><div class="reihe"><div>Ofen 2<small>oben, 185°</small></div><div></div></div><div class="reihe"><div>Ofen 2<small>unten, 195°</small></div><div></div></div><div class="reihe"><div>Steinofen<small>260° fallend</small></div><div></div></div><div class="reihe" style="border-bottom:1px solid #e6e8e4"><div>Gärraum<small>28°, feucht</small></div><div></div></div>
+    <div class="bloecke"></div><div class="jetzt"></div></div>
+   <div class="teige"><div>Gipfelteig<small>ruht noch 18 min</small><i style="--b:#f3bf3c;--v:.72"></i></div><div>Vorteig Ruch<small>reif seit 3:50</small><i style="--b:#8d4d25;--v:1"></i></div><div>Zopfteig<small>knetet, 6 min</small><i style="--b:#e79a35;--v:.45"></i></div><div>Laugenteig<small>gekühlt, 34 Stück</small><i style="--b:#5d3019;--v:.9"></i></div></div></section>
+  <aside class="rechts"><h2>Lieferungen <span>6 heute</span></h2><div class="liste"></div><div class="zusage"><i></i><span class="k1">Nichts offen</span><span class="k2">Dem Storchen zusagen</span><span class="k3">Zugesagt, 04:14</span></div><h2 class="tour">Touren</h2><div class="tz"><b>Lastenvelo</b> Ayşe, ab 05:35<span>9 Kisten</span></div><div class="tz"><b>Bus</b> Jonas, ab 06:05<span>21 Kisten</span></div><div class="tz"><b>Abholung</b> Markt<span>12 Kisten</span></div></aside>
+  <div class="post"><b>Hotel Storchen <span>gerade eben</span></b>Volles Haus. Können wir 60 Buttergipfel mehr haben, bis halb sieben?</div>
+  <div class="flug bl" style="--b:#f8cf52;width:126px">Buttergipfel<small>60, neu</small></div>
+  <svg id="zeiger" viewBox="0 0 25 29"><path d="M2 2v20l5.200-4.700 3.600 8.500 4-1.700-3.600-8.300h7.300z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+ </div><div class="sonne"><i style="left:-60px;top:170px"></i><i style="left:270px;top:170px"></i><i style="left:160px;top:500px"></i><i style="left:-170px;top:500px"></i><i style="left:760px;top:170px"></i><i style="left:1090px;top:170px"></i><i style="left:650px;top:500px"></i><i style="left:980px;top:500px"></i></div></div>
+ <div class="ebene" id="blech"><img src="medien/ui-blech-nacht.webp" alt=""><img class="tag" src="medien/ui-blech-morgen.webp" alt=""></div>
+ <div class="wort"><h1>Um vier plant niemand gern.</h1><div class="danach" aria-hidden="true">Um sechs ist alles draussen.</div><p>Krume ordnet Öfen, Teige und Lieferungen neu, sobald eine Bestellung dazukommt. Du bäckst, statt zu rechnen.</p><a class="los" href="#testen">30 Nächte gratis testen</a></div>
+ <nav class="film" aria-label="Vorführung"><button class="pause" aria-label="Anhalten"><svg viewBox="0 0 15 15"><path d="M2 1h4v13H2zM9 1h4v13H9z"/></svg></button><button class="kap" data-k="0"><span>Tippen</span></button><button class="kap" data-k="1"><span>Umplanen</span></button><button class="kap" data-k="2"><span>Zusagen</span></button><button class="kap" data-k="3"><span>Sechs Uhr</span></button></nav>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- Projektive Kamera: vier Ecken -> matrix3d ----------
+const PW=1500,PH=1000,UW=1200,UH=750,TIEFE=.22,NEIG=.07,ECK=[[.42,.12],[.9,.0945],[.9,.77025],[.42,.6225]];
+function homo(q,z){ // Quelle q[4] -> Ziel z[4], Gauss 8x8
+ const M=[];for(let i=0;i<4;i++){const [x,y]=q[i],[u,v]=z[i];M.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])}
+ for(let i=0;i<8;i++){let p=i;for(let k=i+1;k<8;k++)if(Math.abs(M[k][i])>Math.abs(M[p][i]))p=k;[M[i],M[p]]=[M[p],M[i]];for(let k=0;k<8;k++)if(k!==i){const f=M[k][i]/M[i][i];if(f)for(let j=i;j<9;j++)M[k][j]-=f*M[i][j]}}
+ return M.map((r,i)=>r[8]/r[i])}
+const css=h=>`matrix3d(${[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1].map(v=>+v.toFixed(9)).join()})`;
+const wende=(h,[x,y])=>{const w=h[6]*x+h[7]*y+1;return [(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]};
+const PE=ECK.map(([x,y])=>[x*PW,y*PH]),UE=[[0,0],[UW,0],[UW,UH],[0,UH]],platte=$('#platte'),geraet=$('#geraet'),blech=$('#blech'),BO=[0,.385*PH*1.5]; // Blech-Ausschnitt beginnt bei 38.5 % der BREITE
+let VW,VH,handy,Q0;const kam={a:'raum',b:'raum',t:0,px:0,py:0};
+// Ausschnitte in Oberflächen-Pixeln: [Mitte x, Mitte y, Breite, Höhe], h = Handy
+const BLICK={feld:[575,170,790,430],plan:[566,372,812,540],liste:[975,236,650,424]},HBLICK={feld:[395,190,400,420],plan:[560,370,470,560],liste:[1068,250,300,420]};
+function masse(){VW=innerWidth;VH=$('.buehne').clientHeight;handy=VW<=760;let s,x,y;
+ if(handy){s=VH*.74/PH;x=-PE[0][0]*s+26;y=VH*.335}else{s=Math.max(VW/PW,VH/PH)*1.02;x=(VW-PW*s)*.62;y=(VH-PH*s)*.28}
+ Q0=PE.map(p=>[p[0]*s+x,p[1]*s+y]);male()}
+function ecken(n){if(n==='raum')return Q0;const [cx,cy,w,h]=(handy?HBLICK:BLICK)[n],s=Math.min(VW/w,VH/h);return UE.map(([x,y])=>[VW/2+(x-cx)*s,VH*(handy?.46:.48)+(y-cy)*s*(1+NEIG*(x-cx)/UW)])}
+function male(){const A=ecken(kam.a),B=ecken(kam.b),t=kam.t,ruhe=n=>n==='raum'?1:.25,g=ruhe(kam.a)*(1-t)+ruhe(kam.b)*t;
+ const Q=A.map((p,i)=>[p[0]+(B[i][0]-p[0])*t+kam.px*g*(i===1||i===2?1.25:.8),p[1]+(B[i][1]-p[1])*t+kam.py*g*(i>1?1.2:.9)]);
+ const V=homo(PE,Q);platte.style.transform=css(V);geraet.style.transform=css(homo(UE,Q));
+ // Vordergrund: gleiche Kamera, aber weiter vorn, also stärker bewegt
+ const nah=Q.map((q,i)=>[q[0]+(q[0]-Q0[i][0])*TIEFE+kam.px*g*1.6,q[1]+(q[1]-Q0[i][1])*TIEFE+kam.py*g*1.2]),F=homo(PE,nah),e=[[0,BO[1]],[900,BO[1]],[900,BO[1]+262.5],[0,BO[1]+262.5]].map(p=>wende(F,p));blech.style.transform=css(homo([[0,0],[900,0],[900,262.5],[0,262.5]],e))}
+// ---------- Inhalt ----------
+const X=m=>92+(m-240)/210*644,Y=r=>22+r*74+7; // Minuten seit Mitternacht -> px
+$('.stunden').innerHTML=[240,270,300,330,360,390,420].map(m=>`<span style="left:${(m-240)/210*100}%">${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}</span>`).join('');
+const W={ruch:['#8d4d25','#fff'],gipfel:['#f3bf3c'],zopf:['#e79a35'],lauge:['#5d3019','#fff'],broetli:['#ead6a8'],pain:['#c97a33','#1e0f02']};
+const B=[['a',0,240,288,'broetli','Bürli','180'],['b',0,294,352,'pain','Pain au Levain','42'],['c',0,358,402,'broetli','Mütschli','160'],['d',1,248,304,'lauge','Laugenstangen','96'],['e',1,312,372,'zopf','Butterzopf','38'],['f',2,240,282,'gipfel','Buttergipfel','120'],['g',2,300,346,'ruch','Ruchbrot','54'],['h',2,352,392,'gipfel','Schoggigipfel','80'],['i',3,262,318,'zopf','Nussgipfel','90'],['j',3,326,382,'zopf','Weggli','220'],['k',4,240,290,'pain','Steinofen hell','28'],['l',5,244,300,'gipfel','Gipfel gären','140'],['m',5,308,378,'broetli','Sauerteig, zweite Gare','66']];
+$('.bloecke').innerHTML=B.map(([id,r,a,b,w,n,z])=>`<div class="bl" id="b-${id}" style="--b:${W[w][0]};--t:${W[w][1]||'#2a1a04'};width:${X(b)-X(a)-3}px;transform:translate(${X(a)}px,${Y(r)}px)"><div class="gar"></div><span style="position:relative">${n}<small>${z} Stück</small></span><div class="eng"></div></div>`).join('')+`<div class="bl" id="neu" style="--b:#f8cf52;width:${X(340)-X(296)-3}px;transform:translate(${X(296)}px,${Y(2)}px);opacity:0"><div class="gar"></div><span style="position:relative">Buttergipfel<small>60, Storchen</small></span></div>`;
+const LF=[['Kiosk Central','05:45','Bürli, Weggli',57],['Café Zähringer','06:10','42 Stück, Tour 1',24],['Hotel Storchen','06:30','<span class="walze"><span>40 Buttergipfel</span><span>100 Buttergipfel</span></span>',39],['Laden','06:45','Theke, alle Sorten',44],['Schulhaus Letten','07:00','160 Mütschli',57],['Markt Bürkliplatz','07:15','Ruchbrot, Zopf',57]];
+$('.liste').innerHTML=LF.map((l,i)=>`<div class="lf" id="l${i}"><div class="hell"></div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" style="--o:${l[3]}"/><path d="M8 12.300l2.800 2.800L16 9.500"/></svg><b>${l[0]}</b><time>${l[1]}</time><small>${l[2]}</small></div>`).join('');
+// ---------- Geschichte ----------
+gsap.defaults({ease:'power3.out'});const TXT='60 buttergipfel storchen 6:30',tl=gsap.timeline({paused:true,onUpdate(){kapitel()}}),fahrt='power2.inOut';let voraus='raum';
+const fahre=(n,d,wo)=>{const v=voraus;voraus=n;tl.fromTo(kam,{t:0},{t:1,duration:d,ease:fahrt,immediateRender:false,onUpdate:male,onStart(){geraet.style.willChange=platte.style.willChange='transform';kam.a=v;kam.b=n},onReverseComplete(){kam.a=kam.b=v;male()},onComplete(){geraet.style.willChange=platte.style.willChange=''}},wo);tl.set(kam,{a:v,b:n},wo)};
+const zeig=(x,y,d,wo)=>tl.to('#zeiger',{keyframes:[{x:x+(x>500?-14:18),y:y-22,duration:d*.72,ease:'power2.inOut'},{x,y,duration:d*.28,ease:'power2.out'}]},wo),klick=wo=>tl.to('#zeiger',{scale:.82,transformOrigin:'10% 5%',duration:.09,yoyo:true,repeat:1,ease:'power1.inOut'},wo);
+const uhr={m:252};const uhrText=()=>{const m=Math.floor(uhr.m);$('.uhr').textContent=`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;$('.jetzt').style.transform=`translateX(${X(uhr.m)-92}px)`};uhrText();
+tl.set('#zeiger',{x:690,y:520},0)
+ .fromTo('.post',{y:-30,opacity:0},{y:0,opacity:1,duration:.7,ease:'back.out(1.3)'},.7);
+fahre('feld',1.7,1.9);tl.to('.wort',{opacity:0,x:-40,duration:.6,ease:'power2.in'},1.75).set('.wort',{visibility:'hidden'},2.4).to('.kopf',{opacity:0,duration:.5},1.9).to('.buehne',{'--oben':0,duration:.7},1.9).to('#weich',{opacity:.85,duration:1.2,ease:'none'},2.1);
+zeig(330,92,1.5,1.9);klick(3.45);tl.to('.feld .rand',{opacity:1,duration:.18},3.5).set('.feld .platzhalter',{display:'none'},3.52).to('.post',{x:30,opacity:0,duration:.4,ease:'power2.in'},3.3).to('.feld .strich',{opacity:1,duration:.01},3.52);
+let t=3.75;const T=$('.feld .text');[...TXT].forEach((c,i)=>{tl.set(T,{textContent:TXT.slice(0,i+1)},t);if(i===2)tl.to('.vorschau',{autoAlpha:1,duration:.22},t).fromTo('.vorschau',{y:-8},{y:0,duration:.4},t);const k={2:0,14:1,23:2,28:3}[i];if(k!==undefined)tl.fromTo($$('.teile span')[k],{opacity:0,scale:.8,y:6},{opacity:1,scale:1,y:0,duration:.35,ease:'back.out(1.8)'},t+.05);t+=c===' '?.13:.052+((i*37)%11)*.004});
+tl.fromTo('.rat',{opacity:0},{opacity:1,duration:.35},t+.05);tl.addLabel('getippt',t+.35);
+let u=t+.75;zeig(870,216,.6,u-.65);klick(u);tl.to('.rat .ein',{scale:.94,duration:.09,yoyo:true,repeat:1},u);
+fahre('plan',1.25,u+.2);tl.to('.vorschau',{autoAlpha:0,y:-6,duration:.25,ease:'power2.in'},u+.12).to('.feld .rand,.feld .strich',{opacity:0,duration:.2},u+.12).set(T,{textContent:''},u+.35).set('.feld .platzhalter',{display:'inline'},u+.35);
+// Block fliegt vom Feld in den Ofen
+const ox=186+18,oy=15+40+9+44+14,zx=ox+X(296),zy=oy+Y(2);tl.set('.flug',{x:330,y:120,opacity:1,scale:.7},u+.14).to('.flug',{scale:1.12,duration:.3,ease:'power2.out'},u+.14).to('.flug',{x:zx,duration:.95,ease:'power2.inOut'},u+.35).to('.flug',{y:zy,duration:.95,ease:'power3.in'},u+.35).to('.flug',{scale:1,duration:.95,ease:'power2.in'},u+.35).set('.flug',{opacity:0},u+1.3).set('#neu',{opacity:1},u+1.3);
+const n=u+1.3;tl.to('#b-g .eng',{opacity:1,duration:.12},n).to('#b-g',{keyframes:{x:[X(300),X(300)+7,X(300)-5,X(300)+3,X(300)]},duration:.42,ease:'none'},n)
+ .set('#b-g',{zIndex:4},n+.5).to('#b-g',{scale:1.07,boxShadow:'0 14px 26px -6px #1c1a1780',duration:.25},n+.5).to('#b-g',{y:Y(4),duration:.8,ease:'power3.inOut'},n+.62).to('#b-g',{x:X(298),duration:.8,ease:'power2.inOut'},n+.62).to('#b-g .eng',{opacity:0,duration:.3},n+.9).to('#b-g',{scale:1,boxShadow:'0 0px 0px 0px #1c1a1700',duration:.4,ease:'back.out(2)'},n+1.38)
+ .to('#b-h',{x:X(345),duration:.6,ease:'back.out(1.5)'},n+1.0).to('#b-e',{x:X(308),duration:.6,ease:'back.out(1.4)'},n+1.12).to('#b-j',{x:X(322),duration:.6,ease:'back.out(1.4)'},n+1.2).to('#b-c',{x:X(355),duration:.6,ease:'back.out(1.4)'},n+1.28);
+zeig(660,500,1.1,u+.3);const z={s:1284};tl.to(z,{s:1344,duration:.8,ease:'power2.out',onUpdate(){$('.stk').textContent=Math.round(z.s)}},n+.3).set('.raus',{textContent:'06:18'},n+1.3).fromTo('.raus',{y:-9,opacity:0},{y:0,opacity:1,duration:.4,immediateRender:false},n+1.3).set('.wz',{textContent:'18'},n+.3);
+tl.addLabel('geplant',n+1.9);
+const l=n+2.25;fahre('liste',1.15,l);tl.to('#l2 .hell',{opacity:1,duration:.4},l+.75).to('#l2 .walze span',{yPercent:-100,duration:.6,ease:'power3.inOut'},l+.95).to('#l2 circle+circle',{'--o':18,duration:.8,ease:'power2.inOut'},l+1.1).to('.zusage i,.zusage .k2',{opacity:1,duration:.25},l+1.1).to('.zusage .k1',{opacity:0,duration:.2},l+1.1);
+zeig(1075,428,1.1,l+.55);klick(l+1.85);tl.to('.zusage',{scale:.96,duration:.1,yoyo:true,repeat:1},l+1.85).to('.zusage .k2',{y:-16,opacity:0,duration:.25},l+1.98).fromTo('.zusage .k3',{y:16,opacity:0},{y:0,opacity:1,duration:.35},l+2.05).to('.zusage i',{backgroundColor:'#2f7a40',duration:.3},l+1.98).to(uhr,{m:254,duration:.01,onUpdate:uhrText},l+1.9);
+tl.addLabel('zugesagt',l+2.5);
+// Zeitsprung: Uhr, Linie, fertige Bleche, Sonne
+const r=l+2.75;fahre('raum',1.9,r);tl.to('#weich',{opacity:0,duration:1.1,ease:'none'},r+.2).to('#zeiger',{x:760,y:640,duration:1.4,ease:'power2.inOut'},r).to(uhr,{m:380,duration:3.1,ease:'power1.inOut',onUpdate:uhrText},r+.5).to('.tag,.sonne',{opacity:1,duration:2.6,ease:'power1.inOut'},r+.9).to('.kopf',{opacity:1,duration:.6},r+1.1).to('.buehne',{'--oben':1,duration:.8},r+.9);
+const lage={neu:[296,340],g:[298,344],h:[345,385],e:[308,368],j:[322,378],c:[355,399]},p2=m=>r+.5+3.1*(q=>q<.5?Math.sqrt(q/2):1-Math.sqrt((1-q)/2))((Math.min(m,380)-254)/126);
+[...B.map(b=>[b[0],b[2],b[3]]),['neu',296,340]].forEach(([id,a,b])=>{[a,b]=lage[id]||[a,b];if(a<380){const s=p2(Math.max(a,254)),e=Math.max(s+.12,p2(b));tl.fromTo((id==='neu'?'#neu':'#b-'+id)+' .gar',{scaleX:0},{scaleX:b>380?(380-a)/(b-a):1,duration:e-s,ease:'none'},s)}});
+[[0,345],[1,352],[2,366]].forEach(([i,m])=>tl.to(`#l${i} circle+circle`,{'--o':0,duration:.4},p2(m)-.2).to(`#l${i} path`,{strokeDashoffset:0,duration:.3},p2(m)+.1));tl.to('#l2 .hell',{opacity:0,duration:.4},r+2.5);
+tl.set('h1',{visibility:'hidden'},r+1).set('.danach',{visibility:'visible'},r+1).set('.wort',{visibility:'visible',x:0},r+1.2).fromTo('.wort',{opacity:0,y:18},{opacity:1,y:0,duration:.9,immediateRender:false},r+1.4);
+tl.addLabel('sechs',r+4).to({},{duration:5},r+4);
+const KAP=[[1.9,tl.labels.getippt],[u,tl.labels.geplant],[l,tl.labels.zugesagt],[r,r+4]],kk=$$('.kap');
+function kapitel(){const t=tl.time();kk.forEach((k,i)=>{const [a,b]=KAP[i],da=t>=a&&(i===3||t<KAP[i+1][0]),f=da?Math.max(0,Math.min(1,(t-a)/(b-a))):0;k.style.setProperty('--f',f.toFixed(3));k.classList.toggle('an',da)})}
+// Schleife: weich zurück in die Nacht
+const decke=document.createElement('div');decke.style.cssText='position:absolute;inset:0;background:#121314;z-index:9;opacity:0;pointer-events:none';$('.buehne').append(decke);
+tl.eventCallback('onComplete',()=>{if(ruhig)return;gsap.to(decke,{opacity:1,duration:.7,ease:'power1.in',onComplete(){tl.pause(0);kam.a=kam.b='raum';kam.t=0;male();gsap.to(decke,{opacity:0,duration:1.1,ease:'power1.out',onComplete:()=>{an&&tl.play()}})}})});
+let an=true;const P=$('.pause'),bildP=()=>{P.setAttribute('aria-label',an?'Anhalten':'Abspielen');$('path',P).setAttribute('d',an?'M2 1h4v13H2zM9 1h4v13H9z':'M3 1l11 6.500L3 14z')};
+P.onclick=()=>{an=!an;an&&tl.progress()===1?tl.restart():tl.paused(!an);bildP()};
+const stelle=t=>{tl.pause();tl.time(0,false);tl.time(t,false);const n=['raum','feld','plan','liste'];const k=t<1.9?0:t<u+.2?1:t<l?2:t<r?3:0;kam.a=kam.b=n[k];kam.t=0;male()};
+kk.forEach((k,i)=>k.onclick=()=>{const [a,b]=KAP[i];gsap.killTweensOf(decke);decke.style.opacity=0;if(ruhig){stelle(b);return}tl.pause();tl.time(0,false);tl.time(a+.001,false);an=true;bildP();tl.play()});
+// Zeiger der Besucherin: der Raum gibt minimal nach
+if(!ruhig&&matchMedia('(hover:hover)').matches){const qx=gsap.quickTo(kam,'px',{duration:1.1,ease:'power3.out',onUpdate:male}),qy=gsap.quickTo(kam,'py',{duration:1.1,ease:'power3.out'});$('.buehne').addEventListener('pointermove',e=>{qx((.5-e.clientX/VW)*26);qy((.5-e.clientY/VH)*16)})}
+addEventListener('resize',masse);masse();
+if(ruhig){an=false;bildP();stelle(KAP[3][1])}else document.fonts.ready.then(()=>setTimeout(()=>tl.play(),500));
+window.__tl=tl;window.__stelle=stelle;
+</script></body></html>

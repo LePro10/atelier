@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de-CH">
+<!--
+  Werbung: Serie aus drei Motiven und Film in Schleife
+  Wofür: Kampagne für EIN Produkt: Anzeigen in jedem Format, Plakat und 8-Sekunden-Film aus denselben Teilen
+  Man sieht: Eine Seife mit Mulde, in die der Rest der alten passt. Motiv 1 leer, Motiv 2 eine Mutter, Motiv 3 vier Generationen; der Film taucht am Ende in den grünen Kern und beginnt von vorn.
+  Aufrufe:  node <S>/werkzeug/anzeige.mjs bild "werbung-serie.html?motiv=2" --mass 1080x1350,1080x1920,1200x628,a4 --aus m2.png
+            node <S>/werkzeug/anzeige.mjs film "werbung-serie.html?film" --mass 1080x1920 --sekunden 8 --fps 30 --aus film.mp4
+  Technik:  Jedes Motiv ist ein Container (container-type:size), alles steht in cqw/cqh; darum gleich in Übersicht, Einzelbild und Druck.
+            Freigestellte Teile kommen aus EINEM Bogen (3 x 3 Felder); Schatten sind aufgereihte schwarze Umrisse derselben Teile, Richtung wie im Bild.
+            Der Film ist eine reine Funktion bild(t): kein Zustand, darum an jeder Stelle rechenbar und als Schleife exakt.
+  Stellschrauben: PLAN (Zeiten der Einstellungen), fall() (Tempo), LICHT (Schattenrichtung), --s je Motiv (Titelgrösse).
+  Stolperfallen: Motivbilder brauchen ruhigen Grund bis zum Rand, sonst sieht man beim Querformat die Kante. Titel nie über die helle Zone der Seife.
+  Handy: Übersicht wischt waagrecht, jedes Motiv füllt den Schirm in der Höhe.
+  Produkt und Marke sind erfunden. Schriften: Bagel Fat One (OFL), Pally (Fontshare).
+-->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erbstück, Seife mit Mulde</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=pally@500&display=block">
+<style>
+@font-face{font-family:Bagel;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bagel-fat-one@5.2.5/files/bagel-fat-one-latin-400-normal.woff2) format("woff2")}
+:root{--rot:#d3200f;--gruen:#00683a;--flieder:#c0a6f2;--gelb:#ffc312;--rosa:#f7b0bf}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:var(--gruen)}body{overflow:hidden;font:500 16px Pally,"Trebuchet MS",sans-serif}
+.wand{display:flex;height:100svh;overflow-x:auto;scroll-snap-type:x proximity}
+.wand>*{flex:none;height:100%;aspect-ratio:4/5;scroll-snap-align:start}.wand>.film{aspect-ratio:9/16}
+.einzeln .wand>*{display:none}.einzeln .wand>.an{display:block;width:100%;aspect-ratio:auto}
+.motiv,.film{container-type:size;position:relative;overflow:hidden;isolation:isolate}
+
+/* Motive */
+.motiv h2{font:400 calc(var(--s)*1cqw)/.93 Bagel;letter-spacing:-.018em;position:absolute;left:6cqw;top:19cqw;z-index:3}
+.marke{position:absolute;z-index:3;left:6.4cqw;right:6cqw;top:5.6cqw;display:flex;justify-content:space-between;align-items:baseline;gap:4cqw}
+.marke b{font:400 7.4cqw/1 Bagel;letter-spacing:-.01em}.marke span{font-size:3.5cqw;line-height:1.12;text-align:right}
+.motiv img{position:absolute;display:block}
+.m1{background:var(--flieder);color:var(--gruen);--s:17.4}
+.m2{background:#e5b1bb;color:var(--gruen);--s:14.8}.m3{background:#006326;color:var(--gelb);--s:12.7}
+.m2 img,.m3 img{width:100cqw;bottom:0;left:0;mask-image:linear-gradient(#0000,#000 14%)}
+
+/* Teile aus dem Bogen: --i Feld, --b Breite des Felds (10.4 cm) */
+.teil{position:absolute;left:var(--x);top:var(--y);width:var(--b);aspect-ratio:12.2/8;transform:translate(-50%,-50%) rotate(var(--d,0deg)) scale(var(--k,1))}
+.teil i,.schatten i{position:absolute;inset:0;background:url(medien/werbung-bogen.webp) calc(var(--sp)*50%) calc(var(--ze)*50%)/300% 300%}
+.schatten{position:absolute;inset:0;opacity:.34;filter:brightness(0) blur(calc(var(--b)*.004))}
+@container (min-aspect-ratio:1/1){.motiv h2{font-size:calc(var(--s)*.86cqw);top:13.5cqw}.marke{top:4.6cqw}}
+@container (max-aspect-ratio:3/5){.motiv h2{top:22.2cqh}.marke{top:14.8cqh}.m2 img,.m3 img{width:126cqw;left:-13cqw}}
+@container (min-aspect-ratio:3/2){
+  .motiv h2{font-size:calc(var(--s)*.5cqw);left:4cqw;top:15.5cqh}.marke{left:4.2cqw;right:auto;top:auto;bottom:7.5cqh;justify-content:start;gap:2.4cqw;align-items:center}
+  .marke b{font-size:4.6cqw}  .marke span{font-size:1.9cqw;text-align:left}
+  .m2 img,.m3 img{width:auto;height:150cqh;left:auto;right:0;bottom:-12cqh;mask-image:linear-gradient(90deg,#0000,#000 9%)}
+  .m2 img{height:131cqh;mask-image:linear-gradient(90deg,#0000,#000 5%)}}
+
+/* Film */
+.film{background:var(--rosa)}
+.film>div{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.film h3{font:400 calc(var(--s,17.4)*1cqw)/.93 Bagel;letter-spacing:-.018em;position:absolute;left:7cqw;top:15.2cqh;z-index:5;white-space:nowrap}
+.film .fuss{position:absolute;left:7cqw;z-index:5}.film .fuss b{display:block;font:400 11cqw/1 Bagel}.film .fuss span{font-size:4.6cqw;line-height:1.15;display:block;margin-top:1.4cqw}
+</style></head>
+<body>
+<div class="wand">
+  <div class="film" data-n="film"></div>
+  <section class="motiv m1" data-n="1"><div class="marke"><b>Erbstück</b><span>Seife mit Mulde<br>für den Rest der alten</span></div><h2>Hier zieht<br>Mutter ein.</h2></section>
+  <section class="motiv m2" data-n="2"><div class="marke"><b>Erbstück</b><span>Seife mit Mulde<br>für den Rest der alten</span></div><h2>Das Grün<br>hat sie von<br>der Mutter.</h2><img src="medien/werbung-mutter.jpg" alt="Rote Seife, in ihrer Mulde sitzt der grüne Rest der vorigen"></section>
+  <section class="motiv m3" data-n="3"><div class="marke"><b>Erbstück</b><span>Seife mit Mulde<br>für den Rest der alten</span></div><h2>Vier<br>Generationen<br>in einem Stück.</h2><img src="medien/werbung-generationen.jpg" alt="Gelbe Seife von oben, darin fliederfarbener, roter und grüner Rest ineinander"></section>
+</div>
+<script>
+const q = new URLSearchParams(location.search), wahl = q.has('film') ? 'film' : q.get('motiv');
+if (wahl) { document.body.classList.add('einzeln'); document.querySelector(`[data-n="${wahl}"]`)?.classList.add('an'); }
+
+const LICHT = [.62, -.33];                                        // Schatten je cm Höhe, in cm: nach rechts oben
+const FELD = { rot: 0, flieder: 1, gelb: 2, rot1: 3, rot2: 4, rot3: 5, restGruen: 6, restRot: 7, restFlieder: 8 };
+/* Ein Teil: Schatten aus n Umrissen zwischen Höhe u und o (cm über Grund), darüber das Bild. */
+function teil(eltern, name, stufen = 5) {
+  const e = document.createElement('div'), s = document.createElement('div'), i = FELD[name]; e.className = 'teil'; s.className = 'schatten'; e.style.setProperty('--sp', i % 3); e.style.setProperty('--ze', i / 3 | 0);
+  for (let k = 0; k < stufen; k++) s.append(document.createElement('i')); const b = document.createElement('i'); e.append(s, b); eltern.append(e); e.bild = b; e.schatten = s;
+  e.setze = ({ x, y, b, d = 0, k = 1, u = 0, o = 3, dunkel = .34, weich = .004 }) => { const c = 1 / 10.4, r = -d * Math.PI / 180; b = `calc(${b} * .8525)`; e.style.setProperty('--x', x); e.style.setProperty('--y', y); e.style.setProperty('--b', b); e.style.setProperty('--d', d + 'deg'); e.style.setProperty('--k', k);
+    s.style.opacity = dunkel; s.style.filter = `brightness(0) blur(calc(${b} * ${weich}))`;
+    [...s.children].forEach((z, n) => { const h = (u + (o - u) * (n + 1) / stufen) / k, X = LICHT[0] * h * c, Y = LICHT[1] * h * c; z.style.transform = `translate(${(X * Math.cos(r) - Y * Math.sin(r)) * 100}%, ${(X * Math.sin(r) + Y * Math.cos(r)) * 100 * 12.2 / 8}%)`; }); };
+  return e; }
+
+/* Motiv 1: leere Mulde, der Rest schwebt davor, sein Schatten liegt schon drin. */
+{ const m = document.querySelector('.m1'), s = teil(m, 'rot'), r = teil(m, 'restGruen', 2);
+  const lage = () => { const a = m.clientWidth / m.clientHeight, quer = a > 1.5, hoch = a < .6;
+    const b = quer ? '56cqw' : a > .95 ? '100cqw' : '124cqw', x = quer ? 79 : 56, y = quer ? '50cqh' : a > .95 ? '72cqh' : hoch ? '59cqh' : '70cqh';
+    s.setze({ x: x + 'cqw', y, b, d: -11, o: 2.8 }); r.setze({ x: `calc(${x}cqw - ${b} * .315)`, y: `calc(${y} + ${b} * .19)`, b, d: -38, k: 1.04, u: 7.2, o: 7.4, weich: .006, dunkel: .40 }); };
+  new ResizeObserver(lage).observe(m); lage(); }
+
+/* Film: bild(t) zeichnet jede Zeit zwischen 0 und 8 s ohne Gedächtnis. */
+const PLAN = { mutter: 0, waschen: 1.5, tochter: 2.9, enkelin: 4.0, vier: 5.1, tauchen: 7.1, ende: 8 };
+const klemm = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), aus3 = t => 1 - (1 - t) ** 3, mix = (a, b, t) => a + (b - a) * t;
+{ const F = document.querySelector('.film'), neu = (farbe, titel, schrift, s) => { const d = document.createElement('div'); d.style.background = farbe; if (titel) { const h = document.createElement('h3'); h.innerHTML = titel; h.style.color = schrift; if (s) h.style.setProperty('--s', s); d.append(h); d.titel = h; } F.append(d); return d; };
+  const MITTE = '58cqh';
+  /* Einzug: Rest fällt aus der Kamera in die Mulde. kerne = was schon in ihm steckt. */
+  function einzug(grund, titel, schrift, riegel, rest, kerne, dreh, b) { const d = neu(grund, titel, schrift), s = teil(d, riegel), r = teil(d, rest, 2), k = kerne.map(([n, g]) => { const e = teil(d, n, 1); e.g = g; return e; }), deck = document.createElement('div');
+    if (rest === 'restGruen') { deck.style.cssText = 'position:absolute;inset:0;background:var(--gruen)'; d.append(deck); }
+    d.mal = (t, nah, dauer) => { const f = klemm(t, 0, dauer), h = 1 - f * f * (1.6 - .6 * f), auf = t - dauer, stoss = auf > 0 ? Math.exp(-auf * 13) * Math.cos(auf * 42) : 0, k1 = mix(1, nah, h ** 1.6), hoehe = 26 * h, bb = `${b * (1 - .022 * stoss)}cqw`, fahrt = 1 + .035 * t;
+      const x = 50 + stoss * .5, dd = dreh + stoss * 1.1; s.setze({ x: x + 'cqw', y: MITTE, b: bb, k: fahrt, d: dd, o: 2.8 });
+      const rx = mix(x, 50, h) - 11 * h * (1 - h) * 4, lage = { x: rx + 'cqw', y: `calc(${MITTE} + ${(-10 * h + 14 * h * (1 - h) * 4).toFixed(3)}cqh)`, b: bb, d: dd - 46 * h };
+      r.setze({ ...lage, k: k1 * fahrt, u: hoehe + .1, o: hoehe + .3, dunkel: mix(.42, .12, h), weich: .003 + .03 * h }); k.forEach(e => e.setze({ ...lage, k: k1 * fahrt * e.g, u: 0, o: .1, dunkel: .25 }));
+      if (rest === 'restGruen') { deck.style.opacity = 1 - klemm(t, .02, .2); }
+      d.titel.style.color = k1 > 3 ? grund : schrift; };                // solange das Teil hinter dem Titel ist, trägt er die Farbe des Grunds
+    return d; }
+  const A = einzug('var(--rosa)', 'Mutter<br>zieht ein.', 'var(--gruen)', 'rot', 'restGruen', [], -9, 118);
+  const B = neu('var(--rosa)', '<span>waschen</span><br><span>waschen</span><br><span>waschen</span><br><span>waschen</span>', 'var(--rot)', 20.4); { const st = ['rot', 'rot1', 'rot2', 'rot3', 'restRot'].map((n, i) => [teil(B, n), teil(B, 'restGruen', 1), [1, .9, .74, .56, .42][i], [2.8, 2.4, 1.9, 1.4, .8][i]]), w = [...B.titel.querySelectorAll('span')];
+    B.mal = t => { const n = Math.min(4, t / .27 | 0), r = t - n * .27; w.forEach((e, i) => e.style.opacity = i < n ? 1 : 0); st.forEach(([s, g, k, o], i) => { s.style.display = g.style.display = i === n ? '' : 'none'; if (i !== n) return; const hub = 1 + .045 * Math.exp(-r * 16), l = { x: 50 + [0, 3, -2, 3, 0][i] + 'cqw', y: `${[58, 62, 67, 72, 77][i]}cqh`, b: '142cqw', d: [-9, 7, -14, 9, -6][i] + r * 5 }; s.setze({ ...l, k: hub, o }); g.setze({ ...l, k: hub * k, u: 0, o: .12, dunkel: .3 }); }); }; }
+  const C = einzug('var(--gelb)', 'Tochter<br>zieht ein.', 'var(--rot)', 'flieder', 'restRot', [['restGruen', .42]], 8, 118);
+  const D = einzug('var(--rot)', 'Enkelin<br>zieht ein.', 'var(--flieder)', 'gelb', 'restFlieder', [['restRot', .67], ['restGruen', .36]], -7, 118);
+  const E = neu('#006326', 'Vier<br>Generationen<br>in einem Stück.', 'var(--gelb)', 12.4); { const buehne = document.createElement('div'), im = new Image(), fuss = document.createElement('div'), kern = document.createElement('div');
+    buehne.style.cssText = 'position:absolute;inset:0;transform-origin:0 0'; im.src = 'medien/werbung-generationen.jpg'; im.style.cssText = 'position:absolute;width:126cqw;left:-13cqw;bottom:0;mask-image:linear-gradient(#0000,#000 14%)';
+    fuss.className = 'fuss'; fuss.style.cssText = 'color:var(--gelb);top:36.5cqh'; fuss.innerHTML = '<b>Erbstück</b><span>Seife mit Mulde für den Rest der alten</span>'; kern.style.cssText = 'position:absolute;inset:0;background:var(--gruen);opacity:0';
+    const t2 = A.titel.cloneNode(true); t2.style.color = 'var(--rosa)'; buehne.append(im, E.titel, fuss); E.append(buehne, kern, t2);
+    const KERN = window.KERN = [53.2, 83.1];                       // Mitte des grünen Kerns im Bild: % der Breite, % der Höhe des Films
+    E.mal = (t, dauer) => { const auf = aus3(klemm(t, 0, .7)), z = klemm(t, PLAN.tauchen - PLAN.vier, dauer), k = mix(1.12, 1, auf) * Math.exp(z ** 1.7 * Math.log(22)), W = F.clientWidth, H = F.clientHeight, kx = KERN[0] / 100 * W, ky = KERN[1] / 100 * H, zx = mix(kx, W / 2, z), zy = Math.max(mix(ky, H / 2, z), H - k * (H - ky));   // Bildunterkante bleibt unter dem Rand
+      buehne.style.transform = `translate(${zx}px,${zy}px) scale(${k}) translate(${-kx}px,${-ky}px)`; kern.style.opacity = klemm(k, 9, 16);
+      t2.style.opacity = klemm(k, 5, 9); t2.style.transformOrigin = `${W * .43}px ${H * .35}px`; t2.style.transform = `translateY(${(1 - k / 22) * H * .1}px) scale(${k / 22})`; }; }
+  const teile = [[A, 'mutter', 'waschen'], [B, 'waschen', 'tochter'], [C, 'tochter', 'enkelin'], [D, 'enkelin', 'vier'], [E, 'vier', 'ende']];
+  function bild(t) { t = ((t % 8) + 8) % 8; for (const [d, von, bis] of teile) { const an = t >= PLAN[von] - 1e-6 && t < PLAN[bis] - 1e-6; d.style.visibility = an ? 'visible' : 'hidden'; if (an) d.mal(t - PLAN[von], d === E ? PLAN.ende - PLAN.vier : 11, .52); } }
+  window.bild = bild; const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, t0 = performance.now();
+  (function lauf() { if (F.clientWidth) bild(ruhig ? 6.4 : (performance.now() - t0) / 1000); if (!ruhig) requestAnimationFrame(lauf); })(); }
+</script>
+</body></html>

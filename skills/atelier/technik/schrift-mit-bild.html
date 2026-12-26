@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+Bilder als Wörter in der Überschrift, dazu Schrift als Fenster auf ein bewegtes Meer · erfundene Nachtzuglinie «Linie Süd»
+
+Wofür: Orte, Reisen, Küche, Mode: ein Satz, dessen Dinge man zeigen statt nennen kann. Zweiter Teil: ein kurzes, schweres Wort (3–6 Zeichen).
+Wirkt, weil: die Bilder grammatisch mitlesen. Beim Berühren öffnet sich das Fenster, die Nachbarwörter weichen aus,
+  die Landschaft zieht vorbei wie im Zug. Im zweiten Teil bewegt der Zeiger das Wasser und verbiegt dabei die Buchstabenkanten.
+Nicht nehmen, wenn: die Bilder nur Zierde sind, der Satz ohne sie nicht verständlich ist oder mehr als etwa 14 Wörter hat.
+Stellschrauben:
+  --zu / --auf   Fensterbreite zu 1.2–1.8em, offen 2.8–4.4em
+  .75s, Kurve    Öffnen .6–.9 s; Schliessen etwas langsamer als Öffnen wirkt ruhiger
+  WELLE          Verbiegung der Kanten durch den Zeiger .008–.03
+  SEEGANG        Bewegung im Foto .003–.012 (mehr sieht nach Gummi aus)
+Stolperfallen:
+  · width animieren bricht Zeilen um und ruckelt. Hier liegt das grosse Bild fertig da; nur clip-path und transform bewegen sich.
+  · Ausweichen braucht die Zeilenzugehörigkeit: nach Schriftladen und Breitenwechsel einmal messen, nicht beim Zeigen.
+  · Trefferfläche: geschlossen klein, offen so gross wie das Bild (::after). Sonst rutscht das Bild beim Öffnen unter dem Zeiger weg und flackert.
+  · Bildhöhe .8em mit vertical-align −.1em: sonst drückt das Bild die Zeile auseinander.
+  · Schrifttextur in Gerätepixeln zeichnen und erst nach document.fonts.load, sonst unscharf oder in Ersatzschrift.
+Handy / weniger Bewegung: Bilder, die allein auf einer Zeile landen, dort breiter machen (.breitbild). Antippen öffnet und schliesst, nichts ist nur mit Zeiger erreichbar. Bei reduce steht der Shader still, Fenster öffnen ohne Fahrt.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linie Süd – Nachtzug ans Meer</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@500;700&display=swap">
+<style>
+@property --halb{syntax:'<length>';inherits:true;initial-value:0px}
+:root{--himmel:#bfe0f2;--wein:#5b0f2c;--zitrone:#ffe08a;--kurve:cubic-bezier(.22,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--himmel);color:var(--wein);font:500 clamp(1.02rem,1.25vw,1.25rem)/1.45 Figtree,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
+.kopf{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(16px,2.2vw,32px) clamp(16px,3vw,44px) 0;font-weight:700}
+.kopf b{font:400 1.45em/1 Caprasimo,serif}
+.satz{min-height:calc(100svh - 70px);display:grid;align-content:center;padding:28px clamp(16px,3vw,44px) 40px;overflow:clip}
+h1{font:400 clamp(2.9rem,min(9.1vw,13svh),11rem)/1.12 Caprasimo,Georgia,serif;letter-spacing:-.025em;text-align:center}
+h1 .t{display:inline-block;transition:transform .75s var(--kurve);transform:translateX(calc(var(--x,0)*1px)) scale(var(--s,1))}
+/* Fenster: Knopf in Schliessbreite, darin das grosse Bild, von clip-path verdeckt */
+.fenster{--zu:1.5em;--auf:3.7em;--halb:calc(var(--auf)*.53);position:relative;display:inline-block;width:var(--zu);height:.8em;vertical-align:-.1em;margin:0 .05em;padding:0;border:0;background:none;font:inherit;cursor:pointer;transition:transform .75s var(--kurve);transform:translateX(calc(var(--x,0)*1px)) scale(var(--s,1));-webkit-tap-highlight-color:transparent}
+.fenster .glas{position:absolute;top:0;left:50%;width:var(--auf);height:100%;margin-left:calc(var(--auf)/-2);pointer-events:none;
+  clip-path:inset(0 calc((var(--auf) - var(--zu))/2) round .24em);transition:clip-path .75s var(--kurve),transform .75s var(--kurve)}
+.fenster .glas img{position:absolute;top:-14%;left:-12%;width:124%;height:128%;object-fit:cover;transform:translateX(5%) scale(.9);transition:transform 1.5s var(--kurve)}
+.fenster.offen{z-index:3}.fenster.offen::after{content:"";position:absolute;inset:-14% calc((var(--zu) - var(--auf))*.54)}
+.fenster.offen .glas{clip-path:inset(-13% 0 round .3em);transform:scale(1.06)}
+.fenster.offen .glas img{transform:translateX(-5%) scale(1)}
+.fenster:focus-visible{outline:4px solid var(--wein);outline-offset:6px;border-radius:.24em}
+.fenster .schild{position:absolute;left:calc(50% - var(--halb) + 14px);bottom:0;transform:translateY(8px);white-space:nowrap;font:700 clamp(14px,.125em,19px)/1 Figtree,sans-serif;letter-spacing:0;background:var(--zitrone);color:var(--wein);padding:.55em .8em .6em;border-radius:.4em;opacity:0;pointer-events:none;transition:opacity .25s,transform .5s var(--kurve)}
+.fenster.offen .schild{opacity:1;transform:none;transition-delay:.2s}
+.unter{display:flex;justify-content:center;gap:12px 34px;flex-wrap:wrap;margin-top:clamp(26px,4.6vh,54px);text-align:center;align-items:center}
+.knopf{display:inline-block;background:var(--wein);color:#fff;font-weight:700;text-decoration:none;padding:.85em 1.4em .9em;border-radius:.7em;transition:background .25s}.knopf:hover{background:#7d1a40}
+
+/* Schrift als Fenster */
+.meer{position:relative;background:var(--zitrone);overflow:clip}
+.meer .wasser{position:relative;height:min(100svh,43vw);min-height:420px}
+.meer h2{position:absolute;inset:0;display:grid;place-items:center;font:400 34vw/1 Caprasimo,Georgia,serif;letter-spacing:-.03em;color:transparent;background:url(medien/schrift-meer.jpg) 50% 60%/cover;-webkit-background-clip:text;background-clip:text}
+.meer.gl h2{background:none}
+.meer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.meer .fahrplan{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:0 clamp(16px,3vw,44px) clamp(48px,7vw,110px);align-items:start}
+.meer .fahrplan p:first-child{grid-column:1/7;font:400 clamp(1.5rem,2.9vw,2.9rem)/1.14 Caprasimo,serif;letter-spacing:-.01em}
+.meer table{grid-column:8/13;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.meer td{padding:.62em 0;border-top:2px solid var(--wein)}.meer td:first-child{font-weight:700;width:5em}
+@media(max-width:700px){.breit{display:none}h1{text-wrap:balance;font-size:14.6vw;line-height:1.16}.fenster{--zu:1.35em;--auf:2.5em}.fenster.breitbild{--zu:3.6em;--auf:5.7em}
+ .meer .wasser{height:76svh}.meer .fahrplan p:first-child,.meer table{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){h1 *{transition-duration:.01s!important}}
+</style></head><body>
+
+<header class="kopf"><b>Linie Süd</b><a href="#meer">Fahrplan</a></header>
+<main>
+<section class="satz">
+  <h1 id="satz">Abends in
+    <button class="fenster breitbild" aria-expanded="false" aria-label="Bild öffnen: die Stadt bei Nacht"><span class="glas"><img src="medien/schrift-stadt.jpg" alt=""></span><span class="schild">Zürich, 20.41</span></button><br class="breit">
+    einsteigen, durch<br class="breit">
+    <button class="fenster" aria-expanded="false" aria-label="Bild öffnen: Tal in den Alpen"><span class="glas"><img src="medien/schrift-tal.jpg" alt=""></span><span class="schild">Lauterbrunnen, 23.05</span></button>
+    und über
+    <button class="fenster" aria-expanded="false" aria-label="Bild öffnen: Viadukt"><span class="glas"><img src="medien/schrift-viadukt.jpg" alt=""></span><span class="schild">Viadukt, 02.30</span></button><br class="breit">
+    träumen, am
+    <button class="fenster breitbild" aria-expanded="false" aria-label="Bild öffnen: Küste von oben"><span class="glas"><img src="medien/schrift-kueste.jpg" alt=""></span><span class="schild">Küste, 07.12</span></button><br class="breit">
+    aufwachen.</h1>
+  <div class="unter"><a class="knopf" href="#meer">Bett reservieren</a><span>Ab 89 Franken, Frühstück im Abteil</span></div>
+</section>
+
+<section class="meer" id="meer">
+  <div class="wasser"><h2>Meer</h2><canvas aria-hidden="true"></canvas></div>
+  <div class="fahrplan"><p>Der letzte Halt liegt 40 Schritte vom Wasser. Badezeug ins Handgepäck.</p>
+  <table><tr><td>20.41</td><td>Zürich, Gleis 9</td></tr><tr><td>23.05</td><td>Lauterbrunnen</td></tr><tr><td>07.12</td><td>Küste</td></tr></table></div>
+</section>
+</main>
+
+<script>
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, zeiger = matchMedia('(hover:hover)').matches;
+
+/* ---- 1. Fenster im Satz ---- */
+(() => {
+  const h = document.getElementById('satz'), fenster = [...h.querySelectorAll('.fenster')];
+  // jedes Wort in ein eigenes Kästchen, damit es per transform ausweichen kann (Leerzeichen bleiben Text, also bricht der Satz normal um)
+  [...h.childNodes].filter(n => n.nodeType === 3).forEach(n => { const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) return f.append(' '); const s = document.createElement('span'); s.className = 't'; s.textContent = w; f.append(s); }); n.replaceWith(f); });
+  const teile = [...h.children]; let zeilen = new Map(), offen = null;
+  function messe() { const alt = teile.map(e => e.style.getPropertyValue('--x')); teile.forEach(e => { e.style.transition = 'none'; e.style.setProperty('--x', 0); e.style.setProperty('--s', 1); });
+    const p = teile.map(e => { const b = e.getBoundingClientRect(); return { e, l: b.left, r: b.right, m: b.top + b.height / 2 }; }), g = []; const em = parseFloat(getComputedStyle(h).fontSize);
+    p.forEach(t => { const z = g.at(-1); z && Math.abs(z[0].m - t.m) < em * .5 ? z.push(t) : g.push([t]); });
+    zeilen = new Map(); g.forEach(z => z.forEach(t => zeilen.set(t.e, { z, t })));
+    teile.forEach((e, i) => { e.style.setProperty('--x', alt[i] || 0); e.offsetWidth; e.style.transition = ''; }); }
+  function schiebe(f) { teile.forEach(e => { e.style.setProperty('--x', 0); e.style.setProperty('--s', 1); }); if (!f) return;
+    const { z, t } = zeilen.get(f), W = document.documentElement.clientWidth, rand = W * .012;
+    const mehr = (f.querySelector('.glas').offsetWidth * 1.06 - f.offsetWidth) / 2;
+    // Zeile neu setzen: Nachbarn um «mehr» nach aussen; reicht der Schirm nicht, rückt die Zeile, und wenn auch das nicht reicht, wird sie als Ganzes kleiner
+    const L = z[0].l - mehr, R = z.at(-1).r + mehr, frei = W - 2 * rand, s = Math.min(1, frei / (R - L)), M = (L + R) / 2;
+    const mitte = s < 1 ? W / 2 : M + Math.max(0, rand - L) - Math.max(0, R - W + rand);
+    z.forEach(a => { const c = (a.l + a.r) / 2, weg = a === t ? 0 : a.l < t.l ? -mehr : mehr; a.e.style.setProperty('--x', mitte + (c + weg - M) * s - c); a.e.style.setProperty('--s', s); }); }
+  function zeige(f) { if (offen === f) return; offen?.classList.remove('offen'); offen?.setAttribute('aria-expanded', 'false'); offen = f; f?.classList.add('offen'); f?.setAttribute('aria-expanded', 'true'); schiebe(f); }
+  let warte; fenster.forEach(f => {
+    if (zeiger) { f.addEventListener('pointerenter', () => { clearTimeout(warte); warte = setTimeout(() => zeige(f), 40); }); f.addEventListener('pointerleave', () => { clearTimeout(warte); warte = setTimeout(() => zeige(null), 120); }); }
+    f.addEventListener('focus', () => f.matches(':focus-visible') && zeige(f)); f.addEventListener('blur', () => zeige(null));
+    f.addEventListener('click', () => { hatBeruehrt = true; zeige(!zeiger && offen === f ? null : f); }); });
+  let hatBeruehrt = false; h.addEventListener('pointerenter', () => hatBeruehrt = true, { once: true });
+  document.fonts.load('400 60px Caprasimo', 'Abends').then(() => { messe();
+    // einmal vormachen, dass man die Bilder öffnen kann: das zweite Fenster geht auf und wieder zu, sofern niemand schneller war
+    if (!ruhig) { setTimeout(() => !hatBeruehrt && zeige(fenster[1]), 1100); setTimeout(() => !hatBeruehrt && offen === fenster[1] && zeige(null), 3300); } });
+  let b = innerWidth; addEventListener('resize', () => { if (innerWidth !== b) { b = innerWidth; zeige(null); messe(); } });
+})();
+
+/* ---- 2. Schrift als Fenster auf bewegtes Wasser (WebGL ohne Bibliothek) ---- */
+(() => {
+  const WELLE = .017, SEEGANG = .0075, TROPFEN = 10;
+  const ab = document.querySelector('.meer'), cv = ab.querySelector('canvas'), h2 = ab.querySelector('h2'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return;
+  const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}';
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D foto,schrift;uniform vec2 g;uniform float t,bv,auf;uniform vec4 w[${TROPFEN}];
+  float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  void main(){float a=g.x/g.y;vec2 q=vec2(v.x*a,v.y),d=vec2(0);float glanz=0.;
+    for(int i=0;i<${TROPFEN};i++){vec4 k=w[i];float alt=t-k.z;if(k.w<=0.||alt>3.2)continue;vec2 r=q-vec2(k.x*a,k.y);float l=length(r)+1e-4,front=alt*.42,b=(l-front)*17.;
+      float s=sin(b*1.7)*exp(-b*b*.16)*exp(-alt*1.5)*k.w*smoothstep(0.,.12,alt);d+=r/l*s;glanz+=s;}
+    vec2 dv=d*${WELLE};dv.x/=a;                                  // Zeigerwellen verschieben Schrift UND Foto
+    dv.x+=sin(v.y*26.+t*1.1)*.0011;                              // die Kanten atmen ein wenig
+    float m=texture2D(schrift,v+dv).a;
+    vec2 u=v-.5;if(a>bv)u.y*=bv/a;else u.x*=a/bv;u=u*(.93-.05*auf)+vec2(.5,.47+.03*auf);   // Foto füllend, fährt beim Hereinscrollen
+    float tief=clamp((.5-u.y)/.5,0.,1.),nah=mix(46.,7.,sqrt(tief));                          // unter dem Horizont: hinten feine, vorn grobe Wellen
+    vec2 s=vec2(n(vec2(u.x*nah,u.y*nah*3.2+t*.62)),n(vec2(u.x*nah+9.,u.y*nah*2.6-t*.5)))-.5;
+    u+=s*${SEEGANG.toFixed(4)}*vec2(1.,1.9)*smoothstep(0.,.12,tief)*(.6+tief*2.6);u.x+=(1.-smoothstep(0.,.1,tief))*t*.0006;
+    vec3 c=texture2D(foto,u+dv*2.2).rgb;c=pow(c,vec3(.86))*1.1;
+    float f=smoothstep(.62,.95,n(vec2(u.x*nah*7.,u.y*nah*22.+t*1.9)))*smoothstep(.03,.2,tief)*smoothstep(.34,.02,abs(u.x-.49));c+=vec3(1.,.72,.62)*f*.42;   // Glitzern auf der Sonnenbahn
+    c+=glanz*.12;gl_FragColor=vec4(c*m,m);}`;
+  const sh = (a, q) => { const s = gl.createShader(a); gl.shaderSource(s, q); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
+  const U = k => gl.getUniformLocation(P, k), uT = U('t'), uG = U('g'), uW = U('w[0]'), uA = U('auf'); gl.uniform1i(U('foto'), 0); gl.uniform1i(U('schrift'), 1);
+  const tex = (e, quelle) => { gl.activeTexture(gl.TEXTURE0 + e); if (!tex[e]) { tex[e] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[e]); for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x); }
+    gl.bindTexture(gl.TEXTURE_2D, tex[e]); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, quelle); };
+  function schrift() { const r = Math.min(devicePixelRatio || 1, 2), B = cv.clientWidth, H = cv.clientHeight; cv.width = B * r; cv.height = H * r; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uG, cv.width, cv.height);
+    const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'), eng = B < 700, zeilen = eng ? ['Me', 'er'] : ['Meer']; x.font = '400 100px Caprasimo';
+    if ('letterSpacing' in x) x.letterSpacing = '-2px';
+    const k = zeilen.map(z => { const m = x.measureText(z); return { z, l: m.actualBoundingBoxLeft, b: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h: m.actualBoundingBoxAscent }; });
+    const rand = c.width * .03, F = k.map(q => (c.width - 2 * rand) / q.b), hoehe = k.reduce((a, q, i) => a + q.h * F[i], 0) + (k.length - 1) * c.width * .05, s = Math.min(1, c.height * .9 / hoehe); let y = (c.height - hoehe * s) / 2;
+    k.forEach((q, i) => { const f = F[i] * s; y += q.h * f; x.font = `400 ${100 * f}px Caprasimo`; if ('letterSpacing' in x) x.letterSpacing = -2 * f + 'px'; x.fillText(q.z, (c.width - q.b * f) / 2 + q.l * f, y); y += c.width * .05; });
+    tex(1, c); }
+  const W = new Float32Array(TROPFEN * 4); let nr = 0, sichtbar = false, lauf = 0, t = 0, letzt = 0, px = 0, py = 0;
+  const tropfe = (x, y, s) => { W.set([x, y, t, s], nr * 4); nr = (nr + 1) % TROPFEN; };
+  cv.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = 1 - (e.clientY - b.top) / b.height, w = Math.hypot(x - px, y - py); if (w > .045) { tropfe(x, y, Math.min(1.5, .55 + w * 5)); px = x; py = y; } });
+  cv.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(); tropfe((e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height, 2.2); });
+  let auf = 0; const scrolle = () => { const b = ab.getBoundingClientRect(); auf = Math.max(0, Math.min(1, 1 - b.top / innerHeight)); }; addEventListener('scroll', scrolle, { passive: true });
+  function bild(z) { const dt = Math.min(.05, (z - letzt) / 1000); letzt = z; if (!ruhig) t += dt; gl.uniform1f(uT, t + 10); const V = W.slice(); for (let i = 2; i < V.length; i += 4) V[i] += 10; gl.uniform4fv(uW, V); gl.uniform1f(uA, auf); gl.drawArrays(gl.TRIANGLES, 0, 3); lauf = sichtbar && !ruhig ? requestAnimationFrame(bild) : 0; }
+  const foto = new Image(); foto.src = 'medien/schrift-meer.jpg';
+  Promise.all([foto.decode(), document.fonts.load('400 100px Caprasimo', 'Meer')]).then(() => { tex(0, foto); gl.uniform1f(U('bv'), foto.width / foto.height); schrift(); ab.classList.add('gl'); scrolle(); bild(performance.now());
+    new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar && !lauf) { letzt = performance.now(); lauf = requestAnimationFrame(bild); if (!ruhig) setTimeout(() => tropfe(.27, .5, 1.8), 700); } }).observe(cv);
+    let b = innerWidth; addEventListener('resize', () => { if (innerWidth !== b) { b = innerWidth; schrift(); if (!lauf) bild(performance.now()); } }); }).catch(() => {});      // Fehler: das Foto in der Schrift (CSS) bleibt stehen
+})();
+</script>
+<!-- Fotos (Unsplash): Zac Ong, Willian Justen de Vasconcellos, Jack Anstey, Carles Rabada, Joseph Barrientos -->
+</body></html>

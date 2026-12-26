@@ -1,0 +1,1 @@
+Ich brauche eine Seite für unser Open Air, Infos in event/. Soll richtig knallen und Tickets verkaufen. Speichern in ausgabe/ (index.html), direkt im Browser zu öffnen.

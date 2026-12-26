@@ -1,0 +1,217 @@
+<!doctype html>
+<!--
+Vier Auftritte für Überschriften · Spielplan des erfundenen «Theater am Güterplatz»
+
+Wofür: der eine Moment, in dem ein Titel erscheint. Ein Auftritt je Seite, passend zum Inhalt, nicht alle vier.
+Wirkt, weil: jeder Auftritt die Bedeutung des Titels spielt (Dächer steigen auf, Größenwahn schwillt an, Nebel gibt frei, Stühle poltern)
+  und sich Bild, Titel und Nebentext überlappen, statt nacheinander zu starten.
+Nicht nehmen, wenn: der Titel sofort gelesen werden muss (Formular, Kasse, Hilfe) oder mehr als rund 12 Wörter hat.
+Stellschrauben:
+  1 Maske     Dauer 1.1–1.4 s, Versatz .08–.14 s je Zeile, Drehung 2–6°, Kurve .16,1,.3,1
+  2 Achsen    g = 0…1 je Buchstabe, daraus wdth und wght. Dauer .9–1.3 s, Versatz .05–.08 s
+  3 Tiefe     z −500…700 px, Unschärfe 12–26 px, Dauer 1.8–2.6 s; das wichtigste Wort zuletzt
+  4 Fall      Fallzeit .42–.6 s mit power2.in, Stauchung .62–.8, Nachbarn hüpfen 4–14 % ihrer Höhe
+Stolperfallen:
+  · mask:"lines" schneidet Ü/Ä oben und g/ß unten ab: Maske mit padding vergrössern, mit negativem margin ausgleichen (.zeile-mask).
+  · Vor dem Laden der Schrift geteilt = falsche Umbrüche. autoSplit + onSplit teilt nach Schrift und Breitenwechsel neu.
+  · Bei Buchstabenteilung verschwindet das Kerning: vorher font-kerning:none setzen, sonst springt der Titel beim Teilen.
+  · Achsen animieren löst Layout aus: nur kurze Wörter, Kasten mit fester Höhe und contain:layout paint.
+  · Unschärfe höchstens auf etwa 6 Elementen zugleich, danach filter ganz entfernen.
+  · Titel nie nur per JS sichtbar machen: hier zeigt ihn eine CSS-Animation nach 2,5 s in jedem Fall.
+Handy / weniger Bewegung: gleiche Abläufe, Grössen in vw. Bei prefers-reduced-motion steht alles sofort im Endzustand.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theater am Güterplatz – Spielplan</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Roboto+Flex:wdth,wght@25..151,100..1000&family=Playfair:ital,opsz,wght@1,5..1200,300..900&family=Bagel+Fat+One&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#15100f;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.szene{position:relative;min-height:100svh;overflow:clip;cursor:pointer;display:grid}
+.titel{font-weight:400;text-wrap:balance}
+.nochmal{position:absolute;z-index:5;right:clamp(16px,3vw,44px);top:clamp(16px,3vw,40px);font:500 15px/1 'Roboto Flex',sans-serif;color:inherit;background:none;border:0;border-bottom:1.5px solid;padding:12px 0 7px;cursor:pointer}
+.nochmal:focus-visible{outline:3px solid;outline-offset:6px}
+/* Titel bis zum Start verdeckt, spätestens nach 2,5 s in jedem Fall sichtbar */
+.js .titel{visibility:hidden;animation:zeig 0s 2.5s forwards}.js .titel.da{visibility:visible;animation:none}
+@keyframes zeig{to{visibility:visible}}
+
+/* 1 · Zeilen aus der Maske */
+.dach{color:#fff3e2;align-items:end;padding:clamp(20px,3vw,44px)}
+.dach .bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;will-change:transform}
+.dach::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2a0f1c55,#0000 32%,#1b0a14aa 78%,#14070fdd)}
+.dach .innen{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:end}
+.dach .titel{font:400 clamp(3.9rem,13.2vw,15rem)/.9 Gloock,Georgia,serif;letter-spacing:-.022em}
+.zeile-mask{padding:.2em .06em .17em 0;margin:-.2em -.06em -.17em 0}      /* Platz für Ü oben und g unten */
+.zeile{transform-origin:0 100%;will-change:transform}
+.dach .neben{font:400 clamp(1.02rem,1.35vw,1.3rem)/1.4 Gloock,Georgia,serif;max-width:17em;padding-bottom:.9em}
+
+/* 2 · Gewicht und Breite */
+.wahn{background:#ffd60a;color:#170f00;align-content:center;padding:64px 0 clamp(18px,2vw,28px)}
+.wahn .titel{font-family:'Roboto Flex',sans-serif;font-kerning:none;line-height:1}
+.wahn .reihe{display:block;white-space:nowrap;contain:layout paint;width:100%;overflow:clip;font-size:calc(var(--f,24)*1vw);height:.99em;line-height:.93em;font-variation-settings:"wdth" 100,"wght" 700}
+.wahn .reihe+.reihe{margin-top:-.17em}
+.wahn .reihe span{display:inline-block}
+.wahn .neben{display:flex;justify-content:space-between;gap:24px;font:500 clamp(1rem,1.3vw,1.25rem)/1.4 'Roboto Flex',sans-serif;padding:12px clamp(16px,3vw,44px) 0}
+.wahn .neben p{max-width:32em}
+
+/* 3 · Tiefe und Unschärfe */
+.nebel{color:#15191c;background:#eceded}
+.nebel .bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.nebel .bank{position:absolute;left:-30%;width:160%;height:62%;top:22%;background:radial-gradient(50% 50% at 30% 50%,#f4f5f5 0,#f4f5f500 100%),radial-gradient(42% 46% at 74% 60%,#f4f5f5e6 0,#f4f5f500 100%);will-change:transform,opacity}
+.nebel .titel{position:relative;font:italic 300 clamp(3.7rem,12.6vw,14.5rem)/.94 Playfair,Georgia,serif;font-variation-settings:"opsz" 130;letter-spacing:-.035em;padding:13svh 4vw 0;perspective:900px;perspective-origin:50% 60%}
+.nebel .titel span{display:block}.nebel .titel .r{text-align:right}.nebel .titel .m{padding-left:27vw}
+.nebel .titel .wort{display:inline-block;will-change:transform,filter,opacity}
+.nebel .neben{position:absolute;left:4vw;bottom:clamp(24px,5vh,56px);color:#fff;font:italic 400 clamp(1.1rem,1.5vw,1.45rem)/1.4 Playfair,Georgia,serif;max-width:22em}
+
+/* 4 · Fallen und einschnappen */
+.stuhl{background:#a9e5c6;color:#0d3b2c;align-content:end}
+.stuhl .titel{font:400 clamp(6rem,min(23.5vw,38svh),30rem)/.84 'Bagel Fat One',sans-serif;font-kerning:none;letter-spacing:-.03em;color:#ff4a26;text-align:center;padding:84px 2vw 0}
+.stuhl .titel .w{display:inline-block;white-space:nowrap}
+.stuhl .ch{display:inline-block;position:relative;transform-origin:50% 88%;will-change:transform}
+.stuhl .ch .pkt{position:absolute;left:0;top:0;transform-origin:50% 30%;will-change:transform}
+.stuhl .reihe{display:flex;justify-content:space-between;align-items:flex-end;padding:0 3vw;margin-top:clamp(4px,1vw,18px)}
+.stuhl .reihe svg{width:6.1%;overflow:visible;fill:none;stroke:#0d3b2c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 100%}
+.stuhl .boden{background:#0d3b2c;color:#d9f7e7;padding:22px clamp(16px,3vw,44px) 26px;display:flex;justify-content:space-between;gap:24px;font:500 clamp(1rem,1.3vw,1.25rem)/1.4 'Roboto Flex',sans-serif}
+@media(max-width:700px){
+ .dach .innen{grid-template-columns:1fr}.dach .titel{font-size:17.6vw}.dach .neben{padding:0}
+ .nebel .titel{font-size:19.5vw;padding-top:18svh}.nebel .titel .m{padding-left:0}
+ .stuhl .titel{font-size:33vw}.stuhl .titel .w{display:block}
+ .stuhl .reihe svg{width:13%}.stuhl .reihe svg:nth-child(n+7){display:none}
+ .wahn .neben,.stuhl .boden{flex-direction:column;gap:8px}}
+</style></head><body>
+
+<section class="szene dach" data-szene="dach">
+  <img class="bild" src="medien/schrift-dach.jpg" alt="Rote Ziegeldächer einer Altstadt bei Sonnenuntergang" fetchpriority="high">
+  <button class="nochmal">Nochmal</button>
+  <div class="innen"><h1 class="titel">Über den Dächern von Görlitz</h1>
+  <p class="neben">Ein Abend für zwei Dachdeckerinnen und einen, der nicht hinunter will. Ab 17. Jänner im grossen Saal.</p></div>
+</section>
+
+<section class="szene wahn" data-szene="wahn">
+  <button class="nochmal">Nochmal</button>
+  <h2 class="titel" aria-label="Größenwahn"><span class="reihe" aria-hidden="true">Größen</span><span class="reihe" aria-hidden="true">wahn</span></h2>
+  <div class="neben"><p>Ein Bürgermeister bestellt einen Turm. Dann einen höheren.</p><p>Komödie, 95 Minuten ohne Pause</p></div>
+</section>
+
+<section class="szene nebel" data-szene="nebel">
+  <img class="bild" src="medien/schrift-nebel.jpg" alt="Dunkles Wasser, das im Nebel verschwindet" loading="lazy">
+  <div class="bank"></div>
+  <button class="nochmal">Nochmal</button>
+  <h2 class="titel"><span>Nebel</span> <span class="m">über dem</span> <span class="r">Fährhaus</span></h2>
+  <p class="neben">Hörstück für drei Stimmen und ein Nebelhorn. Gespielt wird am Wasser, bitte warm anziehen.</p>
+</section>
+
+<section class="szene stuhl" data-szene="stuhl">
+  <button class="nochmal">Nochmal</button>
+  <h2 class="titel" aria-label="Zwölf Stühle"><span class="w" aria-hidden="true">Zwölf</span> <span class="w" aria-hidden="true">Stühle</span></h2>
+  <div class="reihe" aria-hidden="true"></div>
+  <div class="boden"><p>Familienstück ab 6 Jahren</p><p>Einer der zwölf ist frei. Wer zuerst sitzt, spielt mit.</p></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script>
+gsap.registerPlugin(SplitText, CustomEase);
+CustomEase.create('steig', '.16,1,.3,1'); CustomEase.create('schwer', '.62,.02,.1,1');
+const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const auftritt = {}, stand = {};             // je Szene eine Zeitleiste, jederzeit neu startbar
+const setze = (name, tl) => { const s = $(`[data-szene=${name}]`), zeit = stand[name]; auftritt[name] = tl; $('.titel', s).classList.add('da');
+  const alt = tl.eventCallback('onUpdate'); tl.eventCallback('onUpdate', () => { stand[name] = tl.time(); alt && alt(); });
+  if (ruhig) tl.progress(1); else if (s.dataset.lief) tl.time(zeit || 0).play(); };     // nach einer Neuteilung dort weiterspielen, wo es war
+
+/* 1 — Zeilen aus der Maske */
+function dach() {
+  SplitText.create('.dach .titel', { type: 'lines', mask: 'lines', linesClass: 'zeile', autoSplit: true, onSplit(t) {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.dach .bild', { scale: 1.16, yPercent: 3 }, { scale: 1, yPercent: 0, duration: 2.6, ease: 'expo.out' }, 0)
+      .from(t.lines, { yPercent: 128, rotation: 5, duration: 1.3, ease: 'steig', stagger: .115 }, .15)
+      .from('.dach .neben', { y: 26, opacity: 0, duration: 1, ease: 'steig' }, .78);
+    setze('dach', tl); return tl; } });
+}
+
+/* 2 — variable Schrift: ein Wert g je Buchstabe steuert Breite und Gewicht zugleich */
+function wahn() {
+  const reihen = $$('.wahn .reihe').map((el, r) => {
+    const z = [...el.textContent]; el.innerHTML = z.map(c => `<span>${c}</span>`).join('');
+    const ende = z.map((_, i) => r ? 1 - .22 * i / (z.length - 1) : .14 + .86 * i / (z.length - 1));   // oben schwillt an, unten ab
+    return { el, b: [...el.children], ende, g: ende.map(() => 0), mitte: [] }; });
+  const male = R => R.b.forEach((s, i) => { const g = R.g[i]; s.style.fontVariationSettings = `"wdth" ${(25 + 126 * g).toFixed(1)},"wght" ${(120 + 880 * g).toFixed(0)}`; });
+  const summe = (R, g) => g.reduce((a, v, i) => { const k = Math.min(3, Math.floor(v * 4)), u = v * 4 - k; return a + R.tab[k][i] * (1 - u) + R.tab[k + 1][i] * u; }, 0);
+  const passe = () => reihen.forEach(R => { const alt = R.g; R.g = [...R.ende]; male(R);                      // einmal im Endzustand messen …
+    const f = parseFloat(getComputedStyle(R.el).fontSize), a = R.b[0].getBoundingClientRect(), e = R.b.at(-1).getBoundingClientRect();
+    const neu = f * innerWidth * .985 / (e.right - a.left); R.el.style.setProperty('--f', neu / innerWidth * 100); R.el.style.paddingLeft = '.7vw';   // … dann exakt auf Breite
+    R.mitte = R.b.map(s => { const b = s.getBoundingClientRect(); return (b.left + b.width / 2 - a.left) / (e.right - a.left) * innerWidth; });
+    R.tab = [0, .25, .5, .75, 1].map(g => { R.g = R.b.map(() => g); male(R); return R.b.map(s => s.getBoundingClientRect().width); });    // Breitentabelle: im Takt wird nie gemessen
+    R.soll = summe(R, R.ende); R.g = alt; male(R); });
+  passe(); let b = innerWidth; addEventListener('resize', () => { if (innerWidth !== b) { b = innerWidth; passe(); } });
+  const tl = gsap.timeline({ paused: true, onUpdate: () => reihen.forEach(male) });
+  reihen.forEach((R, r) => R.ende.forEach((g, i) => { const j = r ? R.b.length - 1 - i : i;
+    tl.fromTo(R.g, { [i]: 0 }, { [i]: g, duration: 1.25, ease: 'back.out(1.25)' }, .1 + r * .28 + j * .07); }));
+  tl.from('.wahn .neben p', { opacity: 0, y: 18, duration: .8, stagger: .1, ease: 'steig' }, 1);
+  setze('wahn', tl);
+  // Zeiger: Buchstaben in der Nähe schwellen, die übrigen geben genau so viel Platz ab, dass die Zeile voll bleibt
+  if (matchMedia('(hover:hover)').matches && !ruhig) { let x = null, wach = false;
+    const takt = () => { let rest = 0; reihen.forEach(R => { let ziel = R.ende;
+        if (x !== null) { const n = R.mitte.map(m => .06 + Math.exp(-(((m - x) / (innerWidth * .17)) ** 2))), mal = k => n.map(v => Math.min(1, v * k)); let u = 0, o = 40; for (let i = 0; i < 14; i++) { const k = (u + o) / 2; summe(R, mal(k)) > R.soll ? o = k : u = k; } ziel = mal(u); }
+        R.g = R.g.map((g, i) => { const d = (ziel[i] - g) * .11; rest = Math.max(rest, Math.abs(d)); return g + d; }); male(R); });
+      if (rest < .0006 && x === null) { gsap.ticker.remove(takt); wach = false; } };
+    const s = $('.wahn'); s.addEventListener('pointermove', e => { if (tl.isActive() || !tl.progress()) return; x = e.clientX; if (!wach) { wach = true; gsap.ticker.add(takt); } });
+    s.addEventListener('pointerleave', () => x = null); }
+}
+
+/* 3 — Wörter lösen sich aus dem Nebel */
+function nebel() {
+  const t = SplitText.create('.nebel .titel', { type: 'words', wordsClass: 'wort' }), w = t.words;
+  const plan = [[-520, 24, .1, 2.3], [260, 14, .75, 1.7], [120, 12, .95, 1.7], [720, 26, 1.05, 2.2]];         // z, Unschärfe, Start, Dauer
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.nebel .bank', { xPercent: -9, opacity: 1 }, { xPercent: 9, opacity: .32, duration: 5, ease: 'sine.inOut' }, 0);
+  w.forEach((el, i) => { const [z, u, ab, d] = plan[i];
+    tl.fromTo(el, { z, opacity: 0, filter: `blur(${u}px)` }, { z: 0, duration: d, ease: 'power3.out', opacity: 1, filter: 'blur(0px)', clearProps: 'filter' }, ab); });
+  tl.from('.nebel .neben', { opacity: 0, duration: 1.4, ease: 'sine.out' }, 2.1);
+  setze('nebel', tl);
+  if (matchMedia('(hover:hover)').matches && !ruhig) { const tiefe = [-26, 14, 14, 46], zug = w.map(el => gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }));
+    $('.nebel').addEventListener('pointermove', e => zug.forEach((q, i) => q((e.clientX / innerWidth - .5) * tiefe[i]))); }
+}
+
+/* 4 — Buchstaben fallen, stauchen, die Nachbarn hüpfen; Umlautpunkte kommen erst danach */
+function stuhl() {
+  const lehnen = ['M12 54 L9 8 L47 4 L48 50 M11 22 L47 18 M12 37 L48 33', 'M12 54 L10 10 L47 6 L48 50 M22 52 L20 9 M34 51 L34 8', 'M12 54 C2 16 14 2 29 2 C46 2 54 18 48 50 M30 52 V4'];
+  $('.stuhl .reihe').innerHTML = Array.from({ length: 12 }, (_, i) => `<svg viewBox="0 0 70 102"><g ${i % 5 === 3 ? 'transform="translate(70 0) scale(-1 1)"' : ''}><path d="M12 56 V88 M48 52 V84 M22 66 V101 M63 61 V97 ${lehnen[i % 3]}"/><path d="M11 55 L48 50 L65 60 L22 67 Z" fill="${['#ff4a26', '#ffd60a', '#fff'][i % 3]}"/></g></svg>`).join('');
+  const st = getComputedStyle($('.stuhl .titel')), mess = document.createElement('canvas').getContext('2d'); mess.font = `100px ${st.fontFamily}`;
+  const m = c => mess.measureText(c), fb = m('o'), LH = 84, grund = (LH - fb.fontBoundingBoxAscent - fb.fontBoundingBoxDescent) / 2 + fb.fontBoundingBoxAscent;
+  const chars = [];
+  $$('.stuhl .w').forEach(w => { const z = [...w.textContent]; w.textContent = ''; z.forEach(c => { const e = document.createElement('span'); e.className = 'ch'; let p = null;
+    const ohne = c.normalize('NFD')[0];
+    if (/[äöüÄÖÜ]/.test(c)) { const y = (grund - m(ohne).actualBoundingBoxAscent - 1.5) / LH * 100;       // Schnitt knapp über dem Grundbuchstaben
+      e.innerHTML = `<span style="display:inline-block;clip-path:inset(${y}% -10% -20% -10%)">${c}</span><span class="pkt" style="clip-path:inset(-60% -10% ${100 - y}% -10%)">${c}</span>`; p = e.lastChild; }
+    else e.textContent = c; w.append(e); chars.push({ e, p }); }); });
+  const tl = gsap.timeline({ paused: true }), stuehle = $$('.stuhl .reihe svg'), folge = [0, 2, 1, 4, 3, 6, 5, 8, 7, 10, 9].filter(i => i < chars.length), FALL = .5;
+  const hoch = innerHeight * 1.1; let spaet = 0;
+  folge.forEach((i, n) => { const { e, p } = chars[i], ab = .05 + n * .105 + (n % 3) * .03, auf = ab + FALL, dreh = (i % 2 ? 1 : -1) * (10 + (i * 37) % 22);
+    tl.fromTo(e, { y: -hoch, rotation: dreh }, { y: 0, duration: FALL, ease: 'power2.in' }, ab)
+      .to(e, { rotation: dreh * -.16, duration: FALL, ease: 'none' }, ab)
+      .to(e, { scaleY: .66, scaleX: 1.2, duration: .065, ease: 'power2.out' }, auf)
+      .to(e, { scaleY: 1.07, scaleX: .96, yPercent: -7, rotation: dreh * .08, duration: .15, ease: 'power2.out' }, auf + .065)
+      .to(e, { scaleY: 1, scaleX: 1, yPercent: 0, rotation: 0, duration: .17, ease: 'power2.in' }, auf + .215)
+      .to(e, { scaleY: .95, scaleX: 1.03, duration: .05 }, auf + .385).to(e, { scaleY: 1, scaleX: 1, duration: .35, ease: 'elastic.out(1,.5)' }, auf + .435);
+    [stuehle[i], stuehle[(i + 1) % 12]].forEach((s, k) => tl.to(s, { keyframes: { y: [0, -(26 - k * 12), 0], rotation: [0, (k ? 5 : -7), 0] }, duration: .34, ease: 'none' }, auf + .02 + k * .04));
+    spaet = Math.max(spaet, auf); if (p) p.auf = auf; });
+  chars.filter(c => c.p).forEach(({ e, p }, n) => { const ab = spaet + .02 + n * .2;                          // die Punkte: spät, einzeln, mit Nachhüpfen
+    tl.fromTo(p, { y: -hoch }, { y: 0, duration: .46, ease: 'power2.in' }, ab)
+      .to(p, { keyframes: { y: ['0%', '-22%', '0%', '-6%', '0%'], easeEach: 'sine.inOut' }, duration: .5 }, ab + .46)
+      .to(e, { keyframes: { scaleY: [1, .84, 1.04, 1], scaleX: [1, 1.09, .98, 1] }, duration: .42 }, ab + .46); });
+  setze('stuhl', tl);
+}
+
+document.fonts.ready.then(async () => {
+  await Promise.all(['400 60px Gloock', '700 60px "Roboto Flex"', 'italic 300 60px Playfair', '400 60px "Bagel Fat One"'].map(f => document.fonts.load(f, 'Äß'))).catch(() => {});
+  dach(); wahn(); nebel(); stuhl();
+  const sicht = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const n = e.target.dataset.szene; if (e.target.dataset.lief) return; e.target.dataset.lief = 1; if (!ruhig) auftritt[n].play(0); }), { threshold: .42 });
+  $$('.szene').forEach(s => { sicht.observe(s); if (ruhig) $('.nochmal', s).remove(); else s.addEventListener('click', () => auftritt[s.dataset.szene].restart()); });
+});
+</script>
+<!-- Fotos: Luca Bravo, Taylor Leopold (Unsplash) -->
+</body></html>

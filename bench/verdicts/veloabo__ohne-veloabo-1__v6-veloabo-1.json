@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v6-veloabo-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts entsteht alles aus der Welt des Velos: «Velo-Abo» liegt wie abgeriebene Strassenmarkierung auf dem Asphalt unter einem grünen Velo, das man sofort haben will, und Preis wie Knopf sind Veloflicken mit orangem Rand, die das Versprechen «Reparatur inklusive» ohne Erklärung erzählen. Links ist sauber und verständlich, bleibt aber mit Helvetica-artiger Schrift, einem einfachen Vektorvelo und weinroten Flächen ein ordentliches Gerüst, das für jeden Anbieter stehen könnte.",
+  "ohne-veloabo-1": {
+   "studio": 3.5,
+   "ki_look": 6,
+   "beste_stelle": "Das riesige, eng gesetzte «39.–» auf dem weinroten Band, dazu die Stadtauswahl als Wegweiser für Zürich und Bern.",
+   "schwaechen": [
+    "Das Velo ist eine simple Piktogramm-Illustration mit dünnen Speichen und seltsamem Lenker, sie weckt keine Lust auf das Produkt",
+    "Standardaufbau mit Text links, Bild rechts, Farbband und Formular, dazu eine neutrale Systemschrift ohne eigenen Charakter",
+    "«Reparatur inklusive» steht im Titel und gleich nochmals im Preisband, und neben den Wegweisern bleibt die rechte Seite leer"
+   ]
+  },
+  "v6-veloabo-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: formatfüllendes grünes Velo mit gelben Reifen, «Velo-Abo» als Strassenmarkierung auf dem Asphalt und der Preis als aufgeklebter Flicken.",
+   "schwaechen": [
+    "Der Asphalt im Formularbereich ist sichtbar gekachelt, dunkle Streifen und Flecken wiederholen sich",
+    "Die kleine Navigation liegt direkt auf der Fassade, «Reparatur» wird von einer Mauerkante durchschnitten und ist schlecht lesbar",
+    "Dasselbe Foto trägt Hero und Reparaturteil, und der Preisflicken füllt einen ganzen Bildschirm mit wenig neuer Information"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-veloabo-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links macht aus dem Veloflicken das ganze Gestaltungssystem: Preis, «inklusive» und Buttons sind Gummiflicken mit orangem Rand, «Velo-Abo» und «Zürich / Bern» stehen wie abgeriebene Strassenmarkierung auf dem Asphalt, und das Grün und Gelb kommen direkt vom fotografierten Velo. Rechts ist sauber und verständlich, bleibt aber mit Helvetica-Titel, einfachem Vektorvelo und weinrotem Preisband eine Vorlage, die jedem Anbieter gehören könnte.",
+  "v6-veloabo-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: das grüne Velo mit gelben Reifen bildfüllend vor der Mauer, darunter «Velo-Abo» als Strassenmarkierung auf dem Asphalt und oben rechts der Flicken mit 39.–",
+   "schwaechen": [
+    "Der Asphalt im Abschnitt «Wo fährst du?» ist sichtbar gekachelt, dunkle Flecken und Streifen wiederholen sich",
+    "Die kleine Navigation liegt direkt auf der Fassade, «Reparatur» wird von einer Mauerkante durchschnitten",
+    "Dasselbe Velofoto wird im Reparaturteil nur als Ausschnitt wiederholt, und die flach gezogenen Flicken-Buttons wirken etwas verzerrt"
+   ]
+  },
+  "ohne-veloabo-1": {
+   "studio": 4,
+   "ki_look": 6,
+   "beste_stelle": "Die Städte Zürich und Bern als rote Wegweiser, dazu das grosse, eng gesetzte 39.– im weinroten Band",
+   "schwaechen": [
+    "Das Vektorvelo ist generisch und steif, mit klobigem Sattel und seltsamem Lenker, und weckt keine Lust aufs Fahren",
+    "Standardaufbau aus Titel links, Bild rechts, Farbband und Formular, ohne eigene Idee für die Marke",
+    "Die Stadt wird doppelt abgefragt, erst über die Wegweiser und dann per Radiobutton, und rechts neben den Wegweisern bleibt die Fläche leer"
+   ]
+  }
+ },
+ {
+  "sieger": "v6-veloabo-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts wird das Thema zur Gestaltung: Der Preis sitzt auf einem Veloflicken mit orangem Rand, «Velo-Abo» und «Zürich / Bern» stehen wie abgeriebene Strassenmarkierung auf dem Asphalt, und das grüne Velo mit den gelben Reifen liefert gleich die Farbpalette. Links ist sauber und verständlich, bleibt aber mit Helvetica-Titel, einfachem Vektorvelo und weinrotem Preisband eine Vorlage, die niemand weiterzeigt.",
+  "ohne-veloabo-1": {
+   "studio": 3.5,
+   "ki_look": 6,
+   "beste_stelle": "Das grosse, eng gesetzte «39.–» auf dem weinroten Band, dazu die Wegweiser-Pfeile für Zürich und Bern als kleine passende Idee.",
+   "schwaechen": [
+    "Das Vektorvelo wirkt wie ein Clipart-Icon mit steifem Lenker und wenigen Speichen und weckt keine Lust auf das Produkt",
+    "Standardaufbau aus Text links, Bild rechts, Farbband und Formular, dazu eine neutrale Systemschrift ohne eigenen Charakter",
+    "«Reparatur inklusive» wird im Titel und im Preisband fast wortgleich wiederholt, und rechts neben den Stadtpfeilen bleibt die Fläche leer"
+   ]
+  },
+  "v6-veloabo-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: formatfüllendes grünes Velo vor der Hauswand, «Velo-Abo» wie auf die Strasse gemalt und der Preis als aufgeklebter Reifenflicken.",
+   "schwaechen": [
+    "Die Asphaltfläche im Stadtteil ist sichtbar gekachelt, dunkle Streifen und Flecken wiederholen sich",
+    "Die kleine Navigation liegt direkt auf der Fassade, «Reparatur» wird von einer Mauerkante durchzogen und ist schlecht lesbar",
+    "Dasselbe Foto wird im Reparaturteil nur als Ausschnitt wiederverwendet, und die in die Breite gezogenen Flicken-Buttons wirken etwas verzerrt"
+   ]
+  }
+ }
+]

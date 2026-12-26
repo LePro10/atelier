@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+Laufbänder, die auf das Scrollen reagieren, und eine Liste, deren Zeilen zu Bändern werden · erfundene Rollschuhdisco «Rollhöhle»
+
+Wofür: Veranstaltungen, Läden, Marken mit Tempo. Bänder als Bühne (den ganzen Schirm füllend), nicht als Trennstreifen zwischen Abschnitten.
+Wirkt, weil: alle Bänder an derselben Geschwindigkeit hängen: Scrollen beschleunigt sie, Zurückscrollen dreht sie um, sie legen sich in die Kurve.
+  Die Räder rollen physikalisch richtig (Winkel = Weg / Radius). In der Liste läuft nur die Zeile, um die es gerade geht.
+Nicht nehmen, wenn: der Text im Band wichtig ist und sonst nirgends steht, oder die Seite Ruhe und Vertrauen braucht.
+Stellschrauben:
+  data-v    Grundtempo je Band 40–140 px/s, Vorzeichen = Richtung; grosse Schrift langsamer als kleine
+  SCHUB     wie stark das Scrollen antreibt .4–1.4
+  TRAEGE    Nachlauf .04 (schwer) … .14 (direkt)
+  NEIGUNG   höchste Schräglage 6–16 Grad
+Stolperfallen:
+  · Naht: nicht den Abstand schätzen, sondern die Breite EINER Gruppe messen (gap als padding-right in die Gruppe) und modulo rechnen.
+  · So viele Kopien, dass Schirm + 1 Gruppe gedeckt sind, sonst Lücke auf breiten Bildschirmen. Nach Schriftladen messen.
+  · Mehrere CSS-Animationen mit wechselnder Dauer springen beim Tempowechsel. Position selbst aufsummieren, ein Takt für alle.
+  · Kopien mit aria-hidden; der Satz steht einmal lesbar im Dokument. Alles, was dauernd läuft, braucht einen Halteknopf.
+  · Zeile öffnet von der Kante, an der der Zeiger eintritt: zwei gegenläufige translateY, kein height.
+Handy / weniger Bewegung: ohne Zeiger wird die Zeile in der Schirmmitte zum Band. Bei reduce stehen alle Bänder, Zeilen wechseln ohne Fahrt.
+Foto Rollschuhe: Trougnouf (Benoit Brummer), CC BY 4.0, Wikimedia Commons.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rollhöhle – Rollschuhdisco</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@500;700&display=swap">
+<style>
+:root{--rot:#e02f18;--rosa:#ffc2e0;--gelb:#ffd84a;--gruen:#00594a;--blau:#8fd0ff;--weiss:#fffdf6}
+*{box-sizing:border-box;margin:0}
+body{background:var(--gelb);color:var(--gruen);font:500 clamp(1rem,1.2vw,1.2rem)/1.4 Rubik,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{position:relative;overflow:clip;background:var(--b);color:var(--t);height:var(--h);display:flex;align-items:center;contain:strict;width:100%;box-shadow:0 1px 0 var(--b)}
+.spur{display:flex;will-change:transform;flex:none}
+.gruppe{display:flex;align-items:center;flex:none;white-space:nowrap;font:400 calc(var(--h)*var(--gr,.8))/1 Shrikhand,serif;gap:.24em;padding-right:.24em}
+.gruppe span{display:block;transform:translateY(var(--dy,.02em))}
+.gruppe svg{height:.74em;width:auto;flex:none;overflow:visible;will-change:transform}
+.gruppe img{height:.8em;width:1.5em;object-fit:cover;border-radius:.4em;flex:none}
+.buehne{height:190svh}.buehne .fest{position:sticky;top:0;height:100svh;overflow:clip}
+.rad{position:absolute;left:0;top:50%;width:min(60svh,72vw);aspect-ratio:1;margin-top:calc(min(60svh,72vw)/-2);will-change:transform}
+.rad .reifen{position:absolute;inset:0;border-radius:50%;background:var(--weiss);will-change:transform}
+.rad .reifen svg{width:100%;height:100%;display:block}
+.rad text{font:400 28.5px Shrikhand,serif;fill:var(--rot)}
+.rad img{position:absolute;inset:14.5%;width:71%;height:71%;border-radius:50%;object-fit:cover;object-position:46% 50%}
+.halt{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:9;font:700 15px/1 Rubik,sans-serif;background:var(--weiss);color:var(--gruen);border:0;border-radius:99px;padding:14px 18px;cursor:pointer}
+.halt:focus-visible,.reihe:focus-visible{outline:4px solid var(--rot);outline-offset:3px}
+/* Liste */
+.abende{padding:clamp(56px,9vw,130px) 0 clamp(64px,10vw,150px)}
+.abende h2{font:400 clamp(1.5rem,2.6vw,2.6rem)/1.2 Shrikhand,serif;padding:0 clamp(16px,3vw,44px) clamp(20px,3vw,44px);max-width:24em;color:var(--rot)}
+.reihe{--h:clamp(84px,11vw,168px);position:relative;display:grid;grid-template-columns:8.5em 1fr auto;align-items:center;height:var(--h);padding:0 clamp(16px,3vw,44px);overflow:clip;border-top:3px solid var(--gruen);color:inherit;text-decoration:none}
+.reihe:last-of-type{border-bottom:3px solid var(--gruen)}
+.reihe strong{font:400 calc(var(--h)*.52)/1.1 Shrikhand,serif;white-space:nowrap}
+.auf{position:absolute;inset:-1px 0;overflow:hidden;background:var(--b);color:var(--t);transform:translateY(102%);transition:transform .55s cubic-bezier(.2,.9,.2,1);will-change:transform}
+.auf>.gegen{height:100%;display:flex;align-items:center;transform:translateY(-102%);transition:inherit;will-change:transform}
+.reihe.oben .auf{transform:translateY(-102%)}.reihe.oben .gegen{transform:translateY(102%)}
+.reihe.an .auf,.reihe.an .gegen{transform:none}
+.reihe.sofort *{transition:none!important}
+.reihe .gruppe{font-size:calc(var(--h)*.66)}
+.karten{display:block;text-decoration:none}.karten:focus-visible{outline:6px solid var(--gruen);outline-offset:-10px}
+.ende{background:var(--gruen);color:var(--weiss);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(28px,4vw,56px) clamp(16px,3vw,44px) clamp(76px,7vw,100px)}
+.ende a{color:inherit;text-underline-offset:.2em}
+.nurlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.fest .band{--h:19svh!important}.fest .band:nth-of-type(2){--h:26svh!important;--gr:.7!important}.fest .band:nth-of-type(4){--h:19svh!important}.fest .band:nth-of-type(5){--h:17.2svh!important}
+ .reihe{--h:104px;grid-template-columns:1fr auto;align-content:center;gap:2px 10px}.reihe strong{grid-column:1/-1;grid-row:1;font-size:min(9.6vw,42px)}.reihe .gruppe{font-size:62px}.rad text{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.auf,.gegen{transition:none}.halt{display:none}.buehne{height:100svh}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="s-rolle" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="var(--f1)"/><circle cx="50" cy="50" r="33" fill="var(--f2)"/><g fill="var(--f1)"><circle cx="50" cy="28" r="6.5"/><circle cx="69" cy="39" r="6.5"/><circle cx="69" cy="61" r="6.5"/><circle cx="50" cy="72" r="6.5"/><circle cx="31" cy="61" r="6.5"/><circle cx="31" cy="39" r="6.5"/><circle cx="50" cy="50" r="9"/></g></symbol>
+  <symbol id="s-stern" viewBox="0 0 100 100"><path fill="var(--f1)" d="M50 0 61 32 88 12 74 42 100 50 74 58 88 88 61 68 50 100 39 68 12 88 26 58 0 50 26 42 12 12 39 32Z"/></symbol>
+  <symbol id="s-kugel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="var(--f1)"/><g fill="none" stroke="var(--f2)" stroke-width="4"><ellipse cx="50" cy="50" rx="20" ry="50"/><ellipse cx="50" cy="50" rx="39" ry="50"/><path d="M50 0V100M0 50H100M7 25H93M7 75H93"/></g></symbol>
+  <symbol id="s-piste" viewBox="0 0 170 100"><rect width="170" height="100" rx="50" fill="var(--f1)"/><rect x="17" y="17" width="136" height="66" rx="33" fill="var(--f2)"/><rect x="34" y="34" width="102" height="32" rx="16" fill="var(--f1)"/></symbol>
+</defs></svg>
+
+<main>
+<section class="buehne"><div class="fest">
+  <h1 class="nurlesen">Rollhöhle: Rollschuhdisco, jeden Freitag ab 20 Uhr in der alten Markthalle</h1>
+  <div class="band" data-v="-95" style="--h:15svh;--gr:.74;--b:var(--gelb);--t:var(--rot);--f1:var(--gruen);--f2:var(--gelb)" data-text="Leihschuhe inklusive|stern|Größe 28 bis 49|stern"></div>
+  <div class="band" data-v="70" style="--h:37svh;--gr:.86;--dy:.1em;--b:var(--rot);--t:var(--rosa);--f1:var(--gelb);--f2:var(--rot)" data-text="Rollhöhle|rolle"></div>
+  <div class="band" data-v="-120" style="--h:13svh;--gr:.72;--b:var(--gruen);--t:var(--gelb);--f1:var(--rosa);--f2:var(--gruen)" data-text="jeden Freitag ab 20 Uhr|kugel|alte Markthalle|piste"></div>
+  <div class="band" data-v="84" style="--h:22svh;--gr:.78;--b:var(--blau);--t:var(--gruen);--f1:var(--rot);--f2:var(--weiss)" data-text="Kür|rolle|Schnürsenkel doppelt|stern|Pirouette|kugel"></div>
+  <div class="band" data-v="-70" style="--h:13.2svh;--gr:.72;--b:var(--rosa);--t:var(--rot);--f1:var(--gruen);--f2:var(--rosa)" data-text="Eintritt 12 Franken|piste|Limo 4|stern|Pflaster gratis|rolle"></div>
+  <div class="rad" id="rad" aria-hidden="true"><div class="reifen"><svg viewBox="0 0 400 400"><defs><path id="kreis" d="M200 200m-181 0a181 181 0 1 1 362 0a181 181 0 1 1 -362 0"/></defs><text dy="13" textLength="1124"><textPath href="#kreis">Rechtsherum bis neun, dann linksherum · Bremsen ist vorne · </textPath></text></svg></div><img src="medien/schrift-schuhe.jpg" alt=""></div>
+</div></section>
+
+<section class="abende" id="abende">
+  <h2>Fünf Abende bis zur Fasnacht. Danach schleifen wir den Boden.</h2>
+  <a class="reihe" href="#karten" data-bild="buehne" style="--b:var(--rot);--t:var(--gelb);--f1:var(--rosa);--f2:var(--rot)" data-text="DJ Öhmi legt Vinyl auf|rolle|BILD|"><span>Fr, 9. Jänner</span><strong>Funk &amp; Föhn</strong><span>12 Franken</span></a>
+  <a class="reihe" href="#karten" data-bild="schuhe" style="--b:var(--gruen);--t:var(--rosa);--f1:var(--gelb);--f2:var(--gruen)" data-text="Paarlauf für Ungeübte|piste|BILD|"><span>Fr, 16. Jänner</span><strong>Hand in Hand</strong><span>18 zu zweit</span></a>
+  <a class="reihe" href="#karten" data-bild="kugel" style="--b:var(--blau);--t:var(--gruen);--f1:var(--rot);--f2:var(--blau)" data-text="Ohne Glitzer kein Einlass|stern|BILD|"><span>Fr, 23. Jänner</span><strong>Glitzerpflicht</strong><span>12 Franken</span></a>
+  <a class="reihe" href="#karten" data-bild="kopf" style="--b:var(--rosa);--t:var(--rot);--f1:var(--gruen);--f2:var(--rosa)" data-text="Kostüm schlägt Können|kugel|BILD|"><span>Fr, 30. Jänner</span><strong>Kürwettbewerb</strong><span>frei im Kostüm</span></a>
+  <a class="reihe" href="#karten" data-bild="strahl" style="--b:var(--gruen);--t:var(--blau);--f1:var(--rot);--f2:var(--gruen)" data-text="Licht aus, Rollen an, bis vier Uhr früh|rolle|BILD|"><span>Sa, 7. Februar</span><strong>Lange Nacht</strong><span>16 Franken</span></a>
+</section>
+
+<a class="karten" id="karten" href="mailto:kasse@rollhoehle.example" aria-label="Karten reservieren per E-Mail"><div class="band" data-v="-110" style="--h:clamp(130px,24vw,360px);--gr:.8;--dy:.09em;--b:var(--rot);--t:var(--weiss);--f1:var(--gelb);--f2:var(--rot)" data-text="Karten holen|rolle"></div></a>
+</main>
+<footer class="ende"><p>Alte Markthalle, Tor 3<br>Tram 6 bis Güterbahnhof</p><p>Kasse ab 19.30 Uhr<br><a href="mailto:kasse@rollhoehle.example">kasse@rollhoehle.example</a></p></footer>
+<button class="halt" id="halt" aria-pressed="false">Bänder anhalten</button>
+
+<script>
+const SCHUB = .8, TRAEGE = .075, NEIGUNG = 11;
+const $$ = (s, w = document) => [...w.querySelectorAll(s)], ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- Band bauen: Text und Formen aus data-text, so viele Kopien wie nötig ---- */
+function baueBand(kasten, text, v, bild) {
+  const spur = document.createElement('div'); spur.className = 'spur'; spur.setAttribute('aria-hidden', 'true');
+  const teil = t => t === 'BILD' ? `<img src="medien/schrift-${bild}.jpg" alt="">` : /^(rolle|stern|kugel|piste)$/.test(t) ? `<svg viewBox="0 0 ${t === 'piste' ? 170 : 100} 100"${t === 'piste' ? '' : ` data-dreh="${t}"`}><use href="#s-${t}"/></svg>` : `<span>${t}</span>`;
+  const html = `<div class="gruppe">${text.split('|').filter(Boolean).map(teil).join('')}</div>`; spur.innerHTML = html; kasten.append(spur);
+  const B = { kasten, spur, html, v, x: 0, breite: 1, an: false, dreh: [], radius: 1,
+    messe() { B.spur.innerHTML = html; const g = B.spur.firstChild; B.breite = g.getBoundingClientRect().width || 1; B.spur.innerHTML = html.repeat(Math.ceil(document.documentElement.clientWidth / B.breite) + 2);
+      B.dreh = $$('[data-dreh]', B.spur).map(e => ({ e, rad: e.dataset.dreh !== 'stern' })); B.radius = (B.dreh[0]?.e.getBoundingClientRect().height || 60) / 2; B.weg = 0; },
+    male(neig) { const x = -(((B.x % B.breite) + B.breite) % B.breite) - B.breite * .5; B.spur.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${neig.toFixed(2)}deg)`;
+      const w = -B.x / B.radius * 57.2958; for (const d of B.dreh) d.e.style.transform = `rotate(${(d.rad ? w : w * .35).toFixed(2)}deg)`; } };       // Winkel = Weg / Radius
+  return B; }
+const baender = $$('.band').map(k => baueBand(k, k.dataset.text, +k.dataset.v)), zeilen = $$('.reihe').map(r => { const auf = document.createElement('div'); auf.className = 'auf'; auf.innerHTML = '<div class="gegen"></div>'; r.append(auf); const b = baueBand(auf.firstChild, r.dataset.text, -170, r.dataset.bild); b.reihe = r; return b; });
+const alle = [...baender, ...zeilen];
+
+/* ---- ein Takt für alles ---- */
+let y0 = scrollY, tempo = 0, sinn = 1, halt = ruhig, letzt = 0, zieh = 0, antrieb = 1;
+const rad = document.getElementById('rad'), reifen = rad.querySelector('.reifen'); let RB = 1, SB = 1, SH = 1;
+function takt(z) { const dt = Math.min(.05, (z - letzt) / 1000 || .016); letzt = z;
+  const y = scrollY, roh = (y - y0) / dt; y0 = y; tempo += (roh - tempo) * (1 - Math.pow(1 - TRAEGE, dt * 60)); if (Math.abs(tempo) < 1) tempo = 0;
+  if (Math.abs(roh) > 60) sinn = Math.sign(roh); antrieb += (((halt ? 0 : 1) * sinn) - antrieb) * .06; zieh *= .93;                          // Richtungswechsel läuft aus, statt zu springen
+  const neig = Math.max(-1, Math.min(1, tempo / 2600)) * NEIGUNG;
+  for (const b of alle) { if (!b.an) continue; const s = Math.sign(b.v); b.x -= (b.v * antrieb + s * tempo * SCHUB * Math.min(1.4, Math.abs(b.v) / 80) + (b.reihe ? zieh : 0)) * dt; b.male(neig * -s); }
+  if (y < SH * 1.1) { const p = Math.min(1, y / (SH * .9)), x = (SB - RB) * (SB < 700 ? .5 : .78) - p * (SB * .78 + RB * .4); rad.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; reifen.style.transform = `rotate(${((x + (halt ? 0 : 0)) / (RB / 2) * 57.2958 + dreh(z)).toFixed(2)}deg)`; }
+  requestAnimationFrame(takt); }
+let eigen = 0, zd = 0; const dreh = z => { eigen -= (halt ? 0 : 9) * Math.min(.05, (z - zd) / 1000 || 0); zd = z; return eigen; };
+
+function messe() { SB = document.documentElement.clientWidth; SH = innerHeight; RB = rad.offsetWidth; alle.forEach(b => { b.messe(); b.male(0); }); }
+const sicht = new IntersectionObserver(es => es.forEach(e => { const b = baender.find(b => b.kasten === e.target); b.an = e.isIntersecting; }), { rootMargin: '10%' }); baender.forEach(b => sicht.observe(b.kasten));
+
+/* ---- Liste: Zeile wird zum Band, von der Kante aus, an der man eintritt ---- */
+const schalte = (b, an, vonOben) => { const r = b.reihe; if (an === r.classList.contains('an')) return; if (an) { r.classList.add('sofort'); r.classList.toggle('oben', vonOben); r.offsetWidth; r.classList.remove('sofort'); b.an = true; clearTimeout(b.aus); }
+  else { r.classList.toggle('oben', vonOben); b.aus = setTimeout(() => b.an = false, 600); } r.classList.toggle('an', an); };
+const kante = (e, r) => { const k = r.getBoundingClientRect(); return e.clientY < k.top + k.height / 2; };
+if (matchMedia('(hover:hover)').matches) zeilen.forEach(b => { const r = b.reihe;
+  r.addEventListener('pointerenter', e => schalte(b, true, kante(e, r))); r.addEventListener('pointerleave', e => schalte(b, false, kante(e, r)));
+  r.addEventListener('pointermove', e => zieh = Math.max(-1400, Math.min(1400, zieh - e.movementX * 16)));                       // Zeiger schiebt das Band an
+  r.addEventListener('focus', () => r.matches(':focus-visible') && schalte(b, true, true)); r.addEventListener('blur', () => schalte(b, false, false)); });
+else { const mitte = new IntersectionObserver(es => es.forEach(e => { const b = zeilen.find(b => b.reihe === e.target); schalte(b, e.isIntersecting, e.boundingClientRect.top < innerHeight / 2); }), { rootMargin: '-46% 0px -46% 0px' }); zeilen.forEach(b => mitte.observe(b.reihe)); }
+
+document.getElementById('halt').addEventListener('click', e => { halt = !halt; e.target.setAttribute('aria-pressed', halt); e.target.textContent = halt ? 'Bänder laufen lassen' : 'Bänder anhalten'; });
+messe(); document.fonts.load('400 60px Shrikhand', 'Rollhöhle').then(messe); if (ruhig) antrieb = 0; requestAnimationFrame(takt);
+let b0 = innerWidth, tr; addEventListener('resize', () => { if (innerWidth === b0) return; b0 = innerWidth; clearTimeout(tr); tr = setTimeout(messe, 150); });
+</script>
+<!-- Fotos: ISO Republic; A J., Nick Karvounis, Igor Starkov, Karsten Winegeart (Unsplash) -->
+</body></html>

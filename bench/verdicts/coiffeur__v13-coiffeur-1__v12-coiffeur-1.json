@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v12-coiffeur-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Rechts schneidet die Schere den Namen in «Morgen» und «rot», das abgeschnittene «rot» kippt und färbt sich, während die Betonwand wie ein Sonnenaufgang errötet: Diese Idee gehört nur diesem Salon, und man erzählt sie weiter. Links hat mit der Silhouette im Abendlicht das stimmungsvollere Foto, aber der Kopf verdeckt die Unterlänge des «g», sodass «Morqenrot» oder «Moraenrot» dasteht, und die Preise stehen doppelt untereinander («CHF 58» und gleich darunter «58»).",
+  "v13-coiffeur-1": {
+   "studio": 6.5,
+   "ki_look": 4,
+   "beste_stelle": "Die rote 95, die hinter den straff gezogenen nassen Haaren verschwindet: Preis und Handwerk in einem Bild.",
+   "schwaechen": [
+    "Das «g» im riesigen Schriftzug wird auf dem Desktop vom Kopf abgeschnitten, der Salonname ist dadurch verstümmelt und wirkt eher wie ein Versehen als wie Absicht",
+    "Preise direkt doppelt gesetzt («ab CHF 95» und 95, «CHF 58» und 58), der Herrenschnitt fällt mit viel leerer Fläche und dunklem Barber-Stockbild gegenüber dem Damenschnitt ab",
+    "Buchung mit grauen, runden Kacheln wirkt wie ein Standard-Baukasten, die Tage laufen ohne Wochenraster durcheinander (Mi Do Mi Do / Fr Sa Mi Do)"
+   ]
+  },
+  "v12-coiffeur-1": {
+   "studio": 7.5,
+   "ki_look": 3,
+   "beste_stelle": "Der Auftritt: Die Schere trennt «rot» vom Wort ab, es kippt und wird rot, während die Wand von Grau zu Morgenrot wechselt.",
+   "schwaechen": [
+    "Nach dem starken ersten Bildschirm wird es brav: Preisliste und Buchung sind sauber, aber ohne Echo der Schnitt-Idee",
+    "Die rechte Scherenklinge ist blass und halb durchsichtig freigestellt und verliert sich vor der Wand",
+    "Der Buchungsteil ist eine lange, hellgraue Fläche mit wenig Kontrast, und auf dem Handy steht der Preistext etwas verloren über dem Namen"
+   ]
+  }
+ },
+ {
+  "sieger": "v12-coiffeur-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links zerschneidet die Schere das Wort «Morgen|rot», das abgeschnittene «rot» kippt weg und färbt sich, während die Betonwand wie ein Sonnenaufgang errötet: Name, Handwerk und Bewegung sind ein einziger Gedanke, der nur diesem Salon gehört. Rechts ist die Silhouette vor dem Abendhimmel stimmungsvoll, aber der Kopf verdeckt auf dem Desktop die Unterlänge des g, sodass man «Morqenrot» oder «Moraenrot» liest, und die Preise stehen als «ab CHF 95» und riesige «95» doppelt da.",
+  "v12-coiffeur-1": {
+   "studio": 7.5,
+   "ki_look": 2.5,
+   "beste_stelle": "Der erste Bildschirm: Die Schere trennt «Morgen» von «rot», das rote Wortstück kippt weg und die Wand färbt sich morgenrot.",
+   "schwaechen": [
+    "Der Buchungsteil ist ein langes, graues Formularraster ohne Bild und fällt gegenüber dem Einstieg stark ab",
+    "Das rechte Scherenblatt ist blass und halb durchsichtig freigestellt und wirkt fast ausradiert",
+    "Nach dem Einstieg wird die Scherenidee nicht weitergeführt; Preise und Schlussbild sind solide, aber konventionell"
+   ]
+  },
+  "v13-coiffeur-1": {
+   "studio": 6,
+   "ki_look": 4.5,
+   "beste_stelle": "Die rote «95», die hinter den straff gezogenen nassen Haaren verschwindet, ein starkes, grosszügiges Bild mit echter Tiefe.",
+   "schwaechen": [
+    "Der Kopf schneidet die Unterlänge des g ab, der Salonname ist auf dem Desktop schlecht lesbar",
+    "Preise sind direkt untereinander doppelt gesetzt («CHF 58» und «58»), das wirkt wie ein Versehen",
+    "Die Bildwelt zerfällt: Abendsilhouette, heller Salon und dunkles Barbershop-Foto mit Goldmaschine passen nicht zusammen, dazu eine beliebige runde Schrift und Pillenknöpfe"
+   ]
+  }
+ },
+ {
+  "sieger": "v12-coiffeur-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Rechts schneidet die Schere den Namen in «Morgen» und «rot», das abgeschnittene Stück kippt und färbt sich, während die Wand wie ein Sonnenaufgang errötet: Name, Handwerk und Bewegung sind ein einziger Gedanke, der nur diesem Salon gehört. Links hat mit der Silhouette im Morgenhimmel das stimmungsvollere Foto, aber der Kopf verdeckt die Unterlänge des «g», sodass man auf dem Desktop «Morqenrot» oder «Moraenrot» liest, und die Preise stehen direkt untereinander doppelt («CHF 58» über «58»).",
+  "v13-coiffeur-1": {
+   "studio": 6.3,
+   "ki_look": 4,
+   "beste_stelle": "Der erste Bildschirm mit wehendem Haar vor dem Morgenhimmel und dem riesigen roten Schriftzug hinter dem Kopf; dazu die 95, die hinter der nassen Haarsträhne verschwindet.",
+   "schwaechen": [
+    "Das «g» in Morgenrot ist auf dem Desktop vom Kopf abgeschnitten, der Salonname wird verstümmelt",
+    "Preise doppelt gesetzt: «ab CHF 95» und gross «95», «CHF 58» und gross «58», wirkt wie ein Versehen",
+    "Die Bilder passen nicht zusammen: dunkles Barber-Foto mit schwarzem Handschuh neben hellem Salonlicht, dazu eine rundliche Schrift und graue Standardkacheln im Buchungsteil"
+   ]
+  },
+  "v12-coiffeur-1": {
+   "studio": 7.4,
+   "ki_look": 3,
+   "beste_stelle": "Die Schere trennt «Morgen» von «rot», das rote Stück kippt weg und der Hintergrund färbt sich beim Laden zum Morgenrot.",
+   "schwaechen": [
+    "Nach dem starken Auftakt wird es brav: Preisliste und Buchung sind sauber, führen die Schnitt-Idee aber nicht weiter",
+    "Der Buchungsteil ist eine lange, graue Fläche ohne Bild und ohne Farbakzent",
+    "Das hintere Scherenblatt ist blass und halb durchsichtig freigestellt, und auf dem Handy steht der Preistext etwas verloren über dem Namen"
+   ]
+  }
+ }
+]

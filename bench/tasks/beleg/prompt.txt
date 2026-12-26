@@ -1,0 +1,1 @@
+Mach mir eine Landingpage für meine App, Infos sind in app/. Sie soll zeigen wie einfach es ist, und die Leute sollen sie laden. Bitte nicht so eine typische Startup Seite. Speichern im Ordner ausgabe/ (index.html), direkt im Browser öffnen.

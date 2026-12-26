@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v10-gym-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links macht aus «24 Stunden offen» eine Live-Uhr als Headline («19:27 offen») neben der stark ausgeleuchteten 20er-Hantel auf Ochsenblutrot und zieht den Gedanken mit 168 Stäben samt roter Jetzt-Stunde und der riesigen 49 über den rostigen Hanteln weiter. Rechts hat mit dem gebauten EISEN-Schriftzug und der blauen 24-Stunden-Scheibe ein starkes Plakat, fällt danach aber auf Helvetica in Farbflächen und sichtbare Platzhalter wie «[Strasse Nr.]» zurück und zeigt nichts vom Training.",
+  "v10-gym-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: «19:27 offen» in fetter Schmalschrift neben der Hand mit der 20er-Hantel, darunter die Stundenskala mit dem Schieber auf der aktuellen Zeit.",
+   "schwaechen": [
+    "Die linke Hantelkante im Hero ist bei der Bildgrenze hart senkrecht abgeschnitten, der Übergang in die Farbfläche wirkt dort montiert",
+    "Das Formular fällt ab: «dd.mm.yyyy» in fetter Displayschrift mit Standard-Kalendersymbol, das Startfeld ist anders ausgerichtet als Name und E-Mail",
+    "Die abgeblätterten Hanteln und das Dunkelgrün brechen mit der roten Welt und passen nur halb zu einem neuen Gym, zudem fehlt eine Adresse"
+   ]
+  },
+  "ohne-gym-1": {
+   "studio": 6,
+   "ki_look": 4,
+   "beste_stelle": "Der über die volle Breite gebaute, stahlträgerartige EISEN-Schriftzug mit der blauen 24-Stunden-Uhr, die wie eine Hantelscheibe aussieht.",
+   "schwaechen": [
+    "Sichtbare Platzhalter in eckigen Klammern bei Adresse, E-Mail und Telefon lassen die Seite unfertig wirken",
+    "Kein Foto, kein Körper, kein Material: Die kühle Grau-Blau-Welt könnte auch zu einer Uhrenmarke oder einem Amt gehören und macht keine Lust aufs Training",
+    "Nach dem Hero bricht die Spannung ab: 49 in Standard-Grotesk auf Blau mit leerer rechter Hälfte, dann eine Kontaktliste, und «Mitglied werden» führt zu keinem sichtbaren Formular"
+   ]
+  }
+ },
+ {
+  "sieger": "v10-gym-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Rechts macht aus «24 Stunden offen» eine durchgehende Erzählung: die riesige Live-Uhrzeit «19:27 offen» neben der dramatisch beleuchteten 20er-Hantel, dann 168 Eisenstäbe mit der einen roten Stunde, dazu Preisrechner und Anmeldeformular. Links hat mit dem gebauten EISEN-Schriftzug und der Hantelscheiben-Uhr einen starken ersten Schirm, fällt danach aber in eine leere blaue Preisfläche und sichtbare Platzhalter wie «[Strasse Nr.]» ab.",
+  "ohne-gym-1": {
+   "studio": 5.5,
+   "ki_look": 4,
+   "beste_stelle": "Erster Bildschirm: der massive, aus Blöcken gebaute EISEN-Schriftzug über die volle Breite, dazu die blaue Hantelscheibe als 24-Stunden-Uhr mit «19:22 offen».",
+   "schwaechen": [
+    "Sichtbare Platzhalter in eckigen Klammern bei Adresse, E-Mail und Telefon wirken unfertig, und «Mitglied werden» führt zu keinem Formular",
+    "Nach dem Hero kommt kaum noch etwas: die blaue 49er-Fläche ist rechts leer, der Kontaktteil ist reine Standardtypografie",
+    "Kein Foto, kein Material, keine Bewegung beim Laden: die Seite bleibt kühl und macht wenig Lust aufs Training"
+   ]
+  },
+  "v10-gym-1": {
+   "studio": 7.5,
+   "ki_look": 3,
+   "beste_stelle": "Der Hero mit der riesigen Uhrzeit «19:27 offen», dem Stundenregler und der Faust an der 20er-Hantel auf Ochsenblutrot, weitergeführt im Raster der 168 Stäbe mit einer roten Stunde.",
+   "schwaechen": [
+    "Die linke Hantelkante ist im Hero hart abgeschnitten, der Übergang vom Foto zur Farbfläche ist dort sichtbar",
+    "Das Foto der abgeblätterten, rostigen Hanteln passt schlecht zu einem neuen Gym und bricht mit dem Grün die Farbwelt des Heros",
+    "Das Formular fällt ab: «dd.mm.yyyy» in fetter Displayschrift mit klobigem Browser-Kalendersymbol, dazu fehlt eine Adresse"
+   ]
+  }
+ },
+ {
+  "sieger": "v10-gym-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links macht aus «24 Stunden offen» die riesige Live-Uhrzeit «19:27 offen» neben der dramatisch beleuchteten 20er-Hantel und führt die Idee im Raster aus 168 Eisenstäben mit der rot glühenden aktuellen Stunde weiter. Rechts hat mit dem gebauten EISEN-Schriftzug und der blauen 24-Stunden-Scheibe einen starken ersten Schirm, fällt danach aber auf eine blaue Preisfläche und sichtbare Platzhalter wie «[Strasse Nr.]» zurück und zeigt nie ein Gym.",
+  "v10-gym-1": {
+   "studio": 7.5,
+   "ki_look": 3,
+   "beste_stelle": "Der erste Bildschirm: «19:27 offen» in fetter Schmalschrift neben der Faust mit der 20er-Hantel auf Ochsenblutrot, darunter die Stundenskala mit Schieber",
+   "schwaechen": [
+    "Die linke Hantelkante ist im Hero bei der Bildgrenze hart senkrecht abgeschnitten, der Übergang zur Farbfläche wirkt montiert",
+    "Das Foto der abgeblätterten, rostigen Hanteln mit Grünstich passt schlecht zu einem neuen Gym und fällt gegenüber dem Hero-Bild ab",
+    "Das Formular ist unruhig: Das Datumsfeld «dd.mm.yyyy» steht englisch und übergross neben kleinen Labels, und eine Adresse fehlt ganz"
+   ]
+  },
+  "ohne-gym-1": {
+   "studio": 5.5,
+   "ki_look": 4,
+   "beste_stelle": "Der aus Blöcken gebaute, seitenbreite Schriftzug EISEN mit der blauen 24-Stunden-Uhr, die wie eine Hantelscheibe aussieht",
+   "schwaechen": [
+    "Sichtbare Platzhalter in eckigen Klammern bei Adresse, E-Mail und Telefon lassen die Seite unfertig wirken",
+    "Kein Foto, kein Gerät, kein Körper: Die Seite macht keine Lust aufs Training und könnte auch für eine Uhrenmarke oder ein Parkhaus stehen",
+    "Nach dem ersten Schirm bricht die Spannung ab: Die blaue 49-Fläche ist rechts leer, und «Mitglied werden» hat kein Formular als Ziel"
+   ]
+  }
+ }
+]

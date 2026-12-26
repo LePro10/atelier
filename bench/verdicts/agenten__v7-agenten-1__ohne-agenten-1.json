@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v7-agenten-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links wächst der rosa Wartebalken aus der Zeitachse heraus zur riesigen Frage «Darf ich den Heimserver neu starten?», Diagramm und Entscheidung sind ein einziges Bild, das man sofort Kolleginnen zeigt. Rechts ist mit gelbem «4 Agenten brauchen dich»-Kopf, Freigabeliste und Gantt-Tabelle sehr klar und nützlich, bleibt aber in der vertrauten SaaS-Aufteilung aus Seitenleiste, weissen Karten und Badges.",
+  "v7-agenten-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der rosa Balken der Wartezeit, der sich an der 14:32-Linie zur vollbreiten Entscheidungsfläche mit grosser Slab-Schrift öffnet; das Wochenlimit unten greift dieselbe Balkensprache auf.",
+   "schwaechen": [
+    "Kleine, blassgrüne Nebentexte und Modellnamen auf dunklem Grün sind anstrengend zu lesen",
+    "Die geöffnete Frage dominiert so stark, dass die drei anderen Wartenden zu schmalen Zeilen schrumpfen und ihre Fragen nicht zeigen",
+    "Auf dem Handy füllt eine einzige Freigabe den ganzen Schirm, und die fixe Limitleiste schneidet den Befehl an"
+   ]
+  },
+  "ohne-agenten-1": {
+   "studio": 6,
+   "ki_look": 5,
+   "beste_stelle": "Der gelbe Kopf mit der grossen 4 und die Freigabe darunter mit Umfang, Tests, Achtung und Zurück: In Sekunden ist klar, was zu entscheiden ist.",
+   "schwaechen": [
+    "Vertrauter Dashboard-Aufbau aus Seitenleiste, weissen Karten, Badges und kleinem Balkendiagramm, ohne eigene Bildidee",
+    "Gelbe Badges wiederholen sich links und in der Tabelle, dieselben Aufträge stehen doppelt da und nehmen dem Signal die Kraft",
+    "Zeitbalken wirken klein und verloren, die Schrittangaben sitzen losgelöst darunter; auf dem Handy wird es eine lange Liste mit abgeschnittenen Texten"
+   ]
+  }
+ },
+ {
+  "sieger": "v7-agenten-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts wächst das rosa Wartestück aus dem Zeitbalken von «Updates auf dem Heimserver» zu einer grossen Fläche mit der Frage «Darf ich den Heimserver neu starten?», sodass Wartezeit, Agent und Entscheidung ein einziges Bild werden, das man sofort Kolleginnen zeigt. Links ist mit gelbem Kopf «4 Agenten brauchen dich», Freigabeliste und Zeitplan sehr klar und nützlich, bleibt aber mit weissen Karten, Petrol-Balken und kleinem Säulendiagramm ein ordentliches Standard-Dashboard.",
+  "ohne-agenten-1": {
+   "studio": 6,
+   "ki_look": 4,
+   "beste_stelle": "Der gelbe Block mit der grossen 4 und «Agenten brauchen dich», dessen Gelb sich als Wartezeit in den Balken des Zeitplans wiederholt.",
+   "schwaechen": [
+    "Weisse Karten auf Graublau, Pillen-Etiketten und das Säulendiagramm «Wochenlimit» wirken wie ein vertrautes SaaS-Muster ohne eigene Handschrift",
+    "Gelbe Etiketten stehen doppelt in Seitenspalte und Zeitplan, dadurch konkurrieren acht Signale und keine Entscheidung ragt wirklich heraus",
+    "Auf dem Handy stapeln sich Balken, Schritt, Etikett und Modell pro Auftrag zu langen Blöcken, dazu abgeschnittene Texte wie «Zusammenf…» und «Lädt in 1,1…»"
+   ]
+  },
+  "v7-agenten-1": {
+   "studio": 9,
+   "ki_look": 2,
+   "beste_stelle": "Die rosa Fläche, die sich aus dem wartenden Balkenstück bei 14:32 auffaltet und die Agentenfrage in grosser, charaktervoller Schrift stellt; beim Laden öffnet sie sich sichtbar aus der Zeile.",
+   "schwaechen": [
+    "Nebentexte wie «Wandelt startseite-gross-21.jpg um» und die Modellnamen sind klein und in gedämpftem Grün auf Dunkelgrün eher schwach lesbar",
+    "Die geöffnete Frage nimmt so viel Raum ein, dass die drei anderen wartenden Aufträge nur schmale Zeilen ohne ihre konkrete Frage bleiben",
+    "Auf dem Handy füllt eine einzige Frage den ganzen ersten Schirm, und die feste Leiste mit 64 % schneidet den Befehl «sudo systemctl reboot» an"
+   ]
+  }
+ },
+ {
+  "sieger": "v7-agenten-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links wächst der rosa Wartebalken von «Updates auf dem Heimserver» direkt aus der Zeitachse zur riesigen Frage «Darf ich den Heimserver neu starten?» auf, Daten und Entscheidung werden so zu einer einzigen, einprägsamen Form. Rechts ist mit gelbem «4 Agenten brauchen dich»-Block, Seitenleiste und Gantt-Tabelle sehr klar und nützlich, sieht aber mit weissen Karten, Pillen und Balkendiagramm wie ein gutes Standard-SaaS-Werkzeug aus.",
+  "v7-agenten-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der rosa Balken, der sich aus der Zeitachse trichterförmig zur grossen Freigabefrage öffnet, auf dem Desktop wie auf dem Handy, und beim Laden sichtbar aufklappt.",
+   "schwaechen": [
+    "Die Nebentexte in den Zeilen und unter «Heute fertig» sind klein und in blassem Grün auf Dunkelgrün anstrengend zu lesen",
+    "Die offene Frage nimmt so viel Platz ein, dass die drei anderen wartenden Aufträge nur als schmale Zeilen erscheinen und ihre Frage nicht zeigen",
+    "Auf dem Handy füllt eine einzige Freigabe den ganzen Schirm, und die fixe Limitleiste schneidet den Befehl «sudo systemctl reboot» an"
+   ]
+  },
+  "ohne-agenten-1": {
+   "studio": 6,
+   "ki_look": 5,
+   "beste_stelle": "Der gelbe Block mit der grossen 4 und die Warteliste darunter: Man weiss sofort, wer etwas braucht, und hat mit Umfang, Tests, Achtung und Zurück alles für die Entscheidung.",
+   "schwaechen": [
+    "Weisse Karten auf Graublau, gelbe Pillen und ein kleines Balkendiagramm wirken wie ein vertrautes Dashboard-Muster ohne eigene Bildidee",
+    "Wartende Aufträge stehen doppelt, links in der Liste und rechts in der Tabelle, und die vielen gleich starken gelben Etiketten schwächen das Signal",
+    "Auf dem Handy wird es eine lange Liste mit abgeschnittenen Texten («Lädt in 1,1…», «Empfeh…») und gestapelten Statuszeilen, beim Laden bewegt sich nichts"
+   ]
+  }
+ }
+]

@@ -1,0 +1,139 @@
+<!doctype html>
+<!--
+WOFÜR  Übersicht → Detail, bei der dasselbe Bild weiterlebt: Portfolio, Immobilien, Rezepte, Produkte.
+WIRKT, WEIL  das Bild nie verschwindet, es bekommt nur mehr Platz. Dahinter läuft das Becken voll: Die neue Seite steigt als Wasserlinie
+  in Projektfarbe auf (Vorhang). Reihenfolge: Bild fährt an, Wasser folgt 90 ms später, Schrift taucht auf, wenn das Bild fast steht.
+  Zurück läuft alles rückwärts ab. Die Bahnen selbst geben unter dem Zeiger nach, die Leinen federn.
+NICHT NEHMEN, WENN  Liste und Detail kein gemeinsames Bild haben oder jemand 30 Einträge am Stück prüft (dann höchstens 250 ms).
+STELLSCHRAUBEN  DAUER 700–1050 ms · KURVE (.72,0,.12,1) · WELLE 2–6 % Höhe, Versatz des Wassers 60–140 ms · Bahnbreite unter dem
+  Zeiger 1.8–3 · Leinen: Feder 90–160, Dämpfung 10–16.
+STOLPERFALLEN  object-fit-Bilder verziehen sich zwischen zwei Formaten: hier hat das benannte <img> auf beiden Seiten dasselbe
+  Seitenverhältnis, beschnitten wird der Gruppen-Schnappschuss (clip-path auf ::view-transition-group). · view-transition-name darf im
+  Moment der Aufnahme nur einmal vorkommen: vorher setzen, im Update umhängen, danach löschen. · Schrift über dem Bild braucht einen eigenen Namen, sonst liegt sie bis zum Schluss darunter. · Zurück-Taste (popstate) muss
+  denselben Weg gehen. · Scroll im Update auf 0. · Bild vorher decode()n, sonst blitzt es. · Schneller Doppelklick: laufenden Übergang überspringen.
+HANDY / WENIGER BEWEGUNG  Bahnen liegen quer, Antippen öffnet direkt. Reduziert: nur kurze Überblendung. Ohne View Transitions
+  übernimmt ein FLIP mit derselben Rechnung (zum Prüfen: ?flip an die Adresse hängen).
+Fotos: Unsplash (Nickson, Makely, Hoogenboom, Rivers) und Burst. Büro und Bäder sind erfunden.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beckenrand – Architektur für Bäder</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.2.6/standard.css">
+<style>
+:root{--farbe:#fff;--ink:#0a0d10;--dauer:950ms;--kurve:cubic-bezier(.72,0,.12,1);--fuss:clamp(92px,11.5svh,108px)}
+*{box-sizing:border-box;margin:0}
+html{background:#fff}body{font:450 18px/1.45 "Mona Sans Variable",system-ui,sans-serif;color:var(--ink);background:var(--farbe);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+/* Liste: fünf Bahnen */
+.liste{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#fff;color:#0a0d10}
+.kopf{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px clamp(16px,2.2vw,32px);height:76px}
+.kopf h1,.kopf strong{font-weight:850;font-stretch:122%;font-size:25px;letter-spacing:-.035em;line-height:1}.kopf p{font-weight:550}
+.becken{position:absolute;inset:76px 0 0}
+.bahn{position:absolute;inset:0;pointer-events:none;outline:0}
+.feld{position:absolute;inset:0 0 var(--fuss);overflow:hidden;pointer-events:auto;clip-path:inset(0 calc(80% - var(--i)*20%) 0 calc(var(--i)*20%));will-change:clip-path;cursor:pointer}
+.feld img{position:absolute;top:0;left:calc(var(--i)*20% + 10%);height:100%;aspect-ratio:3/2;width:auto;margin-left:calc((100svh - 76px - var(--fuss))*-.75);will-change:transform;display:block;max-width:none}
+.schild{position:absolute;left:calc(var(--i)*20%);bottom:0;height:var(--fuss);width:20%;padding:16px 10px 0 clamp(16px,1.5vw,24px);will-change:transform;white-space:nowrap}
+.schild b{display:block;font-weight:850;font-stretch:112%;font-size:clamp(20px,1.95vw,31px);letter-spacing:-.04em;line-height:1.1}.schild em{font-style:normal;font-weight:650;display:inline-block;margin-right:12px}.schild small{font-size:17px}
+.bahn:focus-visible .schild b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.leine{position:absolute;top:0;bottom:var(--fuss);left:0;width:18px;margin-left:-9px;z-index:3;pointer-events:none;will-change:transform;background:repeating-linear-gradient(180deg,#e8241f 0 26px,#b81613 28px 29px,#fff 30px 56px,#cfd6da 58px 59px);-webkit-mask:repeating-linear-gradient(180deg,#000 0 27px,transparent 27.6px 29.4px);mask:repeating-linear-gradient(180deg,#000 0 27px,transparent 27.6px 29.4px);border-radius:9px;box-shadow:inset 5px 0 5px -3px rgba(255,255,255,.7),inset -5px 0 6px -2px rgba(0,0,0,.35)}
+/* Detail */
+.detail{min-height:100svh;color:var(--ink);background:var(--farbe)}
+.rahmen{position:relative;height:66svh;min-height:330px;overflow:hidden}
+.rahmen img{position:absolute;left:50%;top:50%;width:max(100%,calc(66svh*1.5));height:auto;aspect-ratio:3/2;transform:translate(-50%,-50%);max-width:none;display:block}
+.zurueck{position:fixed;z-index:5;left:clamp(16px,2.2vw,32px);top:20px;background:#fff;color:#0a0d10;height:48px;padding:0 22px 0 18px;border-radius:24px;font-weight:700;display:flex;align-items:center;gap:10px;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}.zurueck:hover{transform:translateX(-4px)}
+.gross{font-weight:880;font-stretch:125%;font-size:clamp(50px,11.6vw,196px);line-height:.84;letter-spacing:-.065em;padding:0 clamp(12px,1.8vw,26px);margin-top:-.42em;position:relative;z-index:2;white-space:nowrap;color:var(--ink)}
+.gross span{display:inline-block}
+.zeile{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:clamp(20px,3.4vw,56px);padding:clamp(30px,5vh,56px) clamp(16px,2.2vw,32px) 9vh;align-items:start}
+.zeile h2{font-weight:700;font-stretch:105%;font-size:clamp(25px,2.35vw,38px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.mass{font-weight:850;font-stretch:120%;font-size:clamp(54px,6vw,96px);line-height:.85;letter-spacing:-.05em;display:block;width:max-content}
+.naechst{display:block;position:relative;height:30svh;min-height:190px;overflow:hidden;cursor:pointer}
+.naechst img{position:absolute;left:0;top:50%;width:100%;aspect-ratio:3/2;transform:translateY(-50%);transition:scale 1s cubic-bezier(.16,1,.3,1)}.naechst:hover img{scale:1.05}
+.naechst b{position:absolute;left:0;bottom:0;background:#fff;color:#0a0d10;padding:14px 26px 16px clamp(16px,2.2vw,32px);font-weight:850;font-stretch:112%;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.04em;z-index:2}
+/* Auftauchen der Schrift, nur nach einem Wechsel */
+.neu .gross span{animation:auf .85s cubic-bezier(.16,1.12,.3,1) backwards;animation-delay:calc(430ms + var(--n)*34ms)}
+.neu .zeile>*{animation:auf2 .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(680ms + var(--n)*80ms)}
+.neu .zurueck{animation:auf2 .5s cubic-bezier(.16,1,.3,1) .8s backwards}
+@keyframes auf{from{transform:translateY(.75em) rotate(7deg);opacity:0}30%{opacity:1}}@keyframes auf2{from{transform:translateY(34px);opacity:0}}
+/* View Transitions: Bild fährt, Wasser steigt, sonst nichts */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(bild){animation-duration:var(--dauer);animation-timing-function:var(--kurve);z-index:3}
+::view-transition-old(bild),::view-transition-new(bild){animation:none;mix-blend-mode:normal;width:100%;height:100%}
+::view-transition-old(bild){opacity:0}
+.gross{view-transition-name:titel}.zurueck{view-transition-name:knopf}
+::view-transition-group(titel),::view-transition-group(knopf){animation:none;z-index:4}::view-transition-new(titel),::view-transition-new(knopf){animation:none}
+::view-transition-old(titel),::view-transition-old(knopf){animation:weg .22s ease-in both}@keyframes weg{to{opacity:0;transform:translateY(20px)}}
+.runter::view-transition-old(root){z-index:2}.runter::view-transition-new(root){z-index:1}
+#flut{position:fixed;inset:0;z-index:40;pointer-events:none}#klon{position:fixed;z-index:50;left:0;top:0;transform-origin:0 0;pointer-events:none;display:block;max-width:none}
+@media(max-width:760px){:root{--fuss:0px}
+ .kopf{height:64px;padding:18px 16px}.kopf p{font-size:15.5px;white-space:nowrap}.kopf p span{display:none}.kopf h1{font-size:22px}.becken{inset:64px 0 0}
+ .feld{clip-path:inset(calc(var(--i)*20%) 0 calc(80% - var(--i)*20%) 0)}.feld img{left:0;margin:0;width:100%;height:auto;top:calc(var(--i)*20% + 10%);translate:0 -50%}
+ .schild{left:0;top:calc(var(--i)*20%);bottom:auto;height:auto;width:auto;background:#fff;padding:7px 14px 8px 16px}.schild small{display:none}.schild b{font-size:21px;display:inline-block;margin-right:10px}.schild em{margin:0}
+ .leine{left:0;right:0;top:0;bottom:auto;width:auto;height:14px;margin:-7px 0 0;background:repeating-linear-gradient(90deg,#e8241f 0 22px,#b81613 23px 24px,#fff 25px 46px,#cfd6da 47px 48px);-webkit-mask:repeating-linear-gradient(90deg,#000 0 22.4px,transparent 23px 24.6px);mask:repeating-linear-gradient(90deg,#000 0 22.4px,transparent 23px 24.6px);box-shadow:inset 0 4px 4px -2px rgba(255,255,255,.7),inset 0 -4px 5px -2px rgba(0,0,0,.35)}
+ .rahmen{height:58svh}.rahmen img{width:max(100%,calc(58svh*1.5))}.gross{font-size:var(--mg,15vw)}.zeile{grid-template-columns:1fr;gap:26px;padding-bottom:56px}
+ .naechst img{width:auto;height:100%;left:50%;transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:reduce){.neu *{animation:none!important}::view-transition-group(*){animation-duration:.01ms!important}::view-transition-old(root){animation:-ua-view-transition-fade-out .2s!important}::view-transition-new(root){animation:-ua-view-transition-fade-in .2s!important}}
+</style></head><body>
+<section class="liste"><header class="kopf"><h1>Beckenrand</h1><p>Architektur für Bäder<span>, Basel</span></p></header><nav class="becken" aria-label="Projekte"><a class="bahn" href="#/bahn" data-i="0" style="--i:0"><span class="feld"><img src="medien/griff-bad-bahn.webp" alt="Luftbild: ein tiefblaues 50-Meter-Becken mit Schwimmern, ringsum heller Beton" draggable="false"></span><span class="schild"><b>Rheinau</b><em>50 m</em><small>Basel, 2016</small></span></a><a class="bahn" href="#/sprung" data-i="1" style="--i:1"><span class="feld"><img src="medien/griff-bad-sprung.webp" alt="Sprungbrett über einem dunkelgrünen Becken unter Bäumen" draggable="false"></span><span class="schild"><b>Waldeck</b><em>18 m</em><small>Freiburg, 2019</small></span></a><a class="bahn" href="#/ecke" data-i="2" style="--i:2"><span class="feld"><img src="medien/griff-bad-ecke.webp" alt="Beckenecke von oben, Natursteinplatten und Liegen im Abendlicht" draggable="false"></span><span class="schild"><b>Sonnhalde</b><em>25 m</em><small>Brig, 2021</small></span></a><a class="bahn" href="#/dach" data-i="3" style="--i:3"><span class="feld"><img src="medien/griff-bad-dach.webp" alt="Dachterrasse mit Pool und Sonnenschirmen bei Sonnenuntergang" draggable="false"></span><span class="schild"><b>Terrasse Süd</b><em>22 m</em><small>Lugano, 2023</small></span></a><a class="bahn" href="#/rinne" data-i="4" style="--i:4"><span class="feld"><img src="medien/griff-bad-rinne.webp" alt="Türkisfarbenes Wasser an einer hellen Beckenkante" draggable="false"></span><span class="schild"><b>Kalkbad</b><em>33 m</em><small>Genf, 2025</small></span></a></nav></section>
+<article class="detail" hidden><button class="zurueck"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8H3M9 2 3 8l6 6"/></svg>Alle Bäder</button>
+ <div class="rahmen"><img alt=""></div><h1 class="gross"></h1>
+ <div class="zeile"><div style="--n:0"><span class="mass"></span></div><h2 style="--n:1"></h2><p style="--n:2"></p></div>
+ <a class="naechst" href="#"><img alt=""><b></b></a></article>
+<script>
+const B=[{"id": "bahn", "n": "Rheinau", "o": "Basel", "m": "50 m", "j": "2016", "c": "#18a9de", "k": "#00222e", "a": "Freibad, acht Bahnen", "s": "Acht Bahnen, eine Kante, kein Geländer zu viel.", "t": "Das Becken liegt 40 Zentimeter tiefer als der Rhein nebenan. Bei Hochwasser laufen beide zusammen, das ist so gewollt und dauert im Schnitt vier Tage pro Jahr.", "alt": "Luftbild: ein tiefblaues 50-Meter-Becken mit Schwimmern, ringsum heller Beton"}, {"id": "sprung", "n": "Waldeck", "o": "Freiburg", "m": "18 m", "j": "2019", "c": "#0c4a3c", "k": "#e9fff4", "a": "Quellbecken im Garten", "s": "Das Wasser ist dunkel, weil der Wald sich darin spiegelt.", "t": "Kein Chlor, keine Fliesen: Quellwasser, Kies und ein Brett von 1961, das wir nur geschliffen haben. Wer springt, sieht den Grund erst unter Wasser.", "alt": "Sprungbrett über einem dunkelgrünen Becken unter Bäumen"}, {"id": "ecke", "n": "Sonnhalde", "o": "Brig", "m": "25 m", "j": "2021", "c": "#14425c", "k": "#ffdcb4", "a": "Hofbad, 25 Meter", "s": "Die Ecke ist der beste Platz, also bekam sie eine Treppe.", "t": "Der Naturstein stammt aus dem Abbruch der alten Garderoben. 412 Platten, jede von Hand gelegt, drei davon verkehrt herum. Wir verraten nicht welche.", "alt": "Beckenecke von oben, Natursteinplatten und Liegen im Abendlicht"}, {"id": "dach", "n": "Terrasse Süd", "o": "Lugano", "m": "22 m", "j": "2023", "c": "#3b1407", "k": "#ffb27d", "a": "Dachbad über der Stadt", "s": "Die Sonne geht genau am Beckenende unter, zweimal im Jahr.", "t": "Zweiundzwanzig Meter Wasser auf einem Parkhaus: 310 Tonnen, verteilt auf sechs Stützen, die vorher schon da waren.", "alt": "Dachterrasse mit Pool und Sonnenschirmen bei Sonnenuntergang"}, {"id": "rinne", "n": "Kalkbad", "o": "Genf", "m": "33 m", "j": "2025", "c": "#8fe0cd", "k": "#05312a", "a": "Sanierung, Becken von 1934", "s": "Neunzig Jahre Kalk, und darunter das schönste Grün.", "t": "Wir wollten neu verputzen. Dann haben wir eine Stunde lang ins Wasser geschaut und nur die Rinne erneuert.", "alt": "Türkisfarbenes Wasser an einer hellen Beckenkante"}];
+const DAUER=950,KURVE='cubic-bezier(.72,0,.12,1)',WELLE=4.2,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,kannVT=!!document.startViewTransition&&!location.search.includes('flip');
+const liste=$('.liste'),detail=$('.detail'),becken=$('.becken'),bahnen=$$('.bahn'),html=document.documentElement;let offen=null,laufend=null;
+/* ---------- Bahnen: sechs Leinen als Federn ---------- */
+becken.insertAdjacentHTML('beforeend','<i class="leine"></i>'.repeat(4));const leinen=$$('.leine'),bild=bahnen.map(b=>b.querySelector('img')),feld=bahnen.map(b=>b.querySelector('.feld')),schild=bahnen.map(b=>b.querySelector('.schild'));
+const x=[0,1,2,3,4,5].map(i=>i/5),v=Array(6).fill(0);let heiss=-1,L=1,quer=false,laeuft=false,vor=0;
+function masse(){quer=innerWidth<=760;L=quer?becken.clientHeight:becken.clientWidth;male();wach()}
+function male(){for(let i=0;i<5;i++){const a=x[i]*100,b=100-x[i+1]*100,m=((x[i]+x[i+1])/2-(i+.5)/5)*L;
+  feld[i].style.clipPath=quer?`inset(${a}% 0 ${b}% 0)`:`inset(0 ${b}% 0 ${a}%)`;bild[i].style.transform=quer?`translate3d(0,${m}px,0)`:`translate3d(${m*.82}px,0,0)`;
+  const s=(x[i]-i/5)*L;schild[i].style.transform=quer?`translate3d(0,${s}px,0)`:`translate3d(${s}px,0,0)`;if(i<4){const p=x[i+1]*L;leinen[i].style.transform=quer?`translate3d(0,${p}px,0)`:`translate3d(${p}px,0,0) rotate(${v[i+1]*.35}deg)`}}}
+function takt(t){const dt=Math.min(.032,(t-vor)/1000||.016);vor=t;const w=bahnen.map((_,i)=>i===heiss?(quer?1.5:2.35):1),s=w.reduce((a,b)=>a+b);let z=0,still=true;
+ for(let i=1;i<5;i++){z+=w[i-1]/s;for(let k=0;k<2;k++){v[i]+=((z-x[i])*118-v[i]*12.5)*dt/2;x[i]+=v[i]*dt/2}if(Math.abs(z-x[i])>.0003||Math.abs(v[i])>.0006)still=false}
+ male();if(still){laeuft=false;return}requestAnimationFrame(takt)}
+const wach=()=>{if(!laeuft&&!liste.hidden){laeuft=true;vor=performance.now();requestAnimationFrame(takt)}};
+bahnen.forEach((b,i)=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){heiss=i;wach()}});b.addEventListener('focus',()=>{if(b.matches(':focus-visible')){heiss=i;wach()}});b.addEventListener('blur',()=>{heiss=-1;wach()});b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();geh(i)})});
+becken.addEventListener('pointerleave',()=>{heiss=-1;wach()});
+/* ---------- Inhalt ---------- */
+function fuelle(i){const b=B[i],n=B[(i+1)%5];html.style.setProperty('--farbe',b.c);html.style.setProperty('--ink',b.k);const im=$('.rahmen img');im.src=`medien/griff-bad-${b.id}.webp`;im.alt=b.alt;
+ const g=$('.gross');g.setAttribute('aria-label',b.n);g.style.setProperty('--mg',Math.min(19,128/b.n.length)+'vw');g.innerHTML=[...b.n].map((c,k)=>`<span aria-hidden="true" style="--n:${k}">${c===' '?'&nbsp;':c}</span>`).join('');
+ $('.mass').textContent=b.m;$('.zeile h2').textContent=b.s;$('.zeile p').textContent=`${b.a}, ${b.o} ${b.j}. ${b.t}`;const w=$('.naechst');w.href='#/'+n.id;w.querySelector('img').src=`medien/griff-bad-${n.id}.webp`;w.querySelector('b').textContent='Weiter nach '+n.o;document.title=b.n+' – Beckenrand'}
+function zeige(i){offen=i;liste.hidden=i!==null;detail.hidden=i===null;if(i!==null)fuelle(i);else{html.style.setProperty('--farbe','#fff');html.style.setProperty('--ink','#0a0d10');document.title='Beckenrand – Architektur für Bäder';x.forEach((_,k)=>{x[k]=k/5;v[k]=0});heiss=-1;masse()}scrollTo(0,0)}
+/* ---------- Rechnung für beide Wege: volles Bild + sichtbarer Ausschnitt ---------- */
+function mass(img){const r=img.getBoundingClientRect(),f=img.closest('.feld,.rahmen,.naechst'),q=f.getBoundingClientRect();let t=q.top,l=q.left,b=q.bottom,re=q.right;
+ if(f.classList.contains('feld')){const i=feld.indexOf(f);if(quer){t=q.top+x[i]*q.height;b=q.top+x[i+1]*q.height}else{l=q.left+x[i]*q.width;re=q.left+x[i+1]*q.width}}
+ const p=(n,g)=>(Math.max(0,n)/g*100).toFixed(3)+'%';return{r,clip:`inset(${p(t-r.top,r.height)} ${p(r.right-re,r.width)} ${p(r.bottom-b,r.height)} ${p(l-r.left,r.width)})`}}
+/* Wasserlinie: gleich viele Punkte in jedem Bild, damit clip-path sauber dazwischen rechnet */
+function wasser(auf){const K=12,P=20,f=[];for(let k=0;k<=K;k++){const u=k/K,h=112-u*124,a=WELLE*Math.sin(Math.PI*u)**.7,pt=[];for(let i=0;i<=P;i++){const s=i/P;pt.push(`${(s*100).toFixed(1)}% ${(h+a*Math.sin(s*7.5+u*8)+a*.45*Math.sin(s*15-u*11)).toFixed(2)}%`)}f.push({clipPath:`polygon(${pt.join(',')},100% 112%,0% 112%)`})}return auf?f:f.reverse()}
+/* ---------- Wechsel ---------- */
+async function wechsle(i,von,nachher,auf){
+ if(laufend){laufend.skipTransition?.();laufend=null}
+ if(von)await Promise.resolve(von.decode?.()).catch(()=>{});
+ if(ruhig&&!kannVT){zeige(i);return}
+ const A=von&&mass(von);
+ if(kannVT){if(von)von.style.viewTransitionName='bild';html.classList.toggle('runter',!auf);let ziel,Z;
+  const vt=laufend=document.startViewTransition(async()=>{if(von)von.style.viewTransitionName='';zeige(i);detail.classList.toggle('neu',auf);ziel=nachher();if(ziel){await ziel.decode?.().catch(()=>{});ziel.style.viewTransitionName='bild';Z=mass(ziel)}});
+  vt.ready.then(()=>{if(ruhig)return;if(A&&Z)html.animate({clipPath:[A.clip,Z.clip]},{duration:DAUER,easing:KURVE,fill:'both',pseudoElement:'::view-transition-group(bild)'});
+   html.animate(wasser(auf),{duration:DAUER-(auf?60:120),delay:auf?90:0,easing:'cubic-bezier(.5,.05,.25,1)',fill:'both',pseudoElement:auf?'::view-transition-new(root)':'::view-transition-old(root)'})}).catch(()=>{});
+  await vt.finished.catch(()=>{});if(ziel)ziel.style.viewTransitionName='';if(laufend===vt)laufend=null;return}
+ /* Rückfall: FLIP mit Klon, Wasser als eigene Fläche */
+ const fl=document.createElement('div');fl.id='flut';fl.style.background=i===null?'#fff':B[i].c;const k=von&&von.cloneNode();document.body.append(fl);const o={duration:DAUER,easing:KURVE,fill:'both'};
+ if(k){k.id='klon';k.removeAttribute('style');k.style.cssText=`width:${A.r.width}px;height:${A.r.height}px;transform:translate(${A.r.left}px,${A.r.top}px);clip-path:${A.clip}`;document.body.append(k);von.style.visibility='hidden'}
+ const steig=fl.animate(wasser(true),{duration:DAUER*.62,easing:'cubic-bezier(.5,.05,.3,1)',fill:'both'});
+ // Ziel vorab messen: kurz umschalten, messen, zurückschalten, alles im selben Bild
+ const alt=offen,ys=scrollY;zeige(i);const ziel=nachher(),Z=ziel&&mass(ziel);if(alt!==i){zeige(alt);scrollTo(0,ys)}
+ const fahrt=k&&Z&&k.animate([{transform:`translate(${A.r.left}px,${A.r.top}px) scale(1)`,clipPath:A.clip},{transform:`translate(${Z.r.left}px,${Z.r.top}px) scale(${Z.r.width/A.r.width})`,clipPath:Z.clip}],o);
+ await steig.finished;if(von)von.style.visibility='';zeige(i);detail.classList.toggle('neu',auf);fl.remove();if(fahrt)await fahrt.finished;k?.remove()}
+const geh=(i,hist=true)=>{if(i===offen)return;const von=offen===null?bild[i]:$('.naechst img');if(hist)history.pushState({i},'',`#/${B[i].id}`);return wechsle(i,von,()=>$('.rahmen img'),true)};
+const zurueck=()=>{const i=offen;if(i===null)return;return wechsle(null,$('.rahmen img'),()=>{masse();return bild[i]},false).then(()=>bahnen[i].focus({preventScroll:true}))};
+$('.naechst').addEventListener('click',e=>{e.preventDefault();geh((offen+1)%5)});$('.zurueck').onclick=()=>{history.pushState({},'',location.pathname+location.search);zurueck()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&offen!==null)$('.zurueck').click()});
+const ausAdresse=()=>{const k=B.findIndex(b=>'#/'+b.id===location.hash);return k<0?null:k};
+addEventListener('popstate',()=>{const i=ausAdresse();if(i===offen)return;if(i===null)zurueck();else if(offen===null)geh(i,false);else wechsle(i,null,()=>$('.rahmen img'),true)});
+addEventListener('resize',()=>{if(!liste.hidden)masse()});
+const start=ausAdresse();if(start!==null){zeige(start)}else{masse();
+ if(!ruhig){[0,.06,.17,.33,.6,1].forEach((p,i)=>{if(i>0&&i<5)x[i]=p});male();wach()}} // Auftritt: Leinen schnellen in Position
+</script></body></html>

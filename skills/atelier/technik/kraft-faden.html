@@ -1,0 +1,162 @@
+<!doctype html>
+<!--
+WOFÜR  Ein Faden, der wirklich durch die Seite führt: Textil, Reparatur, Handwerk, Kabel, Lieferkette, jede Geschichte mit «aus A wird B».
+WIRKT, WEIL  es EIN Faden ist: Oben trennt er Masche um Masche einen Pullover auf, trägt in der Mitte die Bilder als Wäscheleine und
+  strickt unten eine Mütze. Zieht man daran, ribbelt der Pullover weiter, lässt man los, strickt er zurück. Farbe, Drall und Krause
+  hängen am Material und wandern beim Ziehen mit; nur so sieht man, dass etwas läuft.
+NICHT NEHMEN, WENN  die Seite viel Text hat (der Faden kreuzt sie) oder der Faden nur Dekoration ohne Anfang und Ende wäre.
+STELLSCHRAUBEN  MASCHEN 40–56 je Breite (Handy 26–32) · ZUG .2–.4 Maschen je gezogenem px · SCHWERE 1400–2600 · LUFT 1.03–1.2 (Fadenlänge
+  je Abstand) · DICKE .2–.26 der Maschenbreite · RUNDEN 10–18 (weniger = Gummi)
+STOLPERFALLEN  Zeichenfläche nicht fixed: Der Faden rutscht beim Scrollen gegen den Inhalt. Sie liegt in der Seite, ist höher als der
+  Schirm und wird je Bild nachgeschoben. · Maschen verschlingen sich nur, wenn die Höhe z je Kurve wechselt (Tiefentest). · Ränder über
+  SAMPLE_ALPHA_TO_COVERAGE glätten, mit Mischen gäbe es Säume an jeder Kreuzung. · Nägel misst man bei Grössenänderung, nie je Bild. ·
+  Am Finger: nur in Fadennähe das Scrollen sperren (touchstart, nicht passiv).
+HANDY / WENIGER BEWEGUNG  weniger Maschen, Leine im Zickzack mit je einem Bild. Reduziert: Der Faden hängt still, folgt nur dem Scrollen.
+Fotos: Pexels. Schrift: Pally (Fontshare, FFL).
+-->
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribelwerk, aus alten Pullovern</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=pally@400,500,700&display=swap">
+<style>
+:root{--wand:#f2b92d;--tinte:#43152f;--rot:#c41c42;--rand:clamp(18px,3.4vw,60px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wand);color:var(--tinte);font:500 clamp(1.05rem,1.25vw,1.3rem)/1.45 Pally,"Arial Rounded MT Bold",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#seite{position:relative;overflow:clip}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:.94}
+section{position:relative;z-index:1}
+.kopf{height:100svh;min-height:620px;padding:clamp(18px,2.4vw,36px) var(--rand);display:flex;flex-direction:column}
+.kopf>p:first-child{display:flex;justify-content:space-between;font-weight:700}
+h1{font-size:clamp(4rem,11.6vw,13rem);margin-top:auto}
+.kopf .text{max-width:24em;margin:1.1em 0 .3em}
+#meter{font-weight:700;font-variant-numeric:tabular-nums}
+.leine{height:1190px;padding:110px var(--rand) 0}
+.leine h2,.neu h2{font-size:clamp(2.6rem,5.9vw,6.6rem)}
+.leine .oben{max-width:min(60vw,900px)}.leine p{max-width:27em;margin-top:1.1em}
+.neu{min-height:860px;padding:60px var(--rand) 90px;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+.neu div{grid-column:2}
+.neu p{max-width:24em;margin:1.1em 0 1.5em}
+.kn{display:inline-block;background:var(--tinte);color:#ffe9b0;text-decoration:none;font-weight:700;padding:.8em 1.3em;border-radius:99px;transition:background .2s}.kn:hover{background:var(--rot);color:#fff}.kn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* Dinge am Faden: Bild unter der Zeichenfläche, Klammer darüber */
+.foto,.klammer,.nagel{position:absolute;left:0;top:0}
+.foto{z-index:2;width:var(--fb);margin-left:calc(var(--fb)/-2);background:#fffaf0;padding:10px 10px 12px;box-shadow:0 18px 26px -10px #7a4a0088,0 2px 4px #7a4a0044;transform-origin:50% -4px;margin-top:4px;will-change:transform}
+.foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}.foto figcaption{padding-top:9px;font-size:1.02rem;line-height:1.25}
+.klammer{z-index:4;width:15px;height:46px;margin:-17px 0 0 -7.5px;transform-origin:50% 17px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,#d99b55,#f0c48a 40%,#b87a3c);box-shadow:2px 5px 6px #7a4a0066;will-change:transform}
+.klammer::after{content:"";position:absolute;left:-2px;right:-2px;top:17px;height:5px;border-radius:2px;background:#8d8f94;box-shadow:0 -1px #d7d9dd}
+.nagel{z-index:4;width:22px;height:22px;margin:-6px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 6%,#e2476a 22%,#a51235 62%,#6d0b25);box-shadow:5px 9px 9px #7a4a0077}
+#c{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;will-change:transform}
+html.greifbar,html.greifbar *{cursor:grab}html.haelt,html.haelt *{cursor:grabbing;user-select:none;-webkit-user-select:none}
+:root{--fb:min(23vw,330px)}
+@media(max-width:760px){:root{--fb:58vw}h1{font-size:23vw;margin-top:0;order:-1}.kopf>p:first-child{order:-2;margin-bottom:26px}.kopf>p:first-child span+span{display:none}.kopf .text{margin-top:auto;max-width:86%}
+ .leine{height:1690px;padding-top:70px}.leine .oben{max-width:88%}.neu{grid-template-columns:1fr;min-height:940px;padding-top:470px;align-items:start}.neu div{grid-column:1}}
+</style></head><body><div id="seite">
+<section class="kopf" id="kopf"><p><span>Ribelwerk, Langnau</span><span>Wolle aus getragenen Pullovern</span></p>
+  <h1>Zieh am<br>Faden.</h1><p class="text">Ribeln heisst auftrennen. Wir nehmen deinen alten Pullover auseinander und stricken aus derselben Wolle etwas, das du wieder trägst.</p><p><span id="meter">0</span> von 1240 Metern aufgetrennt</p></section>
+<section class="leine" id="leine"><div class="oben"><h2>Gewaschen, gestreckt, getrocknet.</h2><p>Getragene Wolle ist kraus wie nasses Haar. Nach einem lauwarmen Bad und drei Tagen an der Leine ist sie wieder glatt.</p></div></section>
+<section class="neu" id="neu"><div><h2>Aus einem Pullover werden drei Mützen.</h2><p>Du schickst ihn ein, wir schicken sie zurück, spätestens nach drei Wochen. Die Streifen bleiben, nur die Reihenfolge überlassen wir dem Faden.</p><a class="kn" href="mailto:post@ribelwerk.example">Pullover einschicken, 68 Franken</a></div></section>
+<figure class="foto"><img src="medien/kraft-stapel.webp" alt="Stapel getragener Strickpullover"><figcaption>Montag, vierzehn Stück</figcaption></figure>
+<figure class="foto"><img src="medien/kraft-straenge.webp" alt="Wollknäuel im Korb, daneben eine Mütze"><figcaption>Mittwoch, wieder glatt</figcaption></figure>
+<figure class="foto"><img src="medien/kraft-stricken.webp" alt="Hände stricken mit rotem Garn"><figcaption>Freitag, auf der Nadel</figcaption></figure>
+<canvas id="c" aria-hidden="true"></canvas>
+</div>
+<script>
+const $ = s => document.querySelector(s), ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, klamm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), glatt = x => (x = klamm(x)) * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
+const FARBEN = [[196, 28, 66], [250, 240, 224], [240, 132, 158], [72, 22, 50], [222, 74, 40]].map(c => c.map(x => x / 255));      // Himbeer, Rohweiss, Rosa, Aubergine, Ziegel
+const ZUG = .3, SCHWERE = 2000, RUNDEN = 14, UEBER = 170;
+let klein, MASCHEN, W, H, R, pulli, muetze, naegel = [], spannen = [], haenger = [], seiteH;
+
+/* ---------- Gestrick: eine einzige Kurve, Masche für Masche. z wechselt, damit sich die Schlaufen verschlingen ---------- */
+function stricke(kasten, spalten, innen, streifen, vonUnten = true) {
+  const w = kasten.b / spalten, h = w * .84, reihen = Math.round(kasten.h / h), P = [], ort = []; let u = 0, s = 0, zeile = 0, tab = []; for (const [f, n] of streifen) for (let i = 0; i < n; i++) tab.push(f);
+  for (let r = 0; r < reihen; r++) { const y = kasten.y + kasten.h - (r + .5) * h, fr = r / reihen, sp = []; for (let c = 0; c < spalten; c++) if (innen((c + .5) / spalten * 2 - 1, fr)) sp.push(c); if (!sp.length) continue; if (zeile++ % 2) sp.reverse(); const d = zeile % 2 ? 1 : -1, F = FARBEN[tab[r % tab.length]]; 
+    for (const c of sp) { const x0 = kasten.x + (c + (d > 0 ? 0 : 1)) * w, N = 13, bruch = ort.length && Math.abs(ort.at(-1)[0] - x0) > w * 1.6; ort.push([x0, y + h * .8, r]);
+      for (let i = 0; i < N; i++) { const t = i / N, a = t * Math.PI * 2, x = x0 + d * (w * t + w * .2 * Math.sin(2 * a)), yy = y + h * .86 * Math.cos(a), z = -Math.cos(2 * a) * .3; P.push([x, yy, z, F, u + t, bruch && !i ? 0 : 1]); } u++; } }
+  return { P, ort, n: u, w, h }; }
+const pulliForm = (x, y) => { const a = Math.abs(x), o = 1 - y; return !(o < .03 + Math.max(0, a - .3) * .34) && !(a < .23 && o < .13 * Math.sqrt(1 - (a / .23) ** 2) + .035) && (a < .56 || (o < .43 + (a - .56) * .95 && o < .72)) && !(a > .985 - Math.max(0, .62 - o) * .2); };
+const muetzenForm = (x, y) => Math.abs(x) < (y < .24 ? 1 : y < .56 ? .93 : .93 * Math.cos((y - .56) / .44 * 1.5) ** .72);
+
+/* ---------- Zeichnen ---------- */
+const cv = $('#c'), gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true }); let prog, flach, schein, fbo, fboTex, fw, fh, dpr;
+const VS = `#version 300 es
+in vec3 aP;in vec2 aT;in vec4 aV;in vec3 aF;uniform vec2 uGr,uWeg,uAb;uniform float uR,uBreit;out vec4 vV;out vec3 vF;out vec2 vN;
+void main(){vec2 n=vec2(-aT.y,aT.x);bool offen=uAb.x*(aV.y-uAb.y)<0.;vec2 p=aP.xy+n*aV.x*uR*uBreit-uWeg;vV=vec4(aV.x*uBreit,aV.y,aV.z,offen?0.:aV.w);vF=aF;vN=n;gl_Position=vec4(p.x/uGr.x*2.-1.,1.-p.y/uGr.y*2.,-aP.z*.5,1);}`;
+const FS = `#version 300 es
+precision highp float;in vec4 vV;in vec3 vF;in vec2 vN;uniform float uR;out vec4 o;
+float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+void main(){float v=vV.x,s=vV.z/uR;if(vV.w<.99)discard;
+  float flaum=ns(vec2(s*2.4,v*2.+9.))*.3+ns(vec2(s*7.,v*5.))*.2,a=1.-smoothstep(.84,1.02,abs(v)-flaum*.62+.1);if(a<.08)discard;
+  float q=clamp(v,-1.,1.),z=sqrt(max(0.,1.-q*q));float dr=s*.95+asin(q)*1.35,l=fract(dr/2.1),str=smoothstep(0.,.32,l)*smoothstep(1.,.6,l);          // drei Litzen, schräg gedreht
+  vec3 n=normalize(vec3(vN*q*1.05,z+.25));float li=max(0.,dot(n,normalize(vec3(-.5,-.62,.72))));
+  float fa=.86+.24*ns(vec2(s*5.+q*4.,q*9.));vec3 c=vF*(.42+.78*li)*mix(.68,1.08,str)*fa;c=mix(c,c*c*1.05,.35*(1.-li));c+=vF*.1*pow(1.-z,2.);o=vec4(c*a,a);}`;
+const FL = `#version 300 es
+precision highp float;in vec4 vV;in vec3 vF;in vec2 vN;out vec4 o;void main(){if(vV.w<.99)discard;o=vec4(1);}`;
+const VQ = `#version 300 es
+in vec2 p;out vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,.999,1);}`;
+const FQ = `#version 300 es
+precision highp float;in vec2 u;uniform sampler2D t;uniform vec2 px;out vec4 o;void main(){float a=0.,g=0.;for(int x=-3;x<=3;x++)for(int y=-3;y<=3;y++){float w=exp(-float(x*x+y*y)*.16);a+=w*texture(t,u+vec2(x,y)*px*.85).r;g+=w;}a=a/g*.46;o=vec4(vec3(.36,.16,.02)*a,a);}`;
+const bau = (v, f) => { const p = gl.createProgram(); for (const [t, q] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(t); gl.shaderSource(s, q); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); gl.attachShader(p, s); } ['aP', 'aT', 'aV', 'aF'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
+function band() { const vao = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); [[0, 3, 0], [1, 2, 12], [2, 4, 20], [3, 3, 36]].forEach(([i, g, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, g, gl.FLOAT, false, 48, o); }); return { vao, b, n: 0 }; }
+/* Punkte → Streifen aus Dreiecken: [x, y, z, Farbe, u, sichtbar] */
+function lege(B, P, art, s0 = 0) { const D = new Float32Array(P.length * 24); let s = s0; for (let i = 0; i < P.length; i++) { const p = P[i], a = P[Math.max(0, i - 1)], c = P[Math.min(P.length - 1, i + 1)]; let tx = c[0] - a[0], ty = c[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l; if (i) s += Math.hypot(p[0] - a[0], p[1] - a[1]); for (let k = 0; k < 2; k++) D.set([p[0], p[1], p[2], tx, ty, k ? 1 : -1, p[4], s, p[5], ...p[3]], (i * 2 + k) * 12); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, B.b); gl.bufferData(gl.ARRAY_BUFFER, D, art); B.n = P.length * 2; }
+
+/* ---------- Faden: Verlet-Ketten zwischen Nägeln ---------- */
+function spanne(a, b, luft) { const d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.round(klamm(d / 15, 10, 84)), K = []; for (let i = 0; i <= n; i++) { const t = i / n, x = mix(a.x, b.x, t), y = mix(a.y, b.y, t) + Math.sin(t * Math.PI) * d * .1; K.push({ x, y, px: x, py: y, g: 1 }); } return { a, b, luft, K, zug: 0 }; }
+function schwinge(S, dt) { const { K, a, b } = S, n = K.length - 1, d = Math.hypot(b.x - a.x, b.y - a.y); S.L = d * S.luft + 14 + S.zug; const l = S.L / n;
+  for (let i = 1; i < n; i++) { const k = K[i], vx = (k.x - k.px) * .985, vy = (k.y - k.py) * .985; k.px = k.x; k.py = k.y; k.x += klamm(vx, -60, 60); k.y += klamm(vy, -60, 60) + SCHWERE * k.g * dt * dt; }
+  for (let r = 0; r < RUNDEN; r++) { K[0].x = a.x; K[0].y = a.y; K[n].x = b.x; K[n].y = b.y; if (hand?.S === S) { K[hand.i].x = hand.x; K[hand.i].y = hand.y; }
+    for (let q = 0; q < n; q++) { const i = r % 2 ? n - 1 - q : q, p = K[i], c = K[i + 1], dx = c.x - p.x, dy = c.y - p.y, e = Math.hypot(dx, dy) || 1, f = (e - l) / e * .5; const pf = i === 0 || (hand?.S === S && hand.i === i), cf = i + 1 === n || (hand?.S === S && hand.i === i + 1); if (e < l * .98 && r < 4) continue; const wp = pf ? 0 : cf ? 2 : 1, wc = cf ? 0 : pf ? 2 : 1; p.x += dx * f * wp; p.y += dy * f * wp; c.x -= dx * f * wc; c.y -= dy * f * wc; } } }
+
+/* ---------- Aufbau ---------- */
+let hand = null, U = 0, Uzug = 0, V = 0, bG, bM, bF, ankerA = { x: 0, y: 0 }, ankerB = { x: 0, y: 0 };
+function lagen() { const o = e => { const r = $(e).getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, b: r.width, h: r.height }; }, l = o('#leine'), n = o('#neu'), k = o('#kopf');
+  if (klein) { const y = l.y + 420, s = 420; return { pulli: { x: W * .1, y: k.y + 260, b: W * .84, h: Math.min(W * .8, k.h * .43) }, muetze: { x: W * .16, y: n.y + 110, b: W * .68, h: W * .62 }, naegel: [[W * .95, k.y + k.h - 172], [W * .95, y - 14], [W * .06, y + 6], [W * .06, y + s], [W * .94, y + s + 14], [W * .94, y + 2 * s + 10], [W * .06, y + 2 * s], [W * .07, n.y + 40]], luft: [1.06, 1.015, 1.04, 1.02, 1.04, 1.02, 1.04, 1.03, 1.08], bilder: [[2, .5], [4, .5], [6, .5]] }; }
+  const b = Math.min(W * .53, k.h * .98); return { pulli: { x: W * .975 - b, y: k.y + k.h * .1, b, h: Math.min(b * .86, k.h * .76) }, muetze: { x: W * .07, y: n.y + 190, b: Math.min(W * .36, 560), h: Math.min(W * .32, 500) }, naegel: [[W * .965, l.y + 500], [W * .032, l.y + 540], [W * .032, n.y + 66]], luft: [1.07, 1.022, 1.02, 1.09], bilder: [[1, .815], [1, .5], [1, .185]] }; }
+function baue() { klein = matchMedia('(max-width:760px)').matches; MASCHEN = klein ? 30 : 46; W = document.documentElement.clientWidth; H = innerHeight; seiteH = $('#seite').offsetHeight; dpr = Math.min(devicePixelRatio || 1, klein ? 2 : 1.75); const ch = H + 2 * UEBER; cv.style.height = ch + 'px'; cv.width = W * dpr; cv.height = ch * dpr; fw = Math.ceil(W / 5); fh = Math.ceil(ch / 5); gl.bindTexture(gl.TEXTURE_2D, fboTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const L = lagen(); pulli = stricke(L.pulli, MASCHEN, pulliForm, [[3, 4], [0, 5], [1, 3], [2, 5], [0, 2], [4, 5], [1, 2], [3, 3]]); R = pulli.w * .262; muetze = stricke(L.muetze, Math.round(L.muetze.b / pulli.w), muetzenForm, [[3, 7], [2, 4], [1, 2], [0, 5], [4, 3], [1, 2], [2, 9]]);
+  /* Bommel: kurze Fäden, die zuletzt kommen */
+  const mx = L.muetze.x + L.muetze.b / 2, my = L.muetze.y + L.muetze.h * .0, br = L.muetze.b * .135; muetze.mx = mx; muetze.my = my + br * .5; for (let i = 0; i < 260; i++) { const a = i * 2.4, r = Math.sqrt((i + .5) / 260), F = FARBEN[[0, 0, 4, 2][i % 4]], x = mx + Math.cos(a) * r * br, y = my + Math.sin(a) * r * br; for (let k = 0; k < 4; k++) muetze.P.push([x + Math.cos(a) * k * br * .11, y + Math.sin(a) * k * br * .11 + k * k * .4, .2 + (1 - r) * .5 - k * .02, F, muetze.n + i * .25, k === 0 ? 0 : 1]); }
+  lege(bG, pulli.P, gl.STATIC_DRAW); lege(bM, muetze.P, gl.STATIC_DRAW);
+  document.querySelectorAll('.nagel,.klammer').forEach(e => e.remove()); naegel = L.naegel.map(([x, y]) => { const e = document.createElement('i'); e.className = 'nagel'; e.style.transform = `translate(${x}px,${y}px)`; $('#seite').append(e); return { x, y: y - 5 }; });
+  stand(true); const A = [ankerA, ...naegel, ankerB]; spannen = A.slice(0, -1).map((a, i) => spanne(a, A[i + 1], L.luft[i]));
+  haenger = [...document.querySelectorAll('.foto')].map((e, i) => { const [s, t] = L.bilder[i], S = spannen[s], k = Math.round(t * (S.K.length - 1)), kl = document.createElement('i'); kl.className = 'klammer'; $('#seite').append(kl); S.K[k].g = klein ? 5 : 7; return { e, kl, S, k, a: [-.03, .02, .035][i], v: 0, x: 0, vx: 0 }; });
+  for (let i = 0; i < 160; i++) spannen.forEach(S => schwinge(S, 1 / 60)); spannen.forEach(S => S.K.forEach(k => { k.px = k.x; k.py = k.y; })); haenger.forEach(h => h.x = h.S.K[h.k].x); }
+
+/* Wo steht das Gestrick? Oben nach Scrollweg und Zug, unten nach Ankunft */
+let anfang = ruhig ? 1 : 0;
+function stand(sofort) { const s = scrollY / H, z = pulli.n * klamm(.075 * glatt(anfang) + .8 * glatt(s / 1.05)) + Uzug, neu = $('#neu').offsetTop, v = klamm((scrollY + H * .82 - neu) / Math.min(H * .95, seiteH - H - neu + H * .82)); U += (klamm(z, 0, pulli.n - 2) - U) * (sofort ? 1 : .2); V += ((muetze.n + 66) * v - V) * (sofort ? 1 : .14);
+  const a = pulli.ort[klamm(U | 0, 0, pulli.n - 1)], a2 = pulli.ort[klamm((U | 0) + 1, 0, pulli.n - 1)], t = U % 1; let b = muetze.ort[klamm(V | 0, 0, muetze.n - 1)]; const f = sofort ? 1 : .45; if (V > muetze.n - 2) b = [muetze.mx, muetze.my + muetze.h * 1.2]; ankerA.x += (mix(a[0], a2[0], t) - ankerA.x) * f; ankerA.y += (mix(a[1], a2[1], t) - ankerA.y) * f; ankerB.x += (b[0] - ankerB.x) * f; ankerB.y += (b[1] - muetze.h * .8 - ankerB.y) * f; }
+const farbeBei = u => u < 0 ? FARBEN[[1, 4, 2, 3, 0][Math.floor(-u / 62) % 5]] : pulli.P[klamm(u | 0, 0, pulli.n - 1) * 13][3];
+
+function fadenPunkte() { const P = []; let l = 0; const lauf = -U * 9; const gesamt = spannen; gesamt.forEach((S, si) => { const K = S.K, n = K.length - 1; let ist = 0; for (let i = 0; i < n; i++) ist += Math.hypot(K[i + 1].x - K[i].x, K[i + 1].y - K[i].y); const locker = klamm(1.12 - ist / S.L * .55, .35, 1);
+    for (let i = 0; i < n; i++) { const a = K[Math.max(0, i - 1)], b = K[i], c = K[i + 1], d = K[Math.min(n, i + 2)], sl = Math.hypot(c.x - b.x, c.y - b.y); for (let q = 0; q < 4; q++) { const t = q / 4, t2 = t * t, t3 = t2 * t, f = (p0, p1, p2, p3) => .5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (3 * p1 - p0 - 3 * p2 + p3) * t3);
+      const x = f(a.x, b.x, c.x, d.x), y = f(a.y, b.y, c.y, d.y), s = l + sl * t, m = s + lauf, nah = klamm(Math.min(s / 60, 1)), kr = (Math.sin(m * .118) + .5 * Math.sin(m * .067 + 1.3)) * R * .55 * locker * nah * Math.min(1, Math.min(i + t, n - i - t) / 3), nx = -(c.y - b.y) / (sl || 1), ny = (c.x - b.x) / (sl || 1); P.push([x + nx * kr, y + ny * kr, .7 + Math.sin(m * .1) * .05, farbeBei(U - 1 - s * .11), 0, 1]); } l += sl; } }); const N = P.length; for (let i = Math.max(0, N - 14); i < N; i++) P[i][2] = mix(.7, -.1, (i - N + 14) / 14);          // das Ende taucht hinter die Bommel
+ const e = spannen.at(-1).K.at(-1); P.push([e.x, e.y, -.1, farbeBei(U - 1 - l * .11), 0, 1]); return { P, lauf }; }
+
+let vor = 0, meterAlt = -1;
+function rechne(dt) { stand(); for (const S of spannen) { const y0 = Math.min(S.a.y, S.b.y) - 500, y1 = Math.max(S.a.y, S.b.y) + 700; if (y1 < scrollY || y0 > scrollY + H) continue; for (let i = 0; i < 2; i++) schwinge(S, dt * .5 * 1.25);
+    if (hand?.S === S) { let ist = 0; for (let i = 0; i < S.K.length - 1; i++) ist += Math.hypot(S.K[i + 1].x - S.K[i].x, S.K[i + 1].y - S.K[i].y); const mehr = klamm(ist - S.L * 1.012, 0, 70) * .55; if (mehr > .2 && S.zug < 1500) { S.zug += mehr; Uzug += mehr * ZUG; } } else { const ab = S.zug * (1 - Math.exp(-dt * 1.5)); S.zug -= ab; } }
+  if (!hand) Uzug *= Math.exp(-dt * 1.5);
+  for (const h of haenger) { const k = h.S.K[h.k], vx = mix(h.vx, klamm((k.x - h.x) / dt, -900, 900), .2), ax = (vx - h.vx) / dt; h.x = k.x; h.vx = vx; h.v += (-Math.sin(h.a) * 34 - h.v * 1.7 - klamm(ax, -4000, 4000) * .0024) * dt; h.a = klamm(h.a + h.v * dt, -.45, .45); } }
+function male() { const oben = klamm(scrollY - UEBER, 0, Math.max(0, seiteH - H - 2 * UEBER)); cv.style.transform = `translateY(${oben}px)`; const { P, lauf } = fadenPunkte(); lege(bF, P, gl.DYNAMIC_DRAW, lauf);
+  for (const h of haenger) { const k = h.S.K[h.k], n = h.S.K[h.k + 1], v = h.S.K[h.k - 1], t = `translate(${k.x.toFixed(1)}px,${k.y.toFixed(1)}px) rotate(${(h.a + Math.atan((n.y - v.y) / (Math.abs(n.x - v.x) + 1) * Math.sign(n.x - v.x)) * .22).toFixed(4)}rad)`; h.e.style.transform = h.kl.style.transform = t; }
+  const ch = H + 2 * UEBER, alle = (Q, dx, dy, br, kante) => { gl.useProgram(Q.p); gl.uniform2f(Q.u.uGr, W, ch); gl.uniform2f(Q.u.uWeg, -dx, oben - dy); gl.uniform1f(Q.u.uR, R); gl.uniform1f(Q.u.uBreit, br); for (const [B, r, s] of [[bG, 1, U], [bM, -1, V], [bF, 0, 0]]) { gl.uniform2f(Q.u.uAb, r, s); gl.bindVertexArray(B.vao); if (B === bF && !kante) { gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } if (B === bF && kante) { gl.uniform2f(Q.u.uWeg, -dx * 1.5, oben - dy * 1.5); } gl.drawArrays(gl.TRIANGLE_STRIP, 0, B.n); } };
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, fh); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); alle(flach, 9, 15, 1.35, true);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(schein.p); gl.bindVertexArray(vq); gl.uniform2f(schein.u.px, 1 / fw, 1 / fh); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); alle(prog, 0, 0, 1.22); gl.disable(gl.BLEND);
+  const m = Math.round(klamm(U / pulli.n) * 1240); if (m !== meterAlt) $('#meter').textContent = meterAlt = m; }
+let t0 = 0, vq;
+function bild(t) { requestAnimationFrame(bild); const dt = klamm((t - vor) / 1000, .008, .024); vor = t; if (!t0) t0 = t; if (!ruhig) anfang = klamm((t - t0 - 500) / 1900); if (ruhig) { for (let i = 0; i < 4; i++) rechne(.016); spannen.forEach(S => hand || S.K.forEach(k => { k.px = mix(k.px, k.x, .8); k.py = mix(k.py, k.y, .8); })); haenger.forEach(h => { h.a *= .5; h.v = 0; }); } else rechne(dt); male(); }
+
+/* ---------- Hand: nächster Punkt des Fadens ---------- */
+const nah = (x, y, r) => { let b = null; for (const S of spannen) S.K.forEach((k, i) => { if (!i || i === S.K.length - 1) return; const d = Math.hypot(k.x - x, k.y - y); if (d < r) { r = d; b = { S, i, x: k.x, y: k.y }; } }); return b; };
+const fass = (x, y, r) => { hand = nah(x, y + scrollY, r); if (hand) { hand.my = y; document.documentElement.classList.add('haelt'); } return !!hand; }, zieh = (x, y) => { if (hand) { hand.x = x; hand.y = y + scrollY; hand.my = y; } }, los = () => { hand = null; document.documentElement.classList.remove('haelt'); };
+addEventListener('mousedown', e => { if (!e.target.closest('a') && fass(e.clientX, e.clientY, 26)) e.preventDefault(); }); let hx = 0, hy = 0;
+addEventListener('mousemove', e => { if (hand) return zieh(e.clientX, e.clientY); const n = nah(e.clientX, e.clientY + scrollY, 26); document.documentElement.classList.toggle('greifbar', !!n && !e.target.closest('a')); const vx = klamm(e.clientX - hx, -30, 30), vy = klamm(e.clientY - hy, -30, 30); hx = e.clientX; hy = e.clientY; if (n && !ruhig) for (let i = -3; i <= 3; i++) { const k = n.S.K[n.i + i]; if (k) { k.px -= vx * .12 * (1 - Math.abs(i) / 4); k.py -= vy * .12 * (1 - Math.abs(i) / 4); } } });
+addEventListener('mouseup', los); addEventListener('blur', los); addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length === 1 && !e.target.closest('a') && fass(t.clientX, t.clientY, 34)) e.preventDefault(); }, { passive: false }); addEventListener('touchmove', e => { if (hand) { e.preventDefault(); zieh(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false }); addEventListener('touchend', los); addEventListener('touchcancel', los);
+addEventListener('scroll', () => { if (hand) hand.y = hand.my + scrollY; }, { passive: true });
+
+if (gl) { prog = bau(VS, FS); flach = bau(VS, FL); schein = bau(VQ.replace('in vec2 p', 'layout(location=0) in vec2 p'), FQ); bG = band(); bM = band(); bF = band(); vq = gl.createVertexArray(); gl.bindVertexArray(vq); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  fboTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, fboTex); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 4, 4, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
+  baue(); requestAnimationFrame(bild); let b0 = innerWidth, r; const neu = () => { clearTimeout(r); r = setTimeout(baue, 150); }; document.fonts.ready.then(neu); addEventListener('load', neu); addEventListener('resize', () => { if (klein && innerWidth === b0) return; b0 = innerWidth; neu(); }); }
+</script></body></html>

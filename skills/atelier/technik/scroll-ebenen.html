@@ -1,0 +1,180 @@
+<!doctype html>
+<!--
+WOFÜR  Einstieg für einen Ort oder ein Ding mit einem starken Foto: Hotel, Festival, Boot, Berg, Fahrzeug. Fünf Ebenen aus zwei Fotos.
+WIRKT, WEIL  das Riesenwort ZWISCHEN Himmel und Gischt steht: die Gischt ist wirklich halb durchsichtig freigestellt, das Wort wird
+  verschluckt statt überdeckt. Beim Scrollen erst Kamera nach vorn (nahe Ebenen wachsen stärker), dann taucht sie ab; Phasen überlappen.
+NICHT NEHMEN, WENN  das Motiv sich nicht sauber lösen lässt, das Wort länger als 9 Buchstaben ist oder der Inhalt sofort gebraucht wird.
+STELLSCHRAUBEN
+  Streckenlänge .strecke 340–460svh · Zoom Motiv 1.25–1.5, Fels 1.6–2.2, Himmel 1.03–1.08 (Abstand = Tiefe) · scrub 0.4–0.9
+  Zeiger: Ausschlag je Ebene 4–26 px · Wortgrösse in vw so, dass es randvoll steht; Motiv verdeckt 25–40 % davon, nie den Wortanfang
+STOLPERFALLEN
+  1. Freistellen: harte Kante bei Haar, Gischt, Rauch sieht nach Schere aus. Rezept (Python/numpy): Himmel als Polynom schätzen,
+     Deckung = Abstand zur Himmelsfarbe, Kern per weichem Polygon füllen, dann Farbe entmischen: P = (C - (1-a)*Himmel) / a.
+     Für feste Dinge reicht macOS: VNGenerateForegroundInstanceMaskRequest. Als WebP mit Alpha speichern (2000 px = 230 KB).
+  2. Der alte Himmel darf nicht mehr im Motiv stecken, sonst sieht man das Wort hinter einem Schleier.
+  3. Ebenen brauchen Überstand (unten 20 %, seitlich 5 %), sonst blitzt bei der Kamerafahrt der Rand auf.
+  4. Scroll, Zeiger und Leerlauf nie auf dasselbe Element legen: drei verschachtelte Hüllen, sonst überschreiben sie sich.
+  5. Letzte Farbe der Tauchfahrt = Hintergrund des nächsten Abschnitts, sonst sieht man die Naht.
+HANDY / WENIGER BEWEGUNG  Hochformat: Motiv 175vw breit und nach links geschoben, Wort in zwei Zeilen, Fels trägt den Text.
+  Bei «weniger Bewegung» und ohne JS: kein Kleben, Bild und Unterwasserteil stehen einfach untereinander.
+Fotos: Marcus Woodbridge, Cristian Palmer (Unsplash).
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haus Mole – Zimmer für Sturmtage</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="medien/scroll-ebenen-welle.webp">
+<style>
+:root{--gelb:#ffd21a;--nacht:#01202f;--gischt:#eaf1f4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--nacht);color:var(--gischt);font:500 18px/1.45 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.bild{position:relative;height:100svh;overflow:hidden;background:#8b9aa9}
+.eb,.eb>i{position:absolute;inset:0;display:block;font-style:normal;will-change:transform}
+.himmel img{position:absolute;left:-6%;top:-6%;width:112%;height:118%;object-fit:cover}
+/* Wort: schmalste Breite der Schrift, damit acht Buchstaben hoch UND randvoll stehen */
+h1{position:absolute;left:0;right:0;top:12svh;text-align:center;font:400 44.5vw/.78 "League Gothic",Impact,sans-serif;font-stretch:75%;letter-spacing:-.004em;color:var(--gelb);white-space:nowrap}
+h1 span{display:inline-block}
+.motiv .foto{position:absolute;width:max(118vw,166svh);aspect-ratio:2000/1335;left:50%;top:18svh;margin-left:calc(max(118vw,166svh)*-.5)}
+.motiv img{width:100%;height:100%;display:block;transform-origin:62% 88%;animation:atmen 9s ease-in-out infinite alternate}
+@keyframes atmen{to{transform:scale(1.035,1.05) translate(.4%,0)}}
+/* Dunst: zwei weiche Bahnen, eine hinter, eine vor dem Motiv */
+.dunst b{position:absolute;left:-60%;width:220%;height:46svh;background:radial-gradient(26% 50% at 22% 50%,#e6edf2cc,#e6edf200 100%),radial-gradient(30% 44% at 60% 58%,#dfe7edaa,#dfe7ed00 100%),radial-gradient(18% 40% at 84% 46%,#eef3f6bb,#eef3f600 100%);animation:ziehen 34s linear infinite alternate}
+.dunst.hinten b{top:44svh;opacity:.5}.dunst.vorn b{top:66svh;opacity:.62;animation-duration:21s}
+@keyframes ziehen{from{transform:translateX(-12%)}to{transform:translateX(14%)}}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fels .stein{position:absolute;left:-5%;width:110%;bottom:-3svh;aspect-ratio:2000/335}
+.fels img{width:100%;height:100%;display:block}
+.fels .stein::before{content:"";position:absolute;inset:55% 0 -1px;background:linear-gradient(#0b111800,#0b1118)}
+.fels .stein::after{content:"";position:absolute;left:0;right:0;top:99%;height:60svh;background:#0b1118}
+.kopf{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:baseline;padding:26px clamp(20px,3vw,44px);font-weight:700;color:#0c1a24}
+.kopf a{text-decoration:none}.kopf .ruf{border-bottom:2px solid}
+.los{position:absolute;z-index:5;left:clamp(20px,3vw,44px);bottom:clamp(22px,3.4vw,46px);max-width:25em;color:#fff}
+.los p{font-size:clamp(18px,1.5vw,23px);line-height:1.32;text-wrap:pretty}
+html:not(.faehrt) .los{bottom:13svh}
+/* Wasserlinie und Tiefe */
+.tiefe{position:relative;margin-top:-6svh;z-index:4;min-height:120svh}
+.linie{position:absolute;left:0;right:0;top:-7svh;height:14svh;overflow:hidden}
+.linie svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:wogen 11s linear infinite}
+.linie svg:first-child{animation-duration:17s;animation-direction:reverse;opacity:.75;top:-12%}
+@keyframes wogen{to{transform:translateX(-50%)}}
+.tiefe::before{content:"";position:absolute;inset:6svh 0 0;background:#0b86a6}
+.wasser{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(#0000 2svh,#000 20svh);mask:linear-gradient(#0000 2svh,#000 20svh)}
+.wasser img{position:absolute;left:0;top:-4%;width:100%;height:112%;object-fit:cover}
+.wasser::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a7ea000 40%,#01202f99 74%,#01202f 97%)}
+.still{position:relative;padding:44svh clamp(20px,3vw,44px) 14svh}
+h2{font:400 clamp(70px,12.2vw,200px)/.86 "League Gothic",Impact,sans-serif;font-stretch:88%;letter-spacing:-.003em;max-width:9em}
+h2 span{display:block;overflow:hidden;padding-top:.05em}h2 span>em{display:block;font-style:normal}
+.still p{max-width:27em;margin-top:1.4em;font-size:clamp(18px,1.6vw,24px);line-height:1.4}
+/* Fahrt nur, wenn JS läuft und Bewegung erwünscht ist */
+.faehrt .strecke{height:400svh}
+.faehrt .buehne{position:sticky;top:0;height:100svh;overflow:hidden}
+.faehrt .bild{position:absolute;inset:0;height:auto}
+.faehrt .tiefe{position:absolute;left:0;right:0;top:0;margin:0;height:200svh;transform:translateY(112svh);will-change:transform}
+.faehrt .still{position:absolute;inset:auto 0 0;height:100svh;padding-top:0;padding-bottom:12svh;display:flex;flex-direction:column;justify-content:flex-end;z-index:2}
+/* nächster Abschnitt */
+.preise{background:var(--nacht);padding:16svh clamp(20px,3vw,44px) 14svh}
+.preise h3{font:500 clamp(24px,2.6vw,38px)/1.2 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;max-width:19em;text-wrap:balance}
+.preise ul{list-style:none;padding:0;margin-top:9svh}
+.preise li{display:grid;grid-template-columns:4.2em 1fr auto;align-items:baseline;gap:.35em;border-top:2px solid #ffffff2e;padding:.1em 0 .02em;font:400 clamp(44px,8.4vw,136px)/1 "League Gothic",Impact,sans-serif;font-stretch:82%}
+.preise li small{font:500 clamp(16px,1.5vw,21px)/1.35 "Schibsted Grotesk",sans-serif;max-width:20em}
+.preise li:last-child{color:var(--gelb);border-bottom:2px solid #ffffff2e}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  h1{top:11svh;font-size:67vw;line-height:.8;font-stretch:100%}h1 span+span{display:block}
+  .motiv .foto{width:178vw;left:-40vw;margin:0;top:41svh}
+  .fels .stein{width:250vw;left:-78vw;bottom:13svh}
+  .dunst.vorn b{top:58svh}
+  .breit{display:none}.kopf{font-size:16px;white-space:nowrap;padding-top:20px}
+  .los p{font-size:18px}
+  .preise li{grid-template-columns:1fr auto;padding:.22em 0 .2em}.preise li small{grid-column:1/-1;order:3;padding-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){.motiv img,.dunst b,.linie svg{animation:none}}
+</style></head><body>
+<main>
+<section class="strecke"><div class="buehne">
+  <div class="bild">
+    <div class="eb himmel" data-tiefe="4"><i><img src="medien/scroll-ebenen-himmel.webp" alt=""></i></div>
+    <div class="eb dunst hinten" data-tiefe="6"><i><b></b></i></div>
+    <div class="eb wort" data-tiefe="9"><i><h1 aria-label="Brandung"><span aria-hidden="true">BRAN</span><span aria-hidden="true">DUNG</span></h1></i></div>
+    <div class="eb motiv" data-tiefe="16"><i><div class="foto"><img src="medien/scroll-ebenen-welle.webp" alt="Eine haushohe Welle bricht über die Mole, links der kleine weisse Leuchtturm"></div></i></div>
+    <div class="eb dunst vorn" data-tiefe="20"><i><b></b></i></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="eb fels" data-tiefe="30"><i><div class="stein"><img src="medien/scroll-ebenen-fels.webp" alt=""></div></i></div>
+    <header class="kopf"><a href="#oben">Haus Mole<span class="breit">, Porthkell</span></a><a class="ruf" href="#preise">Zimmer nach Wetterlage</a></header>
+    <div class="los"><p>Elf Zimmer, vierzig Meter hinter der Mole. Wir öffnen im November, wenn die anderen schliessen.</p></div>
+  </div>
+  <div class="tiefe">
+    <div class="linie" aria-hidden="true">
+      <svg viewBox="0 0 2400 140" preserveAspectRatio="none"><path fill="#cfe6ec" d="M0 62C100 40 180 92 300 70S500 24 620 56 820 96 940 72 1100 44 1200 62 1380 92 1500 70 1700 24 1820 56 2020 96 2140 72 2300 44 2400 62V140H0Z"/></svg>
+      <svg viewBox="0 0 2400 140" preserveAspectRatio="none"><path fill="#0b86a6" d="M0 74C120 98 200 50 330 66S540 112 660 84 860 40 980 66 1110 92 1200 74 1400 50 1530 66 1740 112 1860 84 2060 40 2180 66 2310 92 2400 74V140H0Z"/><path fill="none" stroke="#f4fcff" stroke-width="5" d="M0 74C120 98 200 50 330 66S540 112 660 84 860 40 980 66 1110 92 1200 74 1400 50 1530 66 1740 112 1860 84 2060 40 2180 66 2310 92 2400 74"/></svg>
+    </div>
+    <div class="wasser"><img src="medien/scroll-ebenen-tiefe.webp" alt="Unter der Wasseroberfläche, Licht fällt schräg ein"></div>
+    <div class="still"><h2 aria-label="Drei Meter tiefer ist Ruhe."><span aria-hidden="true"><em>Drei Meter</em></span><span aria-hidden="true"><em>tiefer ist Ruhe.</em></span></h2>
+      <p>Unser Becken liegt im Fels und füllt sich mit jeder Flut. Oben kracht es, unten hören Sie Ihren Puls.</p></div>
+  </div>
+</div></section>
+<section class="preise" id="preise">
+  <h3>Je lauter es draussen wird, desto weniger kostet die Nacht. Es zählt der Wind bei der Ankunft.</h3>
+  <ul>
+    <li>Stärke 6 <small>Fenster dürfen offen bleiben.</small> <span>190 €</span></li>
+    <li>Stärke 8 <small>Die Gischt erreicht den Frühstücksraum.</small> <span>150 €</span></li>
+    <li>Stärke 10 <small>Wir bringen Ohrstöpsel und Rum.</small> <span>90 €</span></li>
+    <li>Stärke 12 <small>Schlafen kann dann ohnehin niemand.</small> <span>0 €</span></li>
+  </ul>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script>
+(() => {
+  if (!window.gsap || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger, CustomEase);
+  document.documentElement.classList.add('faehrt');
+  const $ = s => document.querySelector(s), hoch = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches;
+  CustomEase.create('schwer', 'M0,0 C0.16,0.02 0.08,1 1,1');      // Auftritt: reisst an, läuft lange aus
+  CustomEase.create('tauch', 'M0,0 C0.42,0 0.3,1 1,1');
+
+  // 1. Auftritt (auf den inneren Hüllen, damit die Scrollfahrt frei bleibt). Nichts beginnt unsichtbar.
+  gsap.from('h1 span', { yPercent: 46, duration: 1.7, ease: 'schwer', stagger: .09 });
+  gsap.from('.motiv .foto', { scale: 1.12, yPercent: 7, transformOrigin: '60% 100%', duration: 2.3, ease: 'schwer' });
+  gsap.from('.stein', { yPercent: 38, duration: 1.9, ease: 'schwer', delay: .08 });
+  gsap.from('.los p', { y: 26, opacity: 0, duration: 1.1, ease: 'schwer', delay: .55 });
+
+  // 2. Kamerafahrt: 0–55 nach vorn, ab 40 abtauchen, ab 69 Schrift unter Wasser
+  const vh = p => () => innerHeight * p / 100;
+  const t = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.strecke', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true, onUpdate: s => nass = s.progress } });
+  let nass = 0;
+  t.to('.himmel', { scale: 1.07, duration: 55 }, 0)
+   .to('.wort', { scale: 1.1, transformOrigin: '50% 40%', duration: 55 }, 0)
+   .to('.motiv', { scale: hoch ? 1.3 : 1.42, transformOrigin: hoch ? '62% 74%' : '56% 74%', duration: 58, ease: 'power1.in' }, 0)
+   .to('.dunst.vorn', { scale: 1.7, transformOrigin: '50% 80%', duration: 55, ease: 'power1.in' }, 0)
+   .to('.fels', { scale: 1.95, transformOrigin: '44% 88%', duration: 56, ease: 'power1.in' }, 0)
+   .to('.los,.kopf', { opacity: 0, y: -30, duration: 11 }, 3)
+   .to('.himmel', { y: vh(-7), duration: 40, ease: 'power1.in' }, 34)
+   .to('.wort', { y: vh(-34), duration: 42, ease: 'power1.in' }, 32)
+   .to('.motiv', { y: vh(-52), duration: 40, ease: 'power1.in' }, 34)
+   .to('.fels', { y: vh(-62), duration: 38, ease: 'power1.in' }, 36)
+   .to('.tiefe', { y: vh(-100), duration: 56, ease: 'tauch' }, 38)
+   .fromTo('.wasser img', { yPercent: -5, scale: 1.12 }, { yPercent: 3, scale: 1, duration: 60 }, 38)
+   .fromTo('h2 em', { yPercent: 112 }, { yPercent: 0, duration: 13, stagger: 3.5, ease: 'power3.out' }, 69)
+   .fromTo('.still p', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 9, ease: 'power2.out' }, 78)
+   .to({}, { duration: 5 }, 95);
+
+  // 3. Zeiger: jede Ebene um ihre Tiefe versetzt, träge
+  if (matchMedia('(hover:hover)').matches) {
+    const eb = [...document.querySelectorAll('.eb')].map(e => ({ t: +e.dataset.tiefe, x: gsap.quickTo(e.firstElementChild, 'x', { duration: 1.3, ease: 'power3' }), y: gsap.quickTo(e.firstElementChild, 'y', { duration: 1.3, ease: 'power3' }) }));
+    addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; eb.forEach(k => { k.x(-x * k.t); k.y(-y * k.t * .45); }); }, { passive: true });
+  }
+
+  // 4. Gischttropfen: Streifen im Wind, nahe Tropfen schneller und grösser
+  const c = $('canvas'), x = c.getContext('2d'); let B, H, tr = [];
+  const mass = () => { const d = Math.min(devicePixelRatio, 1.5); B = innerWidth; H = innerHeight; c.width = B * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); };
+  const neu = (r, a) => { const z = Math.random() ** 2; r.z = z; r.x = a ? Math.random() * B : -20 - Math.random() * B * .2; r.y = H * (.3 + Math.random() * .75); r.v = 90 + z * 620; r.h = -(30 + Math.random() * 90) * (.4 + z); r.g = .5 + z * 2.1; r.p = .16 + Math.random() * .5; return r; };
+  mass(); addEventListener('resize', mass); for (let i = 0; i < (hoch ? 50 : 130); i++) tr.push(neu({}, 1));
+  gsap.ticker.add((_, dt) => { if (nass > .82) return; dt = Math.min(dt, 50) / 1000; x.clearRect(0, 0, B, H); x.strokeStyle = '#fff'; x.lineCap = 'round';
+    for (const r of tr) { r.h += 70 * dt; r.x += r.v * dt; r.y += r.h * dt; if (r.x > B + 30 || r.y > H + 20) neu(r); x.globalAlpha = r.p; x.lineWidth = r.g; x.beginPath(); x.moveTo(r.x, r.y); x.lineTo(r.x - r.v * .018, r.y - r.h * .018); x.stroke(); } });
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body></html>

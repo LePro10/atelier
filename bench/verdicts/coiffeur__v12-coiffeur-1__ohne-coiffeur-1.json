@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v12-coiffeur-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links schneidet eine echte Schere den Namen in «Morgen» und ein abgekipptes, rot gefärbtes «rot», während die Betonwand beim Laden wie ein Sonnenaufgang errötet: Name, Handwerk und Bewegung sind ein einziger Gedanke, der nur diesem Salon gehört. Rechts ist das Wellenband in Violett-Orange hübsch und als Haarsträhne lesbar, könnte aber ebenso für eine Musik-App oder ein Betriebssystem stehen, und danach folgt ohne ein einziges Bild von Haar oder Salon nur noch ein Formular.",
+  "v12-coiffeur-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der erste Bildschirm: Die Schere steht genau in der Lücke zwischen «Morgen» und «rot», das abgeschnittene «rot» kippt weg und färbt sich, dazu steigt das Morgenlicht über die Wand.",
+   "schwaechen": [
+    "Der Buchungsteil ist ein langes, graues Kachelraster ohne Echo der Schnitt-Idee und endet rechts unmotiviert vor dem Seitenrand",
+    "Das rechte Scherenblatt verblasst vor der hellen Wand und wirkt fast wie ein Freistellfehler",
+    "Auf dem Handy stehen die Preise über dem Namen, «Morgenrot» wird relativ klein, und am Schluss fehlen Adresse und Telefon"
+   ]
+  },
+  "ohne-coiffeur-1": {
+   "studio": 5,
+   "ki_look": 6,
+   "beste_stelle": "Das gestreifte Farbband, das beim Laden wie eine gekämmte Strähne von links nach rechts aufzieht und auf dem Handy besonders kräftig wirkt.",
+   "schwaechen": [
+    "Kein einziges Bild von Haar, Händen oder Salon, die Wellen in Violett-Orange wirken wie ein generischer Bildschirmhintergrund",
+    "Nach dem ersten Bildschirm bleibt ein blasslila Formular mit runden weissen Kacheln, das wie ein Standard-Buchungstool aussieht",
+    "Sichtbare Platzhalter «[Strasse und Nummer], [PLZ]» und «[Telefonnummer]» im Fuss sowie ein leeres Loch unter den Uhrzeiten lassen es unfertig wirken"
+   ]
+  }
+ },
+ {
+  "sieger": "v12-coiffeur-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Rechts schneidet eine echte Schere den Namen in «Morgen» und ein rot kippendes «rot», während die Betonwand beim Laden wie ein Sonnenaufgang errötet: Name, Handwerk und Farbe in einem Bild, das nur diesem Salon gehören kann. Links ist die gestreifte Morgenrot-Welle schön und als Haarsträhne lesbar, könnte aber auch eine Musik-App oder ein Tech-Produkt bewerben, und darunter folgt nur noch ein nüchternes Formular ohne Haar, Mensch oder Salon.",
+  "ohne-coiffeur-1": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Die gestreifte Welle von Nachtviolett bis Pfirsich, die sich beim Laden wie ein Kammstrich über den Schirm zieht, besonders kräftig auf dem Handy",
+   "schwaechen": [
+    "Die Verlaufswelle auf dunklem Violett wirkt wie ein Tech-Hintergrund, der Coiffeur ist ohne Text kaum erkennbar",
+    "Nach dem ersten Schirm fällt die Seite auf ein blasses, fliederfarbenes Buchungsformular mit weissen Kacheln ab, ganz ohne Bilder",
+    "Sichtbare Platzhalter in eckigen Klammern für Strasse, PLZ und Telefon sowie viel leere Fläche rechts unter den Zeiten"
+   ]
+  },
+  "v12-coiffeur-1": {
+   "studio": 7.5,
+   "ki_look": 2.5,
+   "beste_stelle": "Der erste Schirm: Die Schere trennt «Morgen» von «rot», das abgeschnittene Wort kippt weg und färbt sich rot, während die Wand von unten warm wird",
+   "schwaechen": [
+    "Die rechte Scherenklinge ist blass und halb durchsichtig, sie verschwindet fast in der Wand und schwächt den Schnitt",
+    "Der Buchungsteil ist grau in grau, sehr sachlich und wiederholt die Preise direkt nach der Preisliste",
+    "Die Fotos weiter unten sind solide, aber Stockware mit kühlerem Licht als der Einstieg, und auf dem Handy stehen die Preise etwas verloren über dem Namen"
+   ]
+  }
+ },
+ {
+  "sieger": "v12-coiffeur-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links schneidet eine echte Schere das Wort «Morgen|rot» entzwei, «rot» kippt weg und färbt sich, während die Betonwand ins Morgenrot übergeht: Name, Handwerk und Bewegung in einem einzigen Bild, das nur diesem Salon gehört. Rechts ist der gestreifte Wellenverlauf unter dem Schriftzug schön und farbstark, könnte aber auch für eine Musik-App oder ein Yogastudio stehen, und danach folgt ohne ein einziges Bild von Haar nur noch ein sauberes Formular.",
+  "v12-coiffeur-1": {
+   "studio": 7.5,
+   "ki_look": 2.5,
+   "beste_stelle": "Der erste Bildschirm: Die Schere trennt «Morgen» von «rot», das abgeschnittene Wort kippt und wird rot, während die Wand langsam rosa anläuft.",
+   "schwaechen": [
+    "Der Buchungsteil ist eine lange, graue Kästchenfläche und fällt gegenüber dem Einstieg gestalterisch deutlich ab",
+    "Das rechte Scherenblatt ist blass und wirkt halb durchsichtig, der Freisteller verliert dort an Kraft",
+    "Auf dem Handy stehen Preise und Öffnungstage über dem Namen, der Schriftzug wird klein und die Reihenfolge wirkt verdreht"
+   ]
+  },
+  "ohne-coiffeur-1": {
+   "studio": 5.5,
+   "ki_look": 5.5,
+   "beste_stelle": "Die gestreiften Wellen von Nachtblau bis Apricot, die wie Haarsträhnen und Morgenhimmel zugleich lesbar sind, besonders kräftig auf dem Handy.",
+   "schwaechen": [
+    "Kein einziges Bild von Haar, Händen oder Salon, der Verlauf bleibt austauschbar und erinnert an ein Betriebssystem-Hintergrundbild",
+    "Nach dem Einstieg kippt die Seite in ein blasslila Standardformular mit runden weissen Kacheln und Pillenknopf",
+    "Sichtbare Platzhalter wie «[Strasse und Nummer], [PLZ] Bern» im Fuss wirken unfertig"
+   ]
+  }
+ }
+]

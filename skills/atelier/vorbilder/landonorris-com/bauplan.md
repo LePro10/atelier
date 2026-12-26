@@ -1,0 +1,13 @@
+# Lando Norris – Rennfahrerseite, Gesicht und Helm in einem Bild
+**Warum es wirkt:** Die Aussage der Seite (Mensch unter dem Helm) ist das Hauptbild selbst: ein frontales Porträt, über dem Flecken des Helms auftauchen. Kein Slogan nötig, der erste Schirm hat gar keine Überschrift.
+**Erster Bildschirm:** Freigestelltes Porträt mittig, Kopf ca. 430 px breit (30vw), Schultern bis 930 px (65vw), unten angeschnitten, Haaransatz bei y=100. Darüber der Helm: Drahtgitter hauchdünn sichtbar, volle Textur nur in tropfenförmigen Flecken. Rest leer (rund 64 % fast weiss) mit dünnen Höhenlinien. Ecken: Name links oben, Zeichen in der Mitte, Shop-Knopf in Neon rechts, kleine Rennkarte links unten (99×200 px). Blick geht in die Augen.
+**Schrift:** Mona Sans Variable 106 px, Zeilenhöhe 0.91, −0.01em, Versalien, gemischt mit Brier 97/72 px, 700, Zeilenhöhe 0.81–0.86, −0.03em. Beschriftungen winzig (ca. 9 px) in Versalien. Frei: Mona Sans ist frei; statt Brier «Gloock» oder «Bodoni Moda 600» in Versalien.
+**Farbe:** #FCFCFA/#F4F4ED hell, #282C20 Olivschwarz (dunkle Abschnitte), #DDE1D2 Text auf Dunkel, #B2C73A gedämpftes Limette für Serifenwörter, #D2FF00 Neon nur für Knopf, Unterschrift und Ladeschirm (2–3 % der Fläche).
+**Bildsprache:** Studioporträt frontal, weiches Seitenlicht, exakt freigestellt samt Locken. Galerie mischt Farbfotos mit olivgrün eingefärbten Bildern. Selbst: Porträt freistellen, Helm oder Produkt in Blender in gleicher Perspektive rendern, zweites Bild per Rauschmaske (Canvas oder WebGL) freilegen.
+**Abfolge:** Porträt → dunkler Schirm mit laufender Zweizeiler-Schrift, Foto und Neon-Unterschrift quer → Satz in 106 px → verstreute Galerie, die beim Scrollen seitlich wandert, während der Grund von Oliv über Grau zu Creme aufhellt → Helm gegen Profil als Weiche → Helmsammlung → Partner → Social → Schlussruf.
+**Bewegung:** Ladeschirm vollflächig #D2FF00, unten winzig «LOAD NORRIS», dann zeichnet sich das Zeichen. Flecken auf dem Helm sind zwischen Handy- und Desktopbild verschieden. Grundfarbe blendet scrollgebunden: #282C20 → #878A81 → #DCDCD4 → #F4F4ED.
+**Nimm davon:**
+- Zwei deckungsgleiche Bilder (vorher/nachher, aussen/innen), das zweite nur in 3–5 weichen Flecken sichtbar: `mask-image` mit animiertem Rauschen, Drahtgitter mit 10 % Deckkraft als Brücke.
+- In einem Grotesksatz pro Zeile höchstens ein Wort in Serifenschrift und Akzentfarbe, optisch auf gleiche Versalhöhe gebracht (hier 106 zu 97 px).
+- Weiche mit zwei Profilen: links und rechts angeschnitten, schauen sich an, Text in der Mitte je zur Mittelachse gesetzt, 67 px Abstand.
+**Lass weg:** 21 Canvas-Flächen und 133 Bilder sind schwer. Beschriftungen mit 9 px sind zu klein, mindestens 12 px nehmen.

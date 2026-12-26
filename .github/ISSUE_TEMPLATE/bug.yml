@@ -1,0 +1,18 @@
+name: A tool fails
+description: An error message, a missing browser, a script that hangs.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Command and full output.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system, Node version, Claude Code version
+    validations:
+      required: true

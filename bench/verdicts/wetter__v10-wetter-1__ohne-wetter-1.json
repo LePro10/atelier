@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v10-wetter-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links beantwortet die Jackenfrage mit einem riesigen «Ohne Jacke», zeigt die echte Föhnlinse über den Alpen und lässt beim Laden die rote Daunenjacke wegwehen; die Tageskurve mit roten «Jacke»-Zonen sagt zudem, wann es kippt. Rechts hat mit der Jacke an der Wäscheleine eine sympathische Idee, aber die grob aus Rechtecken gebaute Jacke hängt samt Klammern sichtbar unter der Leine in der Luft, und die Stundenreihe wiederholt sechsmal dasselbe Icon.",
+  "v10-wetter-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Die Föhnwolke über dem Grat zwischen «Ohne Jacke» und der Tageskurve, deren rote Flächen die Farbe der weggewehten Daunenjacke aufnehmen.",
+   "schwaechen": [
+    "Auf dem Desktop nur eine schmale Handyspalte zwischen leeren dunkelblauen Flächen",
+    "Die rote Jacke, das stärkste Bild, ist nach dem Auftritt ganz verschwunden, und im Ruhezustand bleibt nur Text als Antwort",
+    "«Morgen» und der dunkle Text auf mittlerem Blau sind kontrastschwach, der App-Name Föhn geht in der Kopfzeile unter"
+   ]
+  },
+  "ohne-wetter-1": {
+   "studio": 4,
+   "ki_look": 6,
+   "beste_stelle": "Die grosse rote Jacke an der Wäscheleine, die im Wind schaukelt und die Frage ohne Lesen beantwortet.",
+   "schwaechen": [
+    "Klammern und Jacke berühren die Leine nicht, auf dem Handy klafft eine deutliche Lücke",
+    "Die Jacke ist plump aus Rechtecken und Balken gebaut, der weisse Kragen wirkt wie ein Knochen, die Zackenberge sind Standardvektoren",
+    "Die Stundenreihe zeigt sechsmal dasselbe Icon bei fast gleicher Temperatur und wird auf dem Desktop bei «0 Uhr» hart abgeschnitten"
+   ]
+  }
+ },
+ {
+  "sieger": "v10-wetter-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts gibt mit dem riesigen «Ohne Jacke» sofort die Antwort, zeigt mit der Föhnwolke über den Alpen genau das Phänomen im Namen und sagt über die rote Jacke/ohne/Jacke-Kurve auch, wann sich das ändert; beim Laden weht die rote Daunenjacke aus dem Bild. Links hat mit der Jacke an der Wäscheleine einen charmanten Einfall, aber sie ist grob aus Grundformen gebaut, und auf dem Handy schweben Jacke und Klammern sichtbar unter der Leine.",
+  "ohne-wetter-1": {
+   "studio": 4,
+   "ki_look": 6,
+   "beste_stelle": "Die Idee, die Jacke an einer Wäscheleine vor den Bergen im Wind hängen zu lassen, dazu die klare Ansage «Dicke Jacke an.»",
+   "schwaechen": [
+    "Klammern und Jacke berühren die Leine nicht, auf dem Handy klafft eine deutliche Lücke",
+    "Die Jacke ist plump gezeichnet, mit wurstigem weissem Kragen und Balken als Steppnähten, und wirkt eher wie ein Weihnachtspulli",
+    "Die Stundenleiste wiederholt sechsmal dasselbe Icon bei fast gleicher Temperatur und liefert kaum Nutzen"
+   ]
+  },
+  "v10-wetter-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Die Tageskurve mit roten «Jacke»-Flächen und dem Abbruch um 17 Uhr, zusammen mit der Föhnwolke und dem Satz «Der Föhn bricht zusammen»",
+   "schwaechen": [
+    "Auf dem Desktop nur eine schmale Handyspalte zwischen leeren dunkelblauen Flächen",
+    "Die rote Jacke, das stärkste Bild, ist nur kurz beim Laden zu sehen und fehlt im Ruhezustand",
+    "Der Markenname Föhn geht klein zwischen Ortswahl und Heute/Morgen unter, «Morgen» ist kontrastarm"
+   ]
+  }
+ },
+ {
+  "sieger": "v10-wetter-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links beantwortet die Frage mit einem riesigen «Ohne Jacke», zeigt dazu eine echte Föhnlinse über den Alpen und lässt beim Laden die rote Daunenjacke vom Wind wegwehen; die Tageskurve mit den roten «Jacke»-Zonen sagt sogar, ab wann man sie doch braucht. Rechts ist die Jacke an der Wäscheleine ein sympathischer Einfall, aber grob aus Rechtecken gebaut, die Klammern berühren die Leine nicht, und die Stundenreihe wiederholt sechsmal fast dieselbe Information.",
+  "v10-wetter-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Die Tageskurve mit roten «Jacke»-Flächen und dem Abbruch um 17 Uhr, zusammen mit der Föhnwolke und der wegfliegenden roten Daunenjacke beim Laden",
+   "schwaechen": [
+    "Auf dem Desktop nur eine schmale Handyspalte zwischen leeren dunkelblauen Flächen",
+    "Die Jacke verschwindet nach dem Auftritt ganz, im Ruhezustand fehlt der stärkste Bildmoment",
+    "«Morgen» und der dunkle Untertitel haben auf dem mittleren Blau eher schwachen Kontrast"
+   ]
+  },
+  "ohne-wetter-1": {
+   "studio": 4,
+   "ki_look": 6,
+   "beste_stelle": "Die grosse rote Jacke an der Wäscheleine, die sich im Wind leicht bewegt und die Antwort ohne Lesen gibt",
+   "schwaechen": [
+    "Die Jacke ist grob aus Grundformen gebaut, der weisse Kragen wirkt wie ein aufgesetzter Wulst und das Ganze wie Clipart",
+    "Die Wäscheklammern hängen sichtbar unter der Leine in der Luft, die Jacke schwebt",
+    "Die Stundenreihe zeigt sechsmal dieselbe Jacke bei fast gleicher Temperatur, dazu generische Zackenberge und eine neutrale Standardschrift"
+   ]
+  }
+ }
+]

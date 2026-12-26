@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+Riesenschriftzug, der sich zersägen lässt · erfundenes «Sägewerk Hinterberg»
+
+Wofür: Marken und Orte mit kurzem Namen (4–10 Zeichen), bei denen der Name selbst das Bild ist.
+Wirkt, weil: der Schriftzug den ganzen Schirm füllt und beim Scrollen zum Inhalt wird: Er wird in Bretter geschnitten,
+  die Bretter spreizen sich zum Stapel, dazwischen steht die Preisliste. Am Seitenende schliesst er sich wieder, angeschnitten.
+Nicht nehmen, wenn: der Name lang ist, das Logo eine geschützte Form hat oder die Seite vor allem gelesen wird.
+Stellschrauben:
+  BRETTER       Zahl der Schnitte 5–9 (Handy 5–6); zwischen n Brettern stehen n−1 Zeilen Inhalt
+  end:'+=260%'  Scrollweg der Zerlegung 180–320 %
+  DUENN         Resthöhe der Bretter im Stapel .2–.4
+  --schnitt     Tiefe der Schnittfläche 6–18 px
+  wdth          50…150 sucht sich der Code selbst, damit Breite UND Höhe stimmen
+Stolperfallen:
+  · Exakte Breite heisst Tinte, nicht Laufweite: jeder Buchstabe hat links/rechts Luft. bearing() misst sie und rechnet sie heraus.
+  · Grösse in cqw speichern: px zittert beim Ziehen des Fensters, 100vw enthält unter Windows den Rollbalken.
+  · Jedes Brett ist ein kleiner Kasten mit eigenem Ausschnitt. Volle Kopien mit clip-path kosten je Kopie einen ganzen Schirm Grafikspeicher.
+  · background-clip:text ignoriert transform auf Kindelementen: Buchstaben dort mit margin verschieben, nie mit translate.
+  · Schnittfläche: 3 px hoher Streifen der Schrift, per scaleY gestreckt. Eine Schattenkopie sähe an Rundungen falsch aus.
+Handy / weniger Bewegung: im Hochformat vier Zeilen zu zwei Buchstaben, jede exakt auf Breite. Bei reduce: kein Pin, Liste steht offen da.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sägewerk Hinterberg</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap">
+<style>
+:root{--blau:#1d3fd1;--tief:#142c96;--holz:#f0c27a;--schnitt:12px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--blau);color:#fff;font:500 clamp(1rem,1.15vw,1.15rem)/1.45 Anybody,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.zug{container-type:inline-size;position:relative;width:100%}
+.zeile{display:flow-root;white-space:nowrap;text-transform:uppercase;font-weight:860;font-kerning:none;line-height:1;overflow:visible;
+  font-size:calc(var(--f,40)*1cqw);font-variation-settings:"wdth" var(--w,70),"wght" 860;height:calc(var(--h,45)*1cqw);margin-left:calc(var(--l,0)*-1cqw)}
+.zeile+.zeile{margin-top:var(--fuge,1.1cqw)}
+.zeile i{display:block;font-style:normal;margin-top:calc(var(--o,0)*-1cqw)}
+
+/* Bühne */
+.buehne{height:100svh;position:relative;overflow:clip}
+.buehne .zug{position:absolute;left:0;top:0;height:100%;container-type:inline-size}
+.brett{position:absolute;left:0;width:100%;top:calc(var(--y)*1px);height:calc(var(--bh)*1px);will-change:transform}
+.gesicht,.kante,.schatten{position:absolute;left:0;width:100%;overflow:hidden}
+.gesicht{inset:0;transform-origin:50% 0;will-change:transform}
+.kante,.schatten{top:100%;height:3px;transform-origin:50% 0;will-change:transform,opacity;opacity:0}
+.kopie{position:absolute;left:0;width:100%;padding-top:var(--oben);color:transparent;background:url(medien/schrift-holz.jpg) 50% 0/100% auto;-webkit-background-clip:text;background-clip:text}
+.kante .kopie{background:none;color:#8c4f1c;-webkit-text-fill-color:#8c4f1c}
+.schatten .kopie{background:none;color:var(--tief);-webkit-text-fill-color:var(--tief)}
+.saege{position:absolute;left:0;top:0;width:100%;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.liste{list-style:none;padding:0;position:absolute;inset:0;margin:0}
+.liste li{position:absolute;left:0;right:0;display:grid;grid-template-columns:1.5fr 1.2fr auto;align-items:center;gap:20px;padding:0 clamp(16px,3vw,44px);font-size:clamp(1.05rem,2.3vw,2.3rem);font-stretch:88%;font-weight:640;line-height:1.05;will-change:transform,opacity}
+.liste li span:nth-child(2){font-weight:420}
+.liste li b{font-weight:760;font-variant-numeric:tabular-nums}
+.nurlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.band{position:absolute;left:0;right:0;top:clamp(10px,1.5vw,24px);display:flex;justify-content:space-between;padding:0 clamp(12px,1.4vw,22px);font-size:clamp(.95rem,1.4vw,1.35rem);font-weight:640;font-stretch:88%;line-height:1.1}
+/* Dazwischen */
+.lager{position:relative;background:#eef2f6;color:#10183a}
+.lager img{display:block;width:100%;height:92svh;object-fit:cover;object-position:50% 100%}
+.lager .text{position:absolute;left:clamp(16px,3vw,44px);top:clamp(28px,7vh,72px);max-width:min(34em,86vw)}
+.lager p{max-width:26em}
+.lager h2{text-wrap:balance;font-size:clamp(2.1rem,4.6vw,4.6rem);line-height:.98;font-stretch:80%;font-weight:800;margin-bottom:.45em;letter-spacing:-.01em}
+.lager p{font-size:clamp(1.05rem,1.35vw,1.3rem)}
+
+/* Fuss: angeschnitten */
+footer{position:relative;background:#f0c27a url(medien/schrift-holz.jpg) 50% 0/max(100%,1100px) auto;color:#10183a;overflow:clip;padding-top:clamp(28px,5vw,72px)}
+footer .zeilen{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px;padding:0 clamp(16px,3vw,44px) clamp(48px,9vw,140px);font-weight:640;font-size:clamp(1.05rem,1.5vw,1.45rem)}
+footer a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+footer .zug{height:calc(var(--sicht)*1px);overflow:clip}
+footer .kopie{background:none;color:var(--blau);-webkit-text-fill-color:var(--blau)}
+footer .brett{overflow:hidden}
+@media(max-width:700px){:root{--schnitt:8px}.band span+span{display:none}
+ .liste li{grid-template-columns:1fr auto;gap:1px 12px;font-size:1.12rem;align-content:center}.liste li span:nth-child(2){grid-row:2;font-size:.95rem}.liste li b{grid-row:1/3;grid-column:2;font-size:1.2rem}
+ .lager img{height:auto;aspect-ratio:3/4.6}footer .zeilen{grid-template-columns:1fr;gap:16px}}
+@media(prefers-reduced-motion:reduce){.buehne{height:auto}.liste{position:static;padding:2vw 0 6vw}.liste li{position:static;padding-block:14px}}
+</style></head><body>
+
+<section class="buehne" id="buehne">
+  <h1 class="nurlesen">Sägewerk Hinterberg</h1>
+  <ul class="liste" id="liste">
+    <li><span>Fichte, sägerau</span><span>24 × 120 mm, 4 m</span><b>14.80 / m²</b></li>
+    <li><span>Lärche, gehobelt</span><span>27 × 140 mm, 5 m</span><b>46.50 / m²</b></li>
+    <li><span>Weisstanne, astarm</span><span>21 × 160 mm, 4 m</span><b>58.00 / m²</b></li>
+    <li><span>Esche, unbesäumt</span><span>50 mm, 2.5 m</span><b>72.40 / m²</b></li>
+    <li><span>Föhre, gebürstet</span><span>27 × 180 mm, 5 m</span><b>39.90 / m²</b></li>
+    <li><span>Nussbaum, Bohle</span><span>65 mm, nach Stück</span><b>auf Anfrage</b></li>
+  </ul>
+  <div class="zug" id="zug" aria-hidden="true"><div class="kopie" style="--oben:2vw"><span class="zeile"><i>Säge</i></span><span class="zeile"><i>werk</i></span></div></div>
+  <div class="saege" id="saege"></div>
+  <p class="band" id="band"><span>Hinterberg, seit 1911</span><span>Verkauf ab Rampe: Dienstag und Freitag</span></p>
+</section>
+
+<section class="lager">
+  <img src="medien/schrift-holzlager.jpg" alt="Lange Reihe gestapelter Rundhölzer vor verschneitem Wald" loading="lazy">
+  <div class="text"><h2>Geschlagen im Jänner, gesägt im Mai.</h2><p>Unser Holz liegt vier Monate im Schnee und elf Monate im Stapel. Danach arbeitet es nicht mehr, und Sie können anfangen.</p></div>
+</section>
+
+<footer>
+  <div class="zeilen"><p>Sägestrasse 4<br>6182 Hinterberg</p><p>Verkauf ab Rampe<br>Dienstag und Freitag, 7 bis 16 Uhr</p><p><a href="mailto:rampe@saegewerk-hinterberg.example">rampe@saegewerk-hinterberg.example</a><br><a href="tel:+41410000000">041 000 00 00</a></p></div>
+  <div class="zug" id="fuss" aria-hidden="true"></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, CustomEase); CustomEase.create('schwer', '.6,.02,.12,1');
+const $ = s => document.querySelector(s), ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GEW = 860, DUENN = .26;
+
+/* ---- Passung: Breite aus der Tinte, Höhe über die Breitenachse der Schrift ---- */
+const probe = document.createElement('span'); probe.style.cssText = `position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;font:${GEW} 200px Anybody;font-kerning:none`; document.body.append(probe);
+const cx = document.createElement('canvas').getContext('2d');
+const STUFEN = [[50, 'ultra-condensed'], [62.5, 'extra-condensed'], [75, 'condensed'], [87.5, 'semi-condensed'], [100, 'normal'], [112.5, 'semi-expanded'], [125, 'expanded'], [150, 'extra-expanded']];
+function bearing(t, w) {                       // Luft links/rechts und Tintenhöhe in em; die Canvas kennt nur Breitenstufen, die nächste reicht auf 1 px
+  const s = STUFEN.reduce((a, b) => Math.abs(b[0] - w) < Math.abs(a[0] - w) ? b : a); cx.font = `${GEW} 200px Anybody`; if ('fontStretch' in cx) cx.fontStretch = s[1]; if ('fontKerning' in cx) cx.fontKerning = 'none';
+  const a = cx.measureText(t[0]), e = cx.measureText(t.at(-1)), h = cx.measureText('H'), alle = cx.measureText(t);
+  return { l: -a.actualBoundingBoxLeft / 200, r: (e.width - e.actualBoundingBoxRight) / 200, versal: h.actualBoundingBoxAscent / 200, hoch: alle.actualBoundingBoxAscent / 200,
+    grund: .5 + (h.fontBoundingBoxAscent - h.fontBoundingBoxDescent) / 400 };                  // Grundlinie bei line-height 1
+}
+const lauf = (t, w) => { probe.style.fontVariationSettings = `"wdth" ${w},"wght" ${GEW}`; probe.textContent = t; return probe.getBoundingClientRect().width / 200; };
+function passe(t, breite, hoehe) {             // liefert Werte in % der Breite: f Schriftgrösse, w Achse, h sichtbare Höhe, l Ausgleich links, o Ausgleich oben
+  let u = 50, o = 150, w = 100, b, f; for (let i = 0; i < 11; i++) { w = (u + o) / 2; b = bearing(t, w); f = breite / (lauf(t, w) - b.l - b.r); (f * b.hoch > hoehe) ? u = w : o = w; }
+  return { f: f / breite * 100, w, h: f * b.hoch / breite * 100, l: f * b.l / breite * 100, o: f * (b.grund - b.hoch) / breite * 100 }; }
+const zeile = (t, p) => `<span class="zeile" style="--f:${p.f};--w:${p.w};--h:${p.h};--l:${p.l};--o:${p.o}"><i>${t}</i></span>`;
+
+/* ---- Bretter ---- */
+function saegen(ziel, html, gesamt, Y, oben, tief) {          // Y = Schnittlagen von 0 bis gesamt
+  ziel.innerHTML = Y.slice(0, -1).map((y, i) => { const h = Y[i + 1] - y, k = v => `<div class="kopie" style="top:${-v}px;height:${gesamt}px;--oben:${oben}px">${html}</div>`;
+    return `<div class="brett" style="--y:${y};--bh:${h}">${tief ? `<div class="schatten">${k(y + h - 3)}</div><div class="kante">${k(y + h - 3)}</div>` : ''}<div class="gesicht">${k(y)}</div></div>`; }).join('');
+  return [...ziel.children]; }
+const lagen = (gesamt, n) => Array.from({ length: n + 1 }, (_, i) => Math.round(gesamt * i / n));
+
+let kontext;
+function baue() {
+  kontext?.revert(); kontext = gsap.context(() => {
+    const B = document.documentElement.clientWidth, H = $('#buehne').clientHeight || innerHeight, hoch = innerHeight > innerWidth * 1.15;
+    const teile = hoch ? ['SÄ', 'GE', 'WE', 'RK'] : ['SÄGE', 'WERK'], rand = B * .012, fuge = B * .011;
+    const je = (H - 2 * rand - fuge * (teile.length - 1)) / (teile.length + .16), P = teile.map((t, i) => passe(t, B, je * (/[ÄÖÜ]/.test(t) ? 1.16 : 1)));   // die Umlautzeile braucht mehr Höhe
+    const html = teile.map((t, i) => zeile(t, P[i])).join('');
+    if (ruhig) { $('#zug').innerHTML = `<div class="kopie" style="position:static;--oben:${rand}px">${html}</div>`; $('#zug').style.position = 'relative'; $('#zug').after($('#liste')); }
+    else { const n = 7, Y = lagen(H, n);
+      /* kein Schnitt in der Fuge zwischen zwei Zeilen oder knapp darunter: dort gäbe es keine Schnittfläche */
+      let oben = rand; P.forEach((p, z) => { const h = p.h * B / 100; if (z) for (let i = 1; i < n; i++) if (Y[i] > oben - fuge - h * .1 && Y[i] < oben + h * .16) Y[i] = Math.round(Y[i] < oben - fuge / 2 ? oben - fuge - h * .13 : oben + h * .19); oben += h + fuge; });
+      const Br = saegen($('#zug'), html, H, Y, rand, true), li = gsap.utils.toArray('#liste li'), tiefe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--schnitt'));
+      const d = H / n * DUENN, luft = (H - n * d) / (n - 1) * .985, los = B * .028;
+      li.forEach((l, i) => gsap.set(l, { top: (i + 1) * d + i * luft + tiefe * 1.9, height: luft - tiefe * 1.9 }));
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#buehne', pin: true, start: 'top top', end: '+=260%', scrub: .7 } });
+      tl.to('#band', { opacity: 0, duration: .08 }, 0);
+      /* Phase 1: das Sägeblatt fährt durch, jedes Brett sackt nach seinem Schnitt */
+      Br.slice(0, -1).forEach((_, i) => { const ab = i * .1, r = i % 2;
+        tl.set('#saege', { y: Y[i + 1] - 1, transformOrigin: r ? '100% 50%' : '0% 50%', scaleX: 0 }, ab).to('#saege', { scaleX: 1, duration: .07, ease: 'power1.in' }, ab)
+          .set('#saege', { transformOrigin: r ? '0% 50%' : '100% 50%' }, ab + .07).to('#saege', { scaleX: 0, duration: .028, ease: 'power2.out' }, ab + .071); });
+      Br.forEach((b, i) => { const [s, k, g] = b.children, bh = Y[i + 1] - Y[i], ab = .06 + i * .1, seite = i % 2 ? 1 : -1;
+        tl.to(b, { x: seite * los * (.5 + (i * 37 % 10) / 12), rotation: seite * -.22, duration: .16, ease: 'power3.out' }, ab)
+          .fromTo(k, { opacity: 0, scaleY: .3 }, { opacity: 1, scaleY: tiefe / 3, duration: .12, ease: 'power2.out' }, ab).fromTo(s, { opacity: 0, scaleY: .3 }, { opacity: .85, scaleY: tiefe * .72, duration: .16, ease: 'power2.out' }, ab);
+        /* Phase 2: zum Stapel spreizen, von der Mitte nach aussen versetzt */
+        const auf = .72 + Math.abs(i - (n - 1) / 2) * .05, ny = i * (d + luft) - Y[i];
+        tl.to(b, { y: ny, x: seite * los * .35, rotation: 0, duration: .62, ease: 'schwer' }, auf).to(g, { scaleY: d / bh, duration: .62, ease: 'schwer' }, auf)
+          .to([k, s], { y: d - bh, duration: .62, ease: 'schwer' }, auf); });
+      li.forEach((l, i) => tl.fromTo(l.children, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .24, ease: 'power3.out', stagger: .045 }, 1.06 + i * .055));
+      tl.to({}, { duration: .3 }); }
+
+    /* Fuss: ein Wort, unten abgeschnitten, Bretter schieben sich zusammen */
+    const F = $('#fuss'), wort = hoch ? ['SÄGE', 'WERK'] : ['SÄGEWERK'], PF = wort.map(t => passe(t, B, hoch ? B * .5 : B * .255)), FH = PF.reduce((a, p) => a + p.h * B / 100 + fuge, -fuge), SICHT = FH * (hoch ? .84 : .74);
+    F.style.setProperty('--sicht', SICHT);
+    const fb = saegen(F, wort.map((t, i) => zeile(t, PF[i])).join(''), Math.ceil(FH) + 8, lagen(Math.ceil(FH) + 8, 5), 8, false)          /* 8 px Luft, sonst kappt der Rand die Umlautpunkte */;
+    if (!ruhig) fb.forEach((b, i) => gsap.fromTo(b, { x: (i % 2 ? 1 : -1) * B * (.5 - i * .05), y: i * 10 }, { x: 0, y: 0, ease: 'power2.out', scrollTrigger: { trigger: F, start: () => `top bottom-=${i * SICHT * .06}`, end: 'max', scrub: .5 } }));
+  });
+  ScrollTrigger.refresh();
+}
+document.fonts.load(`${GEW} 60px Anybody`, 'SÄGEWERK').then(() => { baue(); let b = innerWidth, t; addEventListener('resize', () => { if (innerWidth === b) return; b = innerWidth; clearTimeout(t); t = setTimeout(baue, 180); }); });   // nur Breite: die Adressleiste am Handy ändert ständig die Höhe
+</script>
+<!-- Holz: Poly Haven «Hinoki Planks» (CC0). Foto: Radek Grzybowski (Unsplash) -->
+</body></html>

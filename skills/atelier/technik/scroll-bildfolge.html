@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+WOFÜR  Ein Ding, das man aufmachen will: Gerät, Schuh, Uhr, Möbel, Verpackung. Ersetzt Merkmalsliste und Produktgalerie.
+WIRKT, WEIL  die Bilder fertig gerendert sind (Licht, Spiegelung, Lack wie im Studio) und trotzdem am Scrollrad hängen. Die Teile
+  tragen ihre Beschriftung mit sich: je Bild sind die Bildschirmpunkte der Teile mitexportiert. Riesenwort hinter dem Ding (Alphakanal).
+NICHT NEHMEN, WENN  sich nichts verändert ausser dem Blickwinkel (dann Standbild), oder für mehr als EINE Stelle pro Seite.
+STELLSCHRAUBEN
+  40–90 Bilder, 900–1200 px, WebP mit Alpha Güte 68–78, zusammen < 1.5 MB (hier 48) · Strecke 9–12svh je Bild · scrub .4–.7
+  TAKT ordnet Scrollweg den Bildern zu: Haltezonen (offen, Schluss) sind flache Stücke. Ohne sie rauschen die Texte vorbei.
+STOLPERFALLEN
+  1. Bilder nie als <img>-Wechsel, immer ein Canvas; nur zeichnen, wenn sich die Bildnummer ändert. Bis alles da ist: nächstes geladenes.
+  2. Reihenfolge beim Laden: erstes Bild sofort, dann jedes achte, vierte, zweite, Rest. So ist die Fahrt nach 1/8 schon benutzbar.
+  3. Grössere Wege (links, rechts, näher) macht die Hülle per transform, nicht die Bildfolge: spart Bilder und bleibt weich.
+  4. Mit file:// darf man das Canvas nicht auslesen (getImageData), zeichnen geht.
+BLENDER-FOLGE EINSETZEN  Zwei Wege; danach oben im Skript ALPHA, ANZAHL, PFAD und TAKT anpassen, quadratisch rendern.
+  A) Mit Alphakanal (diese Kanne, medien/scroll-bildfolge-blender.py): Film > Transparent, PNG RGBA f000.png …, dann
+     for f in f*.png; do cwebp -q 78 -alpha_q 82 $f -o ${f%.png}.webp; done
+     Zählt ab 0. PFAD: i => `ordner/f${String(i).padStart(3, '0')}.webp` (hier auf zwei Stellen umbenannt: f00 … f47). ALPHA = true:
+     Wort und Bodenschatten liegen hinter dem Ding, der Seitengrund ist frei wählbar.
+  B) Ohne Alphakanal (studio.py: bildfolge("ordner", bewegung, bilder=48, breite=1000, hoehe=1000)): 001.webp …, zählt ab 1.
+     PFAD: i => `ordner/${String(i + 1).padStart(3, '0')}.webp`. ALPHA = false: Schatten kommt aus dem Render, der Bildrand läuft weich aus.
+     --rosa auf die Farbe der Bildecke setzen (Pipette). Hinter dem Ding kann nichts stehen: das Wort steht kleiner DANEBEN und geht vor dem Öffnen.
+  Anker für mitlaufende Texte: world_to_camera_view(scene, cam, punkt) je Bild und Teil, y umdrehen, Promille, als JSON in ANKER.
+  Ohne ANKER (= []) bleiben die Teiletexte aus. Beschleunigen und Bremsen gehört in den Render, die Scroll-Zeitleiste bleibt linear.
+HANDY / WENIGER BEWEGUNG  Ding mittig, Beschriftung nur rechts und kürzer. «Weniger Bewegung»: offenes Bild steht, Texte darunter.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otto – die Herdkanne in fünf Teilen</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="medien/scroll-kanne/f00.webp">
+<style>
+:root{--rosa:#f8a8c6;--tief:#ee86ae;--flasche:#0c3a29;--rot:#e2331a;--rand:clamp(20px,3.2vw,48px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--rosa);color:var(--flasche);font:600 19px/1.35 Gabarito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.buehne{position:relative;height:100svh;overflow:hidden}
+.kopf{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:22px var(--rand);font-weight:700}
+.kopf a{text-decoration:none}
+h1{position:absolute;left:0;right:0;top:50%;text-align:center;font:400 min(45.5vw,92svh)/.7 "Bagel Fat One",system-ui,sans-serif;letter-spacing:-.045em;color:var(--tief);will-change:transform;margin-top:-.42em;white-space:nowrap}
+h1 span{display:inline-block}
+/* --s = Kantenlänge des quadratischen Bildes */
+.ding{--s:min(118svh,86vw);position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5);will-change:transform}
+.ding canvas,.ding img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bereit .ding img{visibility:hidden}
+.boden{position:absolute;left:24%;right:24%;top:75%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#7e1f48aa,#7e1f4800);will-change:transform,opacity}
+.satz{position:absolute;z-index:4;left:var(--rand);bottom:clamp(26px,6svh,60px);width:min(21em,42vw);font-size:clamp(19px,1.75vw,27px);line-height:1.22;text-wrap:pretty}
+/* mitlaufende Beschriftung */
+.teil{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:center;gap:12px;white-space:nowrap;opacity:0;will-change:transform,opacity;font-size:clamp(17px,1.55vw,24px)}
+.teil i{width:clamp(26px,6vw,104px);height:3px;border-radius:2px;background:var(--flasche);transform-origin:0 50%}
+.teil b{font:400 clamp(24px,2.9vw,46px)/1 "Bagel Fat One",system-ui,sans-serif;letter-spacing:-.02em;display:block}
+.teil.li{flex-direction:row-reverse;text-align:right}.teil.li i{transform-origin:100% 50%}
+.schluss{position:absolute;z-index:4;right:var(--rand);top:50%;width:min(43vw,660px);opacity:0;transform:translateY(-50%)}
+.schluss h2{font:400 clamp(46px,6.9vw,118px)/.88 "Bagel Fat One",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.schluss p{margin-top:1.35em;max-width:20em;font-size:clamp(19px,1.6vw,25px)}
+.kauf{display:inline-block;margin-top:1.3em;padding:.62em 1.15em .68em;border-radius:99px;background:var(--rot);color:#fff;font-weight:700;font-size:clamp(19px,1.6vw,25px);text-decoration:none;transition:scale .35s cubic-bezier(.3,1.9,.5,1),background .2s}.kauf:hover{scale:1.05;background:var(--flasche)}.kauf:focus-visible{outline:3px solid var(--flasche);outline-offset:4px}
+/* Folge ohne Alphakanal */
+.deckend .boden{display:none}.deckend h1{z-index:2;left:var(--rand);text-align:left;font-size:min(20vw,44svh);color:var(--flasche)}.deckend .ding canvas,.deckend .ding img{-webkit-mask:radial-gradient(closest-side,#000 84%,#0000);mask:radial-gradient(closest-side,#000 84%,#0000)}
+.faehrt .strecke{height:560svh}.faehrt .buehne{position:sticky;top:0}
+.ruhig .buehne{height:auto;padding-bottom:9svh}.ruhig .ding,.ruhig .satz,.ruhig .schluss{position:relative;left:auto;right:auto;top:auto;bottom:auto;opacity:1;transform:none}
+.ruhig .ding{margin:0 auto}.ruhig h1{top:48svh}.ruhig .satz,.ruhig .schluss{margin:0 var(--rand) 5svh;width:auto}
+.rezept{background:var(--flasche);color:var(--rosa);padding:15svh var(--rand)}
+.rezept ol{list-style:none;padding:0;font:400 clamp(38px,7.6vw,132px)/.98 "Bagel Fat One",system-ui,sans-serif;letter-spacing:-.03em}
+.rezept li:nth-child(2){margin-left:8vw;color:#fff}.rezept li:nth-child(3){margin-left:20vw}.rezept li:nth-child(4){margin-left:3vw;color:#ff5a3c}
+.rezept p{margin:9svh 0 0 auto;max-width:21em;font-size:clamp(19px,1.6vw,25px);color:#fff}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  h1{font-size:45.5vw;top:27svh}.ding{--s:min(168vw,82svh);top:55%}
+  .satz{width:auto;right:var(--rand);max-width:19em}
+  .teil small{display:none}.teil{font-size:16px}.teil b{font-size:23px}.teil i{width:20px}.teil{gap:7px}
+  .deckend h1{font-size:43vw;top:19svh}
+  .schluss{left:var(--rand);width:auto;top:9svh;bottom:4svh;transform:none;display:flex;flex-direction:column}.schluss h2{font-size:14.6vw}.schluss p{font-size:18px;margin-top:1em}.kauf{margin-top:auto;text-align:center}
+}
+</style></head><body><main>
+<section class="strecke"><div class="buehne">
+  <header class="kopf"><a href="#oben">Lomazzi &amp; Söhne</a><a href="#kauf">64 €</a></header>
+  <h1 aria-label="Otto"><span aria-hidden="true">Otto</span></h1>
+  <div class="ding"><div class="boden"></div><img src="medien/scroll-kanne/f00.webp" alt="Achteckige Herdkanne: grüner Kessel, Kanne aus Aluminium, roter Griff"><canvas aria-hidden="true"></canvas></div>
+  <p class="satz">Eine Herdkanne für sechs Tassen. Sie hat fünf Teile und keinen Stecker.</p>
+  <div class="teil" data-t="0"><i></i><span><b>Kanne</b><small>hier landet er</small></span></div>
+  <div class="teil li" data-t="1"><i></i><span><b>Dichtung</b><small>die einzige, die je kaputtgeht</small></span></div>
+  <div class="teil" data-t="2"><i></i><span><b>Sieb</b><small>126 Löcher</small></span></div>
+  <div class="teil li" data-t="3"><i></i><span><b>Trichter</b><small>32 Gramm, nicht andrücken</small></span></div>
+  <div class="teil" data-t="4"><i></i><span><b>Kessel</b><small>Wasser bis unters Ventil</small></span></div>
+  <div class="schluss" id="kauf"><h2>Wenn er gurgelt, ist er fertig.</h2><p>Vier Minuten auf kleiner Flamme, Deckel offen. Danach nur ausspülen, nie mit Seife.</p><a class="kauf" href="#kauf">Otto kaufen, 64 €</a></div>
+</div></section>
+<section class="rezept"><ol><li>Wasser rein.</li><li>Kaffee drauf.</li><li>Zuschrauben.</li><li>Zuhören.</li></ol><p>Jedes Teil gibt es einzeln. Die Dichtung kostet 2.80 € und kommt im Brief.</p></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const ALPHA = true, ANZAHL = 48, PFAD = i => `medien/scroll-kanne/f${String(i).padStart(2, '0')}.webp`;
+  // je Bild fünf Teile [linker Rand, rechter Rand, Höhe] in Promille des Bildes, aus Blender
+  const ANKER = /*ANKER*/[[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[338,662,389],[381,619,497],[393,607,510],[381,619,533],[334,666,656]],[[339,661,387],[381,619,498],[393,607,511],[382,618,535],[334,666,657]],[[340,660,383],[383,617,502],[394,606,515],[383,617,538],[336,664,659]],[[344,656,374],[386,614,507],[397,603,523],[386,614,545],[340,660,662]],[[349,651,362],[390,610,511],[401,599,531],[390,610,554],[346,654,667]],[[355,645,349],[394,606,512],[405,595,538],[395,605,564],[353,647,673]],[[361,639,335],[399,601,509],[409,591,541],[400,600,572],[360,640,679]],[[367,633,323],[404,596,504],[414,586,542],[405,595,577],[367,633,684]],[[373,627,314],[408,592,497],[418,582,539],[410,590,579],[373,627,689]],[[378,622,308],[412,588,489],[421,579,534],[413,587,578],[379,621,693]],[[382,618,304],[415,585,480],[424,576,528],[416,584,574],[383,617,696]],[[385,615,304],[417,583,472],[426,574,520],[418,582,568],[387,613,698]],[[387,613,305],[418,582,465],[427,573,512],[420,580,561],[389,611,699]],[[388,612,308],[419,581,459],[427,573,505],[420,580,554],[390,610,699]],[[388,612,309],[419,581,455],[427,573,499],[420,580,547],[390,610,700]],[[388,612,309],[419,581,454],[427,573,496],[420,580,541],[390,610,700]],[[388,612,309],[419,581,454],[427,573,495],[420,580,537],[390,610,700]],[[388,612,309],[419,581,454],[427,573,495],[420,580,536],[390,610,700]],[[388,612,309],[419,581,454],[427,573,495],[420,580,536],[390,610,700]],[[388,612,309],[419,581,454],[427,573,495],[420,580,538],[390,610,700]],[[388,612,310],[419,581,457],[427,573,501],[420,580,546],[390,610,700]],[[388,612,319],[419,581,468],[428,572,515],[421,579,559],[390,610,700]],[[387,613,336],[418,582,486],[427,573,532],[419,581,575],[388,612,698]],[[383,617,355],[415,585,504],[424,576,547],[417,583,586],[384,616,696]],[[377,623,375],[411,589,519],[420,580,557],[412,588,590],[376,624,691]],[[368,632,392],[404,596,528],[413,587,557],[405,595,584],[366,634,684]],[[358,642,403],[396,604,527],[406,594,547],[397,603,569],[355,645,674]],[[348,652,403],[388,612,516],[399,601,529],[389,611,551],[344,656,665]],[[341,659,396],[383,617,503],[395,605,516],[384,616,539],[337,663,659]],[[338,662,390],[381,619,497],[393,607,510],[382,618,534],[334,666,656]],[[339,661,391],[382,618,498],[393,607,512],[382,618,535],[334,666,657]],[[341,659,399],[384,616,504],[395,605,517],[384,616,540],[337,663,659]],[[346,654,414],[387,613,514],[398,602,526],[388,612,548],[343,657,661]],[[351,649,432],[392,608,526],[402,598,538],[392,608,558],[350,650,664]],[[358,642,450],[396,604,538],[407,593,549],[397,603,567],[357,643,665]],[[363,637,467],[401,599,547],[411,589,557],[401,599,574],[363,637,664]],[[368,632,479],[404,596,554],[414,586,563],[405,595,579],[368,632,662]],[[371,629,486],[406,594,557],[416,584,566],[407,593,581],[372,628,660]],[[372,628,489],[407,593,559],[417,583,567],[408,592,582],[373,627,659]],[[372,628,490],[408,592,559],[417,583,568],[408,592,582],[373,627,659]]]/*ENDE*/;
+  // Scrollanteil -> Bildnummer; flache Stücke sind Haltezonen
+  const TAKT = [[0, 0], [.06, 1], [.34, 21.5], [.58, 27], [.84, 47], [1, 47]];
+  const $ = s => document.querySelector(s), wurzel = document.documentElement; if (!ALPHA) wurzel.classList.add('deckend');
+  if (!window.gsap || matchMedia('(prefers-reduced-motion:reduce)').matches) { wurzel.classList.add('ruhig'); $('.ding img').src = PFAD(24); return; }
+  gsap.registerPlugin(ScrollTrigger); wurzel.classList.add('faehrt');
+  const c = $('canvas'), x = c.getContext('2d'), bilder = new Array(ANZAHL), teile = [...document.querySelectorAll('.teil')], schmal = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches;
+  let gezeigt = -1, soll = 0, S = 0, p = 0;
+  const reihe = []; for (const s of [ANZAHL - 1, 8, 4, 2, 1]) for (let i = 0; i < ANZAHL; i += s) if (!reihe.includes(i)) reihe.push(i);
+  const naechstes = i => { for (let d = 0; d < ANZAHL; d++) { if (bilder[i - d]) return i - d; if (bilder[i + d]) return i + d; } return -1; };
+  function male() { const i = naechstes(Math.round(soll)); if (i < 0 || i === gezeigt) return; const b = bilder[i]; if (c.width !== b.width) { c.width = b.width; c.height = b.height; } x.clearRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0); gezeigt = i; wurzel.classList.add('bereit'); }
+  (async () => { const holen = async () => { while (reihe.length) { const i = reihe.shift(), b = new Image(); b.src = PFAD(i); try { await b.decode(); bilder[i] = b; if (Math.abs(i - soll) < 8 || gezeigt < 0) { gezeigt = gezeigt === Math.round(soll) ? gezeigt : -1; male(); } } catch {} } }; await Promise.all([1, 2, 3, 4].map(holen)); })();
+
+  const takt = q => { for (let k = 1; k < TAKT.length; k++) if (q <= TAKT[k][0]) { const [a, m] = TAKT[k - 1], [b, n] = TAKT[k]; return m + (n - m) * (q - a) / (b - a); } return ANZAHL - 1; };
+  const glatt = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, fenster = (q, a, b, c, d) => glatt((q - a) / (b - a)) * (1 - glatt((q - c) / (d - c)));
+  const messen = () => { S = $('.ding').offsetWidth; };
+  // Beschriftung: Lage aus ANKER, zwischen zwei Bildern gemittelt; jedes Teil etwas später
+  function beschrifte() { const i = Math.min(ANZAHL - 2, Math.floor(soll)), r = soll - i; if (!ANKER.length) return;
+    teile.forEach((e, k) => { const li = !schmal && e.classList.contains('li'), o = fenster(p, .27 + k * .022, .33 + k * .022, .575, .625), a = ANKER[i][k], b = ANKER[i + 1][k], w = li ? 0 : 1;
+      const X = (a[w] + (b[w] - a[w]) * r) / 1000 * S - S / 2 + innerWidth / 2 + dx, Y = (a[2] + (b[2] - a[2]) * r) / 1000 * S - S / 2 + mitte;
+      e.style.opacity = o; e.style.transform = li ? `translate(${X - 10}px,${Y}px) translate(-100%,-50%)` : `translate(${X + 10}px,${Y}px) translateY(-50%)`; e.firstElementChild.style.transform = `scaleX(${o})`; }); }
+  let dx = 0, mitte = 0; if (schmal) teile.forEach(e => e.classList.remove('li'));
+  // Fahrt der Hülle: rechts beginnen, offen in der Mitte, am Schluss links
+  const lage = schmal ? { a: 0, o: -.13, e: 0 } : { a: .17, o: 0, e: -.21 };
+  function zeichne() { soll = takt(p); male(); const W = innerWidth, H = innerHeight, auf = glatt((p - .05) / .27), zu = glatt((p - .60) / .26);
+    dx = (lage.a + (lage.o - lage.a) * auf + (lage.e - lage.o) * zu) * W; mitte = H * (schmal ? .55 : .5);
+    $('.ding').style.transform = `translate(${dx}px,${H * (schmal ? .125 : .075) * zu}px) scale(${1 - (schmal ? .24 : .1) * zu})`; const hebt = fenster(p, .1, .34, .58, .82);
+    const bo = $('.boden').style; bo.transform = `translateY(${hebt * 130}%) scale(${1 - hebt * .35})`; bo.opacity = 1 - hebt * .55; beschrifte(); }
+  messen(); zeichne(); addEventListener('resize', () => { messen(); zeichne(); });
+
+  const st = { trigger: '.strecke', start: 'top top', end: 'bottom bottom', scrub: .5 };
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: st, onUpdate() { p = this.progress(); zeichne(); } })
+    .to('.satz', { y: -60, opacity: 0, duration: .07 }, .03)
+    .to('h1', { yPercent: ALPHA ? -26 : -5, duration: ALPHA ? .34 : .07 }, 0).to('h1 span', { scale: 1.16, duration: .34 }, 0)
+    .to('h1', { yPercent: !ALPHA ? -430 : schmal ? -300 : -170, duration: ALPHA ? .28 : .2, ease: 'power2.in' }, ALPHA ? .5 : .07)
+    .to('.schluss', { opacity: 1, duration: .07 }, .82).from('.schluss>*', { y: 90, duration: .11, stagger: .025, ease: 'power3.out' }, .81).set({}, {}, 1);
+  gsap.from('h1 span', { yPercent: 34, duration: 1.4, ease: 'expo.out' }); gsap.from('.satz', { y: 24, opacity: 0, duration: .9, delay: .35, ease: 'power3.out' });
+  gsap.from('.ding>*', { y: -70, duration: 1.15, ease: 'bounce.out' });
+})();
+</script>
+</body></html>

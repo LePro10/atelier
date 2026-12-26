@@ -1,0 +1,13 @@
+# Daylight DC-1 – Papierdisplay-Tablet, das im Gras liegt
+**Warum es wirkt:** Das Gerät liegt draussen im Gras, Blätterschatten fallen darauf. Damit ist das einzige Verkaufsargument (bei Tageslicht lesbar, ruhig) gezeigt, bevor man ein Wort liest.
+**Erster Bildschirm:** Dunkles Foto als Karte mit 18 px Rand und rund 24 px Radius, dahinter ein heller Grund mit Schatten. Das Tablet liegt um etwa 12° gedreht rechts der Mitte, 549 × 673 px (38 % der Breite, 75 % der Höhe). Titel links oben, 60 px, endet genau an der Gerätekante. Vier kleine Karten in den Ecken: Logo, Navigation 358 px, Filmvorschau 288 × 180 px, Kaufknopf 319 × 65 px. Die Mitte bleibt frei.
+**Schrift:** ABC Arizona Flare 300, 60 px (4,2 vw), Zeilenhöhe 0,97–1,0, Laufweite −0,07 em. Text ABC ROM 400, 25,6 px und 20,8 px / 1,1, −0,05 em. Knöpfe in Versalien 500. Frei: Ysabeau 300 oder Marcellus mit −0,04 em, dazu Hanken Grotesk.
+**Farbe:** #1b1910 und #36321a rund 50 % (Gras), #baa995 Gerät 13 %, #fbf9f7 Rand und Folgeseiten, #ff9d00 nur für Kaufen, Abspielen und Rahmen der Karten (unter 5 %), Schrift #17190f statt Schwarz.
+**Bildsprache:** Aufsicht, tiefe warme Sonne, einzelne Blätter am Bildrand unscharf im Vordergrund, ein Blatt liegt auf der Geräteecke. Auf dem Bildschirm alte botanische Stiche. Alles mit Korn. In Blender: Ebene mit Graspartikeln, Quader mit runden Ecken, Sonne 15–20° hoch, Blattwerk ausserhalb des Bildes als Schattenwerfer, Bildschirmtextur ein gemeinfreier Pflanzenstich.
+**Abfolge:** Hero Tag, derselbe Hero Nacht (Bildschirm leuchtet #b2670c), mehrere fast leere Schirme mit je einem Satz, dann waagrechte Fahrt durch Fotokarten, Anwendungen und App-Symbole, Zitate, technische Daten, grosser Fuss. Wenig pro Schirm, dafür 18 800 px lang.
+**Bewegung:** Beim Laden wechselt der Pflanzenstich auf dem Gerät. Beim Blättern bleibt der Hero stehen und kippt von Tag auf Nacht. Danach erscheinen Sätze Buchstabe für Buchstabe von links, «distracting» wird rot mit Meldezähler. Der Fotoblock läuft seitlich.
+**Nimm davon:**
+- Tag/Nacht: zwei Bilder mit identischer Kamera, Hero 200 vh hoch, Inhalt `sticky`, zweites Bild über Scrollfortschritt einblenden.
+- Lichtgrund statt Verlauf: unscharfes Blattschattenbild in Graustufen mit Korn, links auf Weiss auslaufend, als fester Hintergrund für Textschirme.
+- Hero als Karte mit 18 px Rand; Bedienung in kleinen Karten in die Ecken, damit das Motiv mittig frei bleibt.
+**Lass weg:** Die Newsletter-Karte verdeckt auf jedem Schirm Text. Drei Kaufhinweise im selben Bild sind zwei zu viel. Mehrere fast leere Schirme hintereinander nur, wenn der Satz es trägt.

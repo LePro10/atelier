@@ -1,0 +1,1 @@
+Mach mir ein Dashboard für meine Server zuhause, die Infos liegen in app/. Man soll sofort sehen, ob alles gut ist. Als klickbares Mockup im Ordner ausgabe/ (index.html), direkt im Browser zu öffnen.

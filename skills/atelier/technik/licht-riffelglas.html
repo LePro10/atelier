@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<!--
+Riffelglas-Schiebetür (WebGL2, ohne Bibliothek)
+Wofür: Einstieg für Läden, Studios, Gastronomie, Bäder, überall wo «dahinter liegt etwas Schönes» stimmt. Foto UND Titel liegen hinter dem Glas.
+Wirkt, weil: Das Glas ist ein Gegenstand (Kante, Schatten, Griff, Gewicht), kein Filter. Die Tür steht halb offen, also sieht man scharf und
+  gebrochen nebeneinander. Das Licht auf den Rillen folgt dem Zeiger, unter dem Zeiger wird das Glas klar, die Tür gleitet mit Masse.
+Nicht nehmen, wenn: das Foto kleinteilig oder blass ist (Riffelglas braucht grosse Farbflächen) oder die Schrift dahinter sofort lesbar sein muss.
+Stellschrauben (Objekt WERT): rille 18–60 px · brechung 1.2–4 (unter 1.2 sieht es nach Streifen aus) · rau 0–3 (Mip-Stufe) · farbsaum 0–.08 ·
+  klar 80–260 px Radius · steif 40–120, daempf 11–18 (Feder der Tür) · Startstellung in stellung().
+Stolperfallen:
+  - Alles hinter dem Glas wird einmal auf ein 2D-Canvas gemalt und als Textur geladen. Bei Grössenwechsel neu malen, nie je Bild.
+  - Erst malen, wenn Schrift geladen ist (document.fonts.load), sonst Ersatzschrift hinter dem Glas.
+  - file:// sperrt Bilder für WebGL. Darum gibt es zu jedem Bild einen Zwilling «.webp.js» mit Data-URI; auf einem Server entfällt das.
+  - Rillenkanten flimmern ohne Unterabtastung (hier 5 Proben je Pixel) und ohne generateMipmap.
+  - Zeichnet nur, solange sich etwas bewegt (wach); sonst heizt ein Standbild den Akku.
+Ohne WebGL: dieselbe Szene als HTML mit CSS-Streifen über backdrop-filter. Test: ?ohnewebgl
+Handy / weniger Bewegung: schmalere Rillen, Tür folgt Scrollen und Wischen; bei reduced-motion springt sie ohne Feder.
+-->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halm, Schnittblumen aus dem Kühlraum</title>
+<style>
+@font-face{font-family:Besley;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/besley@5.2.5/files/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--wand:#a9c3e8;--tinte:#10235c;--hell:#f4f8ff;--gelb:#ffc917}
+*,::before,::after{box-sizing:border-box}*{margin:0}
+body{background:var(--wand);color:var(--tinte);font:500 17px/1.5 Besley,Georgia,serif}
+.gleis{height:230vh}
+.raum{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab}
+.raum:active{cursor:grabbing}
+.foto{position:absolute;object-fit:cover;object-position:50% 34%;left:38%;top:0;width:62%;height:100%}
+h1{position:absolute;left:3.2vw;bottom:5vh;font-weight:900;font-size:min(17.4vw,34vh);line-height:.8;letter-spacing:-.045em;color:var(--hell)}
+.glas-ersatz{position:absolute;inset:0 0 0 52%;backdrop-filter:blur(9px) saturate(1.1);background:repeating-linear-gradient(90deg,#ffffff5e 0 2px,#ffffff12 9px,#10235c1c 27px,#10235c3d 32px);box-shadow:-8px 0 30px #10235c55,inset 5px 0 0 #e6fff4cc;will-change:transform}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.an canvas{opacity:1}.an .glas-ersatz{display:none}
+.vorn{position:absolute;inset:0;pointer-events:none;padding:26px 3.2vw}
+.vorn p{max-width:19em;font-size:clamp(17px,1.35vw,21px);line-height:1.38;margin-top:3.4vh}
+.marke{font-weight:900;font-size:26px;letter-spacing:-.03em}
+.griff{position:absolute;left:0;top:50%;width:104px;height:104px;margin:-52px;border-radius:50%;pointer-events:auto;cursor:ew-resize;outline-offset:6px;will-change:transform;touch-action:none}
+.griff:focus-visible{outline:3px solid var(--tinte)}
+.heute{padding:13vh 3.2vw 12vh;display:grid;grid-template-columns:38fr 62fr;row-gap:5vh}
+h2{font-weight:900;font-size:clamp(34px,4.4vw,68px);line-height:.98;letter-spacing:-.035em;padding-right:.5em}
+.liste{list-style:none;padding:0}
+.liste li{display:grid;grid-template-columns:1fr 7em 5em;gap:1em;align-items:baseline;padding:.55em 0;border-top:2px solid;font-size:clamp(19px,2vw,30px);font-weight:700;letter-spacing:-.015em}
+.liste span{font-weight:500;font-size:17px;letter-spacing:0}.liste b{text-align:right;font-variant-numeric:tabular-nums}
+.fuss{grid-column:2;max-width:32em}
+.fuss a{color:inherit;font-weight:800;text-underline-offset:.2em}
+@media(max-width:700px){
+  .foto{left:0;width:100%;height:71%;object-position:50% 30%}
+  h1{font-size:31vw;bottom:11.5vh;left:4vw}
+  .vorn{padding:18px 4vw;display:flex;flex-direction:column;justify-content:space-between}
+  .vorn p{max-width:none;font-size:16px;margin:0 0 6px}.marke{color:var(--hell)}
+  .griff{top:40%}
+  .heute{display:block;padding:9vh 4vw}.liste{margin:5vh 0}.liste li{grid-template-columns:1fr 4.4em}.liste span{grid-column:1;grid-row:2;margin-top:-.5em}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="gleis">
+  <section class="raum" aria-label="Kühlraum hinter einer Schiebetür aus Riffelglas">
+    <img class="foto" src="medien/licht-blumen.webp" alt="Frau in Latzhose hält einen grossen Strauss gelber Ranunkeln">
+    <h1>Halm</h1>
+    <div class="glas-ersatz"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="vorn">
+      <div class="marke">Halm, Zürich</div>
+      <p>Unsere Blumen stehen bei vier Grad hinter Glas. Schieb die Tür auf und nimm dir, was du brauchst.</p>
+      <div class="griff" role="slider" tabindex="0" aria-label="Schiebetür" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    </div>
+  </section>
+</div>
+<section class="heute">
+  <h2>Heute früh geschnitten</h2>
+  <ul class="liste">
+    <li>Ranunkel, gelb <span>10 Stiele</span><b>14.50</b></li>
+    <li>Papageientulpe <span>7 Stiele</span><b>16.00</b></li>
+    <li>Islandmohn <span>5 Stiele</span><b>12.00</b></li>
+    <li>Anemone, weiss <span>10 Stiele</span><b>13.50</b></li>
+  </ul>
+  <p class="fuss">Dienstag bis Samstag, 7 bis 18 Uhr, Ankerstrasse 41. Ab 60 Franken bringen wir mit dem Velo. <a href="tel:+41440000000">044 000 00 00</a></p>
+</section>
+</main>
+<script>
+const WERT = { rille: 40, brechung: 2.3, rau: 1.5, farbsaum: .045, klar: 250, steif: 62, daempf: 12.5 };
+const $ = s => document.querySelector(s), raum = $('.raum'), leinwand = $('canvas'), foto = $('.foto'), titel = $('h1'), griff = $('.griff'), ersatz = $('.glas-ersatz');
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, klamm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const quelle = n => location.protocol !== 'file:' ? Promise.resolve('medien/' + n) : new Promise((ja, nein) => { const s = document.createElement('script'); s.src = `medien/${n}.js`; s.onload = () => ja(window.__bild[n]); s.onerror = nein; document.head.append(s); });
+
+const FS = `#version 300 es
+precision highp float; out vec4 aus;
+uniform sampler2D S; uniform vec2 R, M, G; uniform float D, X, P, K, V, T, B, F, Q, L;
+vec3 s(vec2 p, float l){ return textureLod(S, clamp(p / R, .001, .999), l).rgb; }
+float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, R.y * D - gl_FragCoord.y) / D; vec3 c;
+  float d = p.x - X;
+  if (d < 0.) { // vor der Tür: klare Sicht, die Scheibe wirft Schatten
+    c = s(p, 0.) * (1. - .34 * exp(d / 34.) - .22 * exp(d / 7.));
+  } else {
+    float w = sin(p.y * .021 + T * 1.3) * 9. + sin(p.y * .047 - T * 1.9) * 5.;           // lebendiger Rand der klaren Stelle
+    float klar = K * (1. - smoothstep(L * .28, L, length(p - M) + w)), st = B * (1. - klar * .97) * (1. + min(abs(V), 1.6) * .35);
+    vec3 su = vec3(0.); float gl = 0., rand = 0.;
+    float seite = clamp((M.x - p.x) / R.x * 1.5, -1., 1.);                               // Lichtrichtung aus der Zeigerlage
+    for (int i = 0; i < 5; i++) {
+      float f = d + (float(i) + h(p + float(i))) / 5. - .5, u = fract(f / P) * 2. - 1.;
+      float n = u / sqrt(1.32 - u * u);                                                  // Neigung eines Zylinderstabs
+      float o = n * P * st * .5, l = Q * (1. - klar) * (1. + abs(u));
+      su += vec3(s(p + vec2(o * (1. + F), 0.), l).r, s(p + vec2(o, 0.), l).g, s(p + vec2(o * (1. - F), 0.), l).b);
+      gl += exp(-pow((u - .42 - seite * .4) / .15, 2.)) + .45 * exp(-pow((u + .62 - seite * .22) / .07, 2.));
+      rand += smoothstep(.74, 1., abs(u));
+    }
+    c = su / 5.; gl /= 5.; rand /= 5.;
+    float hoch = .35 + .65 * smoothstep(R.y * 1.05, 0., p.y + (p.x - M.x) * .18);        // Fensterlicht von oben
+    c *= mix(vec3(.93, 1., .975), vec3(1.), klar);
+    c *= 1. - rand * .26 * (1. - klar * .72);
+    c += gl * hoch * .27 * (1. - klar * .7) * vec3(.95, 1., 1.);
+    // Griffmulde: glatt geschliffen, wirkt als Lupe
+    vec2 q = p - G; float r = length(q) / 46.;
+    if (r < 1.14) {
+      float in_ = smoothstep(1.02, .98, r); vec3 g = s(G + q * mix(1.9, .5, r * r), .6) * (1.04 + .16 * dot(normalize(q + .001), vec2(-.5, -.85)));
+      c = mix(c, g, in_);
+      float ring = exp(-pow((r - 1.03) / .045, 2.)), a = dot(q / max(length(q), .01), normalize(vec2(-.5 + seite, -.8)));
+      c = mix(c, a > 0. ? vec3(1.) : vec3(.06, .14, .3), ring * (.25 + .6 * abs(a)));
+    }
+    // polierte Kante
+    float k = 1. - smoothstep(6., 7., d);
+    vec3 kante = mix(vec3(.80, .98, .93), vec3(.24, .56, .52), smoothstep(0., 6.5, d)) * (.72 + .4 * smoothstep(R.y, 0., p.y));
+    c = mix(c, kante, k * .94); c *= 1. - .25 * exp(-pow((d - 8.5) / 1.6, 2.));
+  }
+  aus = vec4(c + (h(gl_FragCoord.xy + 3.) - .5) * .028, 1.);
+}`;
+
+let gl, U, B = 1, H = 1, dpr = 1, wach = true, sichtbar = true, zeit = 0, letzte = 0;
+let tuer = null, vTuer = 0, zug = 0, mx = 0, my = 0, zx = 0, zy = 0, klar = 0, zKlar = 0;
+const schmal = () => B < 700;
+// Ruhestellung der Türkante in px: Start halb offen, Scrollen öffnet sie fast ganz
+function stellung() { const r = raum.parentElement.getBoundingClientRect(), s = klamm(-r.top / Math.max(1, r.height - H)), a = schmal() ? .46 : .47, b = schmal() ? .86 : .925; const e = s * s * (3 - 2 * s); return B * klamm(a + (b - a) * e + zug, .06, .955); }
+
+function male() { // die Szene hinter dem Glas: Wand, Foto, Titel
+  const c = document.createElement('canvas'); c.width = Math.round(B * dpr); c.height = Math.round(H * dpr); const x = c.getContext('2d'); x.scale(dpr, dpr);
+  const cs = getComputedStyle(document.documentElement), o = raum.getBoundingClientRect(), f = foto.getBoundingClientRect(), k = getComputedStyle(foto), t = getComputedStyle(titel);
+  x.fillStyle = cs.getPropertyValue('--wand'); x.fillRect(0, 0, B, H);
+  const [ox, oy] = k.objectPosition.split(' ').map(v => parseFloat(v) / 100), m = Math.max(f.width / bild.width, f.height / bild.height), w = f.width / m, h = f.height / m;
+  x.drawImage(bild, (bild.width - w) * ox, (bild.height - h) * oy, w, h, f.left - o.left, f.top - o.top, f.width, f.height);
+  const g = parseFloat(t.fontSize), r = titel.getBoundingClientRect(); x.font = `900 ${g}px Besley`; if ('letterSpacing' in x) x.letterSpacing = t.letterSpacing; x.fillStyle = t.color; x.textBaseline = 'alphabetic';
+  const ma = x.measureText('H'), asc = ma.fontBoundingBoxAscent, desc = ma.fontBoundingBoxDescent; x.fillText(titel.textContent, r.left - o.left, r.top - o.top + (r.height - asc - desc) / 2 + asc);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+}
+function masse() { B = raum.clientWidth; H = raum.clientHeight; dpr = Math.min(devicePixelRatio || 1, 1.75); if (tuer === null) { tuer = stellung() - B * .16; mx = zx = B * .3; my = zy = H * .3; } if (gl) { leinwand.width = Math.round(B * dpr); leinwand.height = Math.round(H * dpr); gl.viewport(0, 0, leinwand.width, leinwand.height); male(); } wach = true; }
+let bild;
+async function start() { // Reihenfolge zählt: Schrift und Bild zuerst, dann malen
+  try {
+    if (new URLSearchParams(location.search).has('ohnewebgl')) throw 0;
+    gl = leinwand.getContext('webgl2', { antialias: false, powerPreference: 'low-power' }); if (!gl) throw 0;
+    bild = new Image(); bild.src = await quelle('licht-blumen.webp'); await Promise.all([bild.decode(), document.fonts.load('900 40px Besley').catch(() => {})]);
+    const p = gl.createProgram(); for (const [a, q] of [[gl.VERTEX_SHADER, `#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1), 0, 1); }`], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(a); gl.shaderSource(s, q); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+    gl.linkProgram(p); gl.useProgram(p); U = Object.fromEntries('R M G D X P K V T B F Q L'.split(' ').map(n => [n, gl.getUniformLocation(p, n)]));
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE);
+    masse(); takt(performance.now()); raum.classList.add('an');
+    leinwand.addEventListener('webglcontextlost', () => { raum.classList.remove('an'); gl = null; });
+  } catch (e) { gl = null; if (e) console.warn('Riffelglas ohne WebGL:', e); masse(); }
+}
+function takt(t) {
+  const dt = Math.min(.033, Math.max(.001, (t - letzte) / 1000 || .016)); letzte = t; if (!sichtbar || document.hidden) return; requestAnimationFrame(takt);
+  const ziel = stellung(); if (!wach && Math.abs(ziel - tuer) < .1) return; zeit += dt;
+  if (ruhig) { tuer = ziel; vTuer = 0; } else { vTuer += ((ziel - tuer) * WERT.steif - vTuer * WERT.daempf) * dt; tuer += vTuer * dt; }
+  const z = 1 - Math.exp(-dt * 6.5); mx += (zx - mx) * z; my += (zy - my) * z; klar += (zKlar - klar) * (1 - Math.exp(-dt * (zKlar ? 4.5 : 2)));
+  const gx = tuer + (schmal() ? 62 : 86), gy = H * (schmal() ? .4 : .5); griff.style.transform = `translate3d(${gx}px,0,0)`;
+  if (gl) { gl.uniform2f(U.R, B, H); gl.uniform2f(U.M, mx, my); gl.uniform2f(U.G, gx, gy); const w = { D: dpr, X: tuer, P: schmal() ? WERT.rille * .62 : WERT.rille, K: klar, V: vTuer / B, T: zeit, B: WERT.brechung, F: WERT.farbsaum, Q: WERT.rau + (dpr > 1.3 ? .6 : 0), L: schmal() ? WERT.klar * .7 : WERT.klar }; for (const n in w) gl.uniform1f(U[n], w[n]); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  else ersatz.style.transform = `translate3d(${tuer - B * .52}px,0,0)`;
+  wach = klar > .01 || Math.abs(vTuer) > .3 || Math.abs(zx - mx) + Math.abs(zy - my) > .3 || Math.abs(ziel - tuer) > .3;
+}
+let zieht = null;
+raum.addEventListener('pointermove', e => { const r = raum.getBoundingClientRect(); zx = e.clientX - r.left; zy = e.clientY - r.top; zKlar = 1; wach = true; if (zieht) zug = klamm(zieht.zug + (e.clientX - zieht.x) / B, -.9, .9); });
+raum.addEventListener('pointerdown', e => { const r = raum.getBoundingClientRect(); zx = e.clientX - r.left; zy = e.clientY - r.top; zieht = { x: e.clientX, zug }; zKlar = 1; wach = true; });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { zieht = null; if (e.pointerType !== 'mouse') zKlar = 0; });
+raum.addEventListener('pointerleave', () => { zKlar = 0; }); raum.addEventListener('dragstart', e => e.preventDefault());
+griff.addEventListener('keydown', e => { const d = { ArrowRight: .08, ArrowLeft: -.08 }[e.key]; if (d) { zug = klamm(zug + d, -.9, .9); griff.setAttribute('aria-valuenow', Math.round(stellung() / B * 100)); wach = true; e.preventDefault(); } });
+new IntersectionObserver(([e]) => { const war = sichtbar; sichtbar = e.isIntersecting; if (sichtbar && !war) { wach = true; letzte = performance.now(); requestAnimationFrame(takt); } }).observe(raum);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && sichtbar) requestAnimationFrame(takt); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (raum.clientWidth !== B || Math.abs(raum.clientHeight - H) > 90) masse(); }, 120); });
+start().then(() => { if (!gl) requestAnimationFrame(takt); });
+</script>
+</body>
+</html>

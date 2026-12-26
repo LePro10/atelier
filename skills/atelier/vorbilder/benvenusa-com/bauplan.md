@@ -1,0 +1,13 @@
+# Benvenusa – Weinimporteur als dreistreifiges Plakat
+**Warum es wirkt:** Die Seite besteht aus vollbreiten, hart gestossenen Streifen: Name, Farbe, Foto. Ein Violett, das niemand mit Wein verbindet, steht direkt neben einem ruhigen Schwarzweissfoto des Weinbergs.
+**Erster Bildschirm:** Drei Bänder ohne Abstand. Oben Weiss, 207 px (23 %): der Firmenname 1400 px breit, Versalhöhe 160 px, 20 px Rand. Darunter Violett, 350 px (39 %): ein Satz in 21 px, dann sechs Regionen als Navigation in 48 px, zwei zentrierte Spalten. Unten das Foto, 38 % sichtbar, es läuft unter dem Falz weiter. Kein Knopf, kein Menü.
+**Schrift:** Name als SVG, fette Grotesk. Alles andere Syllabus 400 in Versalien: 77 px / 1,0, 48 px / 1,2, 33 px / 1,0, 21–23 px / 1,2–1,3, 15 px / 1,0, Laufweite 0. Nur zwei Stile auf der ganzen Seite. Frei: Newsreader oder EB Garamond 400 in Versalien, Name in Hanken Grotesk 800.
+**Farbe:** #ae00ee 31 % im ersten Schirm, #ffffff, #000000 für jede Schrift (auch auf Violett), #c3c3c3 als Gegenstück zum Violett in der Leiste. Zweiton im Foto: #7a38be zu Grün um #2b8560.
+**Bildsprache:** Luftbild mit Dunst, Hügelketten, Kirchturm; dazu Winzer bei der Arbeit, mitten in der Geste. Alles schwarzweiss mit sichtbarem Korn. Der unterste Streifen (Hero 216 von 850 px, aktive Karte 63 von 312 px) ist als Zweiton Violett/Grün eingefärbt; ruhende Karten haben dort nur eine Haarlinie. Selbst machen: Fotosuche «vineyard aerial», `filter: grayscale(1) contrast(1.1)`, dasselbe Bild darüber mit `clip-path: inset(75% 0 0 0)` und SVG-`feComponentTransfer` von Violett nach Grün.
+**Abfolge:** Name, Regionen, Foto mit Farbstreifen, ein Satz in 77 px auf viel Weiss, dreispaltiges Produzentenregal mit 1-px-Linien und angeschnittenen Rändern, winzige Fusszeile mit Flaschenlogo. 2600 px, dann ist Schluss.
+**Bewegung:** Aus den Bildern nur belegbar: Nach dem Weiterblättern klebt oben eine zweigeteilte Leiste (Violett «Producers», Grau «Distributors», je 720 px breit, 63 px hoch). Die mittlere Karte im Regal ist hervorgehoben (Balken oben, Zweiton unten), die anderen nicht.
+**Nimm davon:**
+- Firmenname als SVG auf `calc(100vw - 40px)`, darunter ohne Abstand ein Farbband. Der Name ist der Hero, eine zusätzliche Überschrift entfällt.
+- Navigation als Inhalt: die sechs wichtigsten Ziele in 3,3 vw mitten in die Farbfläche setzen statt als 14-px-Zeile nach oben.
+- Farbstreifen auf Fotos: Haarlinie unten im Zweiton, beim Überfahren auf 20 % der Höhe wachsen lassen, dazu ein 12-px-Balken oben an der Karte. Bindet beliebige Fotos zu einer Reihe zusammen.
+**Lass weg:** Porträts sind teils flau und unscharf. Der grosse Satz «A history of the future» sagt wenig. Schwarze 21-px-Schrift auf dem Violett liest sich knapp, dort eher 24 px.

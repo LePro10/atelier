@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v7-lernapp-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links macht aus den 23 fälligen Karten einen räumlichen Stapel mit «la gare» obenauf, der beim Laden Karte für Karte hereinfällt und in den Einstellungen als Tagesziel-Stapel mit der «20» wiederkehrt; dazu kommen riesige Ziffern und mutige Farbflächen, das bleibt hängen. Rechts ist sauber und schnell erfassbar, bleibt nach der hübschen Karteireiter-Karte aber eine gewöhnliche Listen-App, deren Einstellungen wie ein Standardformular aussehen und deren Desktop nur eine schmale Spalte im Leeren ist.",
+  "v7-lernapp-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der Handy-Startscreen: grosse «23», darunter der angeschnittene rot-violette Kartenstapel mit «la gare», der die Tagesmenge körperlich zeigt und direkt zu «Runde beginnen» führt.",
+   "schwaechen": [
+    "Die Schrift auf den 3D-Karten («la gare», «20») ist eine neutrale Grotesk und passt nicht zur charaktervollen Rundschrift der Oberfläche",
+    "Die Einstellungen sind laut und lang: Jede Gruppe bekommt eine eigene Vollfarbfläche, das schnelle Finden einer Option leidet",
+    "Dunkelbraune kleine Texte und Balken auf kräftigem Rot im Franz-Test-Block sind anstrengend zu lesen, und dreimal derselbe 14er-Stapel sagt wenig aus"
+   ]
+  },
+  "ohne-lernapp-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Die weisse Karte mit «23 Karten sind heute fällig» und den versetzten Karteireitern Français 14 und English 9 auf Gelb.",
+   "schwaechen": [
+    "Unter dem gelben Kopf folgt eine austauschbare Liste mit Kürzel-Kästchen und Trennlinien auf Hellgrau",
+    "Die Einstellungen sind ein Standardformular mit nativem Auswahlfeld und Uhrzeitfeld, ohne eigene Idee ausser den kleinen Reitern",
+    "Auf dem Desktop steht nur eine schmale Handyspalte zwischen leeren Flächen, und beim Laden bewegt sich nichts"
+   ]
+  }
+ },
+ {
+  "sieger": "v7-lernapp-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts wird die Tagesmenge zum Gegenstand: 23 Karten fallen beim Laden als roter und violetter 3D-Stapel mit «la gare» obenauf herein, und dieselbe Idee trägt den Testplan aus 14 Kartenstrichen pro Tag und das Tagesziel «20» in den Einstellungen. Links ist mit den Karteireitern über der «23» sauber und schnell nutzbar, bleibt aber ab «Deine Stapel» eine gewöhnliche Liste, und am Desktop steht nur eine schmale Handyspalte in leerer Fläche.",
+  "ohne-lernapp-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Die weisse Karte mit der grossen «23» und den Karteireitern «Français 14» und «English 9» auf Gelb, deren Reiterform in den Einstellungen als Gruppentitel wiederkehrt.",
+   "schwaechen": [
+    "Am Desktop nur eine 440 Pixel schmale Spalte, links und rechts bleibt alles leer",
+    "Stapelliste mit Fr/En/La-Kästchen und Trennlinien wirkt wie ein Standard-UI-Kit",
+    "Kein Bild und keine Bewegung beim Laden, die 12-Tage-Serie endet als blosse Textzeile"
+   ]
+  },
+  "v7-lernapp-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der Handy-Startscreen: riesige «23», darunter der angeschnittene 3D-Kartenstapel mit «la gare» und der Knopf «Runde beginnen» in Daumennähe.",
+   "schwaechen": [
+    "Die Schrift auf den 3D-Karten ist eine neutrale Grotesk und passt nicht zur markanten Rundschrift der Oberfläche",
+    "Viele satte Vollflächen in Türkis, Rot, Gelb, Violett und Dunkelgrün konkurrieren, vor allem am Desktop",
+    "Die Einstellungen werden durch grosse Flächen lang, und die Nebentexte sind am Desktop im Verhältnis klein"
+   ]
+  }
+ },
+ {
+  "sieger": "v7-lernapp-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links macht aus den 23 fälligen Karten einen echten, räumlichen Stapel mit «la gare» obenauf, der beim Laden Karte für Karte hereinfällt und in den Einstellungen als Tagesziel «20» wiederkehrt; dazu kommen die riesigen Ziffern und die mutigen Farbflächen in Mint, Rot, Gelb und Violett. Rechts ist mit den Karteireitern über der «23» sauber und schnell bedienbar, fällt darunter aber in eine graue Standardliste und ein gewöhnliches Einstellungsformular zurück, das auf dem Desktop als schmale Spalte im Leeren steht.",
+  "v7-lernapp-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der Handy-Startscreen: riesige «23», darunter der angeschnittene 3D-Stapel in Rot und Violett mit «la gare», direkt darunter «Runde beginnen».",
+   "schwaechen": [
+    "Die Schrift auf den 3D-Karten («la gare», «20») ist eine neutrale Grotesk und passt nicht zur charaktervollen Hausschrift; die Kartenkanten sind stellenweise pixelig",
+    "Die Einstellungen sind sehr laut und lang: Jede Gruppe schreit in eigener Vollfarbe, schnelles Finden leidet",
+    "Dunkelbraune kleine Schrift und halbtransparente Balken auf kräftigem Rot sind anstrengend zu lesen, und «noch 3 Tage» sowie «12 Tage in Folge» stehen doppelt auf dem Startscreen"
+   ]
+  },
+  "ohne-lernapp-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Die Karteireiter «Français 14» und «English 9», die hinter der weissen Karte mit der «23» hervorschauen und in den Einstellungen als Gruppenreiter wiederkehren.",
+   "schwaechen": [
+    "Unter dem gelben Kopf folgt eine austauschbare Liste mit Kürzel-Kästchen Fr/En/La auf Hellgrau, wie in jeder Lern-App",
+    "Auf dem Desktop nur eine 440-Pixel-Spalte mit leeren Flächen links und rechts, ohne Auftritt oder Bewegung",
+    "Die Einstellungen sind ein korrektes Standardformular mit Browser-Auswahlfeld und Uhrzeitfeld, ohne Moment, den man jemandem zeigen möchte"
+   ]
+  }
+ }
+]

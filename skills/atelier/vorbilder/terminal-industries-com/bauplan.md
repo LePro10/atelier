@@ -1,0 +1,13 @@
+# Terminal – Software für Lastwagenhöfe, stiller Filmauftakt
+**Warum es wirkt:** Der erste Bildschirm hat keinen Titel. Ein Lastwagen steht exakt von der Seite vor dem Morgenhimmel, die untere Hälfte ist schwarz. Eine Softwarefirma zeigt zuerst die Welt ihrer Kunden, dann blendet sie die Technik darüber.
+**Erster Bildschirm:** Horizont hart bei 57 % der Höhe. Darauf das Gespann von x=70 bis x=1406, also 93 % der Breite, als fast schwarze Form; nur das Führerhaus fängt Licht. Unter dem Horizont 43 % Schwarz, einzig ein Scheinwerferkegel rechts. Leiste 938×78 px mittig bei y=46, ein grüner Knopf. Am Handy: Führerhaus füllt die Breite, Anhänger links abgeschnitten, unten 4-px-Strich mit «SCROLL TO EXPLORE».
+**Schrift:** Suisse Intl 400, 70 px (4,9vw), Zeile 0.95–1.0, -0.05em; Zwischentitel 46 px/1.2/-0.01em; Text 23 px. Knöpfe und Nummern in Mono-Versalien ca. 11–13 px, weit gesperrt. Frei: Inter Tight 400 (-0.045em) + IBM Plex Mono 500.
+**Farbe:** Himmel von #D2CCD2 über #DFBE97 zu #E8B76F (ca. 45 %), Schwarz #070403 50 %. Danach Weiss, Text Dunkelpetrol #052424 statt Schwarz, Signalgrün #ABFF02 nur für eine Aktion und den Schreibkopf.
+**Bildsprache:** 3D-Szene, exakte Seitenansicht, Licht von hinten; im zweiten Bild derselbe Hof von schräg oben, Wagen halb fest, halb als Drahtgitter und Punktwolke. Selbst machen: Blender, Kamera orthografisch, Himmel als Verlauf, eine Lichtquelle hinter dem Objekt; zweiter Durchgang mit Wireframe-Modifier, beide Bilder per Maske mischen.
+**Abfolge:** Silhouette ohne Text → Hof in Röntgenansicht mit Satz → schwarzes Raster → weisser Teil: Kundenlogos im offenen Gitter → drei Einstiege → Rechner mit Sofortergebnis → Vorteile mit Filmen.
+**Bewegung:** Laden: Zeichen baut sich auf, Name schiebt sich von unten nach. Sätze erscheinen Buchstabe für Buchstabe, der jeweils neue ist grün und wird weiss (d1). Im Logogitter leuchtet jeweils eine Zelle grün auf.
+**Nimm davon:**
+1. Titelloser Auftakt: ein Gegenstand in strenger Seitenansicht über 90 % der Breite, Horizont bei 55–60 %, darunter reines Schwarz als Ruhefläche; der Satz kommt erst mit dem ersten Scrollen.
+2. Realität → Datenansicht: zwei deckungsgleiche Renderings (fest und Drahtgitter) mit weicher Maske überblenden. Erklärt «KI sieht den Hof» ohne Diagramm.
+3. Logowand als Gitter 111×111 px, Linien laufen aussen auf 0 aus, kleine Pluszeichen an einzelnen Kreuzungen, eine Zelle mit grünem Verlauf.
+**Lass weg:** Alles ab der Mitte fällt ab: drei graue Karten mit Drohnenfotos, drei Knöpfe in der Leiste, graue Leiste verdeckt Überschriften. Ohne Titel im ersten Bildschirm muss der Name in der Leiste stehen.

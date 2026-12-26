@@ -1,0 +1,1 @@
+mach schnell den startscreen für meine wetter app, name Föhn, fürs handy. man soll sofort sehen ob man eine jacke braucht. ausgabe/index.html

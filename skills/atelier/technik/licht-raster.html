@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<!--
+Bewegtes Bild als Zweifarbendruck (WebGL2, ohne Bibliothek)
+Wofür: Festivals, Bühnen, Druckereien, Plattenlabels, Magazine; macht aus schwachem oder altem Bildmaterial ein starkes Plakat.
+Wirkt, weil: echte Farbauszüge (zwei Druckfarben mit eigenem Winkel, Überdruck, Passerversatz) statt eines Filters. Der Titel ist aus der
+  hinteren Farbe ausgespart, die Figur druckt davor: Tiefe mit flachen Mitteln. Unter dem Zeiger teilen sich die Rasterzellen (8, 4, 2 px),
+  bis das Filmbild durchkommt. Die Filmschritte (10/s) werden überblendet, darum wachsen die Punkte weich mit 60 Bildern/s.
+Nicht nehmen, wenn: Produktfarbe oder Gesicht stimmen müssen, oder wenn das Motiv sich nicht vom Grund löst (Auszug braucht Kontrast).
+Stellschrauben: FARBEN (Papier, Figurfarbe, Grundfarbe; die Grundfarbe trägt die Fläche, also satt wählen) · --zelle 8–22 px · winkel A/B
+  mind. 30° auseinander, sonst Moiré · passer 0–4 px · schaerfe 160–340 px · Auszug in den Zeilen «figur» und «grund» im Shader.
+Stolperfallen:
+  - Dichte in der ZELLMITTE lesen, Schwelle je Bildpunkt; umgekehrt verschwimmt das Raster.
+  - Feiner werden nur durch Halbieren (Zellmitten liegen dann ineinander); stufenloses Skalieren lässt das Raster wirbeln.
+  - Bildfolge als ein Atlas (7×6 Bilder, 155 KB) läuft überall, auch im Stromsparmodus, wo <video> stehen bleibt. Seitenlänge unter 4096 px.
+  - Schleife: die letzten Bilder in die ersten überblenden, sonst springt es.
+  - file:// sperrt Bilder für WebGL, darum der Zwilling «.webp.js»; auf einem Server entfällt er.
+Ohne WebGL: Standbild mit CSS-Punktraster (mix-blend-mode). Test: ?ohnewebgl
+Handy / weniger Bewegung: Finger schärft, ohne Finger wandert die Lupe selbst; bei reduced-motion steht der Film, Farben bleiben wählbar.
+Film: Danse serpentine, Brüder Lumière 1897, gemeinfrei (nachkoloriert), Wikimedia Commons.
+-->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wirbel, Tanztage Basel</title>
+<style>
+@font-face{font-family:Anybody;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@5.2.5/files/anybody-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{--papier:#f6f8f4;--figur:#ff4a86;--grund:#1f3cff;--zelle:13px}
+*,::before,::after{box-sizing:border-box}*{margin:0}
+body{background:var(--papier);color:var(--grund);font:600 17px/1.4 Anybody,"Arial Black",sans-serif;font-stretch:100%;transition:background .5s,color .5s}
+.plakat{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--grund);touch-action:pan-y;cursor:crosshair;isolation:isolate}
+.film{position:absolute;right:0;bottom:0;width:74%;height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 14%);mask:linear-gradient(90deg,#0000,#000 14%)}
+.film i{position:absolute;inset:0;background:url(medien/licht-tanz.webp) calc(100%/6*4) calc(100%/5*1)/700% 600%;filter:grayscale(1) contrast(1.9) brightness(1.15);mix-blend-mode:screen}
+.film::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0000 34%,var(--grund) 60%) 0 0/9px 9px;opacity:.55}
+h1{position:absolute;left:2.6vw;right:2.6vw;top:50%;translate:0 -50%;font-weight:900;font-stretch:108%;font-size:22.6vw;line-height:.72;letter-spacing:-.045em;color:var(--papier);white-space:nowrap}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.an canvas{opacity:1}
+.zeile{position:absolute;left:2.6vw;right:2.6vw;display:flex;justify-content:space-between;align-items:flex-start;color:var(--papier);pointer-events:none;gap:24px}
+.oben{top:24px}.unten{bottom:24px;align-items:flex-end;color:var(--grund)}
+.gross{font-weight:850;font-stretch:125%;font-size:clamp(24px,3vw,46px);line-height:.98;letter-spacing:-.03em}
+.pult{pointer-events:auto;display:flex;gap:10px;align-items:center;cursor:default}
+.pult button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;border-radius:0}
+.pult button:focus-visible,.karte:focus-visible{outline:3px solid var(--papier);outline-offset:3px}
+.topf{position:relative;width:58px;transition:scale .35s cubic-bezier(.2,1.6,.4,1)}
+.topf::before,.topf::after{content:"";position:absolute;top:5px;width:34px;height:34px;border-radius:50%;mix-blend-mode:multiply}
+.topf{background:var(--p)!important;border-radius:22px!important}
+.topf::before{left:6px;background:var(--a)}.topf::after{right:6px;background:var(--b)}
+.topf[aria-pressed=true]{scale:1.18;margin:0 6px;box-shadow:0 0 0 3px var(--grund)}
+.art{padding:0 4px;font-stretch:112%;text-decoration:underline #0000 3px;text-underline-offset:6px}
+.art[aria-pressed=true]{text-decoration-color:currentColor}
+.plan{background:color-mix(in srgb,var(--papier) 97%,#000);padding:11vh 2.6vw 12vh;display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px}
+.plan h2{grid-column:1/-1;font-weight:900;font-stretch:150%;font-size:clamp(34px,6.6vw,104px);line-height:.88;letter-spacing:-.045em;margin-bottom:7vh}
+.tag{grid-column:span 4;padding-right:1.5em}
+.tag b{display:block;color:var(--figur);font-weight:900;font-stretch:150%;font-size:clamp(64px,9.6vw,150px);line-height:.8;letter-spacing:-.06em;mix-blend-mode:multiply;transform:translateX(-.04em)}
+.tag:nth-of-type(2){margin-top:9vh}.tag:nth-of-type(3){margin-top:18vh}
+.tag p{margin-top:-.55em;font-weight:800;font-stretch:115%;font-size:clamp(18px,1.7vw,25px);line-height:1.15;max-width:13em;position:relative}
+@media(max-width:700px){
+  .zeile{left:16px;right:16px}.oben .rechts{display:none}
+  .unten{flex-direction:column;align-items:flex-start;gap:14px;bottom:16px}.pult{flex-wrap:wrap;gap:6px 10px}
+  h1{font-size:23.5vw;left:12px;top:30%}.film{width:100%;height:70%}
+  .plan{padding:9vh 16px}.tag,.tag:nth-of-type(n){grid-column:1/-1;margin:0 0 6vh}.tag:nth-of-type(2){padding-left:18vw}.tag:nth-of-type(3){padding-left:36vw}
+  .tag b{font-size:27vw}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="plakat" aria-label="Plakat: Serpentinentanz im Zweifarbendruck">
+  <div class="film"><i></i></div>
+  <h1>Wirbel</h1>
+  <canvas aria-hidden="true"></canvas>
+  <div class="zeile oben"><p class="gross">Tanztage Basel<br>4. bis 6. Juni</p><p class="gross rechts" style="text-align:right">Kaserne<br>und Rheinufer</p></div>
+  <div class="zeile unten">
+    <div class="pult" role="group" aria-label="Druckfarben" id="farben"></div>
+    <div class="pult" role="group" aria-label="Rasterart" id="arten"><button class="art" aria-pressed="true">Punkt</button><button class="art" aria-pressed="false">Linie</button><button class="art" aria-pressed="false">Korn</button><button class="art" aria-pressed="false">Zeichen</button></div>
+  </div>
+</section>
+<section class="plan">
+  <h2>Drei Nächte Stoff</h2>
+  <div class="tag"><b>Do</b><p>Loïe, neu genäht. Vierzig Meter Seide, eine Tänzerin</p></div>
+  <div class="tag"><b>Fr</b><p>Schleudergang für zwölf Laien und eine Blaskapelle</p></div>
+  <div class="tag"><b>Sa</b><p>Alle ans Wasser. Tanz auf der Fähre, bis sie anlegt</p></div>
+</section>
+</main>
+<script>
+const FARBEN = [ // Name, Papier, Figur, Grund
+  ['Blau und Pink', '#f6f8f4', '#ff4a86', '#1f3cff'], ['Rot und Gelb', '#fff4f0', '#ffc400', '#f0261f'], ['Grün und Rosa', '#ffd3e4', '#ff5a36', '#00694a'], ['Schwarz und Zinnober', '#ffe500', '#ff3f2e', '#17171c']];
+const WERT = { winkelA: 15, winkelB: 52, passer: 2.2, schaerfe: 250, bilder: 42, spalten: 7, zeilen: 6, tempo: 10, naht: 7 };
+const $ = s => document.querySelector(s), plakat = $('.plakat'), leinwand = $('canvas'), titel = $('h1'), wurzel = document.documentElement;
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const quelle = n => location.protocol !== 'file:' ? Promise.resolve('medien/' + n) : new Promise((ja, nein) => { const s = document.createElement('script'); s.src = `medien/${n}.js`; s.onload = () => ja(window.__bild[n]); s.onerror = nein; document.head.append(s); });
+
+const FS = `#version 300 es
+precision highp float; out vec4 aus;
+uniform sampler2D F, W, Z; uniform vec2 R, M; uniform vec4 K; uniform vec3 P, A, B; uniform float D, T, S, I, N, Q; uniform vec2 V; uniform int O;
+float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
+vec3 bild(float k, vec2 u){ k = mod(k, 42.); vec2 z = vec2(mod(k, 7.), floor(k / 7.)); return texture(F, (z + clamp(u, .006, .994)) / vec2(7., 6.)).rgb; }
+vec3 zwischen(float t, vec2 u){ return mix(bild(floor(t), u), bild(floor(t) + 1., u), smoothstep(0., 1., fract(t))); }
+vec3 film(vec2 p){ // p in CSS-px; K = Lage des Films (x, y, Breite, Höhe)
+  vec2 u = (p - K.xy) / K.zw; float L = 35., t = mod(T, L);
+  vec3 c = zwischen(t + 6., u); if (t > L - 6.) c = mix(c, zwischen(t + 6. - L, u), (t - L + 6.) / 6.); return c; }
+vec2 auszug(vec3 c){ // x = Figurfarbe, y = Grundfarbe
+  float l = dot(c, vec3(.3, .59, .11)), s = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b)), m = smoothstep(.13, .3, s);
+  float figur = m * clamp(1.3 - l * 1.45, .06, .96) + m * .1, grund = 1. - smoothstep(.17, .5, l + m * .16);
+  return clamp(vec2(figur, grund), 0., 1.); }
+mat2 dreh(float g){ g = radians(g); return mat2(cos(g), sin(g), -sin(g), cos(g)); }
+float naehe(vec2 p){ float d = length(p - M) / S; return I * (1. - smoothstep(.12, 1., d + (n2(p * .012 + T * .15) - .5) * .35)); }
+float bayer(vec2 p){ ivec2 i = ivec2(p) & 7; int x = i.x ^ i.y, y = i.y, r = 0; for (int b = 0; b < 3; b++) { r = (r << 2) | (((x >> b) & 1) << 1) | ((y >> b) & 1); } int v = 0; for (int b = 0; b < 3; b++) v |= ((r >> (2 * b)) & 3) << (2 * (2 - b)); return (float(r) + .5) / 64.; }
+// eine Druckfarbe: Zelle suchen (durch Halbieren feiner), Dichte in der Mitte lesen, Schwelle je Bildpunkt
+float druck(vec2 p, float g, int kanal, out float fein){
+  mat2 r = dreh(O == 0 ? g : O == 1 ? g + 20. : 0.); vec2 q = r * p; float s = N; if (O == 2) s = max(2., floor(N / 3.5)); if (O == 3) s = N * 1.05; vec2 z; fein = 0.;
+  for (int i = 0; i < 4; i++) { z = floor(q / s) + .5; float k = naehe(z * s * r); if (k > .14 + float(i) * .16) { fein = float(i) + 1.; if (i < 3 && O != 2) s *= .5; } else break; }
+  vec2 mitte = z * s * r; vec2 a = auszug(film(mitte)); float d = kanal == 0 ? a.x : a.y; vec2 f = q / s - z; float w = .75 / (s * D);
+  if (O == 0) { float t = .5 - .25 * (cos(f.x * 6.2832) + cos(f.y * 6.2832)); return smoothstep(-w * 2.2, w * 2.2, d * 1.06 - .03 - t); }
+  if (O == 1) { vec2 l = (vec2(q.x, z.y * s)) * r; vec2 b = auszug(film(l)); d = kanal == 0 ? b.x : b.y; return smoothstep(-w * 1.6, w * 1.6, d * .53 - abs(f.y)); }
+  if (O == 2) { return step(bayer(floor(q / s) + float(kanal) * 3.), d * 1.03 - .015); }
+  float i = floor(clamp(d * 1.1, 0., .999) * 11.); return texture(Z, vec2((i + (f.x + .5) * .98 + .01) / 11., f.y + .5)).r;
+}
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, R.y * D - gl_FragCoord.y) / D; float fa, fb;
+  float a = druck(p - V, 15., 0, fa), b = druck(p, 52., 1, fb);
+  vec3 roh = film(p); vec2 g = auszug(roh); float s = max(roh.r, max(roh.g, roh.b)) - min(roh.r, min(roh.g, roh.b));
+  float schrift = texture(W, p / R).r * (1. - smoothstep(.1, .24, s));      // Titel liegt hinter der Figur
+  b *= 1. - schrift; a *= 1. - schrift;
+  float farbe = .9 + .1 * n2(p * 1.7) - .22 * step(.985, h(floor(p * 1.2)));  // unruhiger Farbauftrag
+  vec3 c = P * (1. - .035 * n2(p * .9) - .03 * h(p));
+  c *= mix(vec3(1.), A, a * farbe); c *= mix(vec3(1.), B, b * (.93 + .07 * farbe));
+  float scharf = min(fa, fb) >= 4. || naehe(p) > .74 ? 1. : 0.;               // letzte Stufe: das Filmbild selbst
+  vec3 f = pow(roh, vec3(.86)) * 1.16; f = mix(vec3(dot(f, vec3(.33))), f, 1.25); f += (h(gl_FragCoord.xy + T) - .5) * .07; f = mix(f, P, schrift);
+  aus = vec4(mix(c, f, scharf), 1.);
+}`;
+
+let gl, U, B = 1, H = 1, dpr = 1, sichtbar = true, laeuft = false, letzte = 0, film = 3, art = 0, farbe = FARBEN[0].slice(1).map(rgb), farbZiel = farbe, zelle = 13;
+let mx = 0, my = 0, zx = 0, zy = 0, nah = 1, zNah = 0, radius = 1, zeigt = 0, auftakt = 0, texW;
+const schmal = () => B < 700;
+function lage() { const v = 480 / 400; if (schmal()) { const b = B * 1.3; return [-B * .16, H * .285, b, b / v]; } const h = Math.max(H * .99, B * .6 / v); return [Math.min(B * .37, B * 1.06 - h * v), H - h * .985, h * v, h]; }
+function textur(einheit, quelle, wrap) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + einheit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, quelle); for (const [k, w] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, w); return t; }
+function schriftbild() { const c = document.createElement('canvas'); c.width = B * dpr; c.height = H * dpr; const x = c.getContext('2d', { willReadFrequently: false }); x.fillRect(0, 0, c.width, c.height); x.scale(dpr, dpr); x.fillStyle = '#fff';
+  const o = plakat.getBoundingClientRect(), r = titel.getBoundingClientRect(), g = parseFloat(getComputedStyle(titel).fontSize); x.font = `900 ${g}px Anybody`; if ('fontStretch' in x) x.fontStretch = 'ultra-expanded'; if ('letterSpacing' in x) x.letterSpacing = getComputedStyle(titel).letterSpacing;
+  x.fontStretch = 'ultra-expanded'; const m = x.measureText('Wirbel'), breit = r.width, f = Math.min(3, breit / (m.width || 1)); // füllt die Zeile, auch wenn der Browser die Breitenachse im Canvas nicht kennt
+  x.translate(r.left - o.left, r.top - o.top + r.height / 2 + (m.actualBoundingBoxAscent) / 2); x.scale(f, 1); x.fillText('Wirbel', 0, 0); if (texW) gl.deleteTexture(texW); texW = textur(1, c); }
+function zeichensatz() { const n = 11, c = document.createElement('canvas'); c.width = 64 * n; c.height = 64; const x = c.getContext('2d'); x.fillRect(0, 0, c.width, 64); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; [' ', '.', ':', '~', 's', 'x', 'w', 'S', 'W', '@', '█'].forEach((z, i) => { if (i === 10) x.fillRect(i * 64, 0, 64, 64); else { x.font = '900 60px Menlo,Consolas,monospace'; x.fillText(z, i * 64 + 32, 34); } }); textur(2, c); }
+function masse() { B = plakat.clientWidth; H = plakat.clientHeight; dpr = Math.min(devicePixelRatio || 1, 1.75); zelle = parseFloat(getComputedStyle(wurzel).getPropertyValue('--zelle')) * (schmal() ? .72 : 1); if (!gl) return; leinwand.width = Math.round(B * dpr); leinwand.height = Math.round(H * dpr); gl.viewport(0, 0, leinwand.width, leinwand.height); schriftbild(); }
+async function start() {
+  try {
+    if (new URLSearchParams(location.search).has('ohnewebgl')) throw 0;
+    gl = leinwand.getContext('webgl2', { antialias: false }); if (!gl) throw 0;
+    const b = new Image(); b.src = await quelle('licht-tanz.webp'); await Promise.all([b.decode(), document.fonts.load('900 40px Anybody').catch(() => {})]);
+    const p = gl.createProgram(); for (const [a, q] of [[gl.VERTEX_SHADER, `#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1), 0, 1); }`], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(a); gl.shaderSource(s, q); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+    gl.linkProgram(p); gl.useProgram(p); U = Object.fromEntries('F W Z R M K P A B D T S I N Q V O'.split(' ').map(n => [n, gl.getUniformLocation(p, n)]));
+    textur(0, b); zeichensatz(); gl.uniform1i(U.F, 0); gl.uniform1i(U.W, 1); gl.uniform1i(U.Z, 2); masse();
+    const k = lage(); mx = zx = k[0] + k[2] * .5; my = zy = k[1] + k[3] * .5; los(); plakat.classList.add('an'); leinwand.addEventListener('webglcontextlost', () => plakat.classList.remove('an'));
+  } catch (e) { gl = null; if (e) console.warn('Raster ohne WebGL:', e); }
+}
+function los() { if (laeuft || !U) return; /* U fehlt, solange Bild und Schrift laden */ laeuft = true; letzte = performance.now(); requestAnimationFrame(takt); }
+function takt(t) {
+  if (!sichtbar || document.hidden) { laeuft = false; return; } requestAnimationFrame(takt);
+  const dt = Math.min(.05, Math.max(0, (t - letzte) / 1000)); letzte = t; if (!ruhig) film += dt * WERT.tempo; auftakt += dt;
+  const K = lage(), selbst = auftakt - zeigt > (schmal() ? 1.6 : 3.2) && !ruhig && (schmal() || zeigt === 0); // niemand zeigt: Lupe wandert selbst
+  if (selbst) { zx = K[0] + K[2] * (.5 + .2 * Math.sin(auftakt * .62)); zy = K[1] + K[3] * (.46 + .2 * Math.sin(auftakt * .93 + 1)); zNah = .5 + .5 * Math.sin(auftakt * .8 - 2.2) > .35 ? .95 : 0; }
+  const z = 1 - Math.exp(-dt * 7); mx += (zx - mx) * z; my += (zy - my) * z;
+  // Auftakt: das Filmbild steht scharf da und zerfällt von aussen nach innen in Raster
+  const e = Math.min(1, auftakt / 1.7), a = 1 - (1 - Math.pow(1 - e, 3)), gross = Math.max(B, H) * 1.5; nah += ((e < 1 ? 1 : zNah) - nah) * (1 - Math.exp(-dt * (e < 1 ? 30 : zNah > nah ? 6 : 2.4)));
+  const S = (schmal() ? WERT.schaerfe * .62 : WERT.schaerfe) + gross * a * a;
+  farbe = farbe.map((c, i) => c.map((v, j) => v + (farbZiel[i][j] - v) * (1 - Math.exp(-dt * (5 + i * 2.5)))));
+  gl.uniform2f(U.R, B, H); gl.uniform2f(U.M, mx, my); gl.uniform4f(U.K, ...K); ['P', 'A', 'B'].forEach((n, i) => gl.uniform3f(U[n], ...farbe[i])); gl.uniform2f(U.V, WERT.passer, -WERT.passer * .6);
+  const w = { D: dpr, T: film, S, I: nah, N: zelle }; for (const n in w) gl.uniform1f(U[n], w[n]); gl.uniform1i(U.O, art); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+const zeige = e => { const r = plakat.getBoundingClientRect(); zx = e.clientX - r.left; zy = e.clientY - r.top; zNah = e.target.closest('.pult') ? 0 : 1; zeigt = auftakt || .01; };
+plakat.addEventListener('pointermove', zeige); plakat.addEventListener('pointerdown', zeige); plakat.addEventListener('pointerleave', () => { zNah = 0; });
+FARBEN.forEach(([n, p, a, b], i) => { const k = document.createElement('button'); k.className = 'topf'; k.setAttribute('aria-label', n); k.setAttribute('aria-pressed', i === 0); k.style.cssText = `--p:${p};--a:${a};--b:${b}`; k.onclick = () => { farbZiel = [p, a, b].map(rgb); wurzel.style.setProperty('--papier', p); wurzel.style.setProperty('--figur', a); wurzel.style.setProperty('--grund', b); document.querySelectorAll('.topf').forEach(x => x.setAttribute('aria-pressed', x === k)); }; $('#farben').append(k); });
+document.querySelectorAll('.art').forEach((k, i, alle) => k.onclick = () => { art = i; alle.forEach(x => x.setAttribute('aria-pressed', x === k)); });
+new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) los(); }).observe(plakat);
+document.addEventListener('visibilitychange', los); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(masse, 120); });
+start();
+</script>
+</body>
+</html>

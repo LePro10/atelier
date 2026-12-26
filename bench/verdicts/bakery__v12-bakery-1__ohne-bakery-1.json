@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v12-bakery-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links macht aus dem Namen eine Inszenierung: Das rote Wellblechtor mit «EARLY DOORS» fährt beim Laden auf und gibt den Blick auf bemehlte Sauerteiglaibe frei, danach folgen ein großes Laibfoto mit Bestellformular und Toast mit Butter, die Hunger machen. Rechts ist mit der bunten Bristoler Häuserzeile und der offenen Ladentür sympathisch und sehr direkt bestellbar, bleibt aber eine flache Vektorillustration unter einem Standardaufbau aus Text und Formularkarte, ohne Appetit auf Brot.",
+  "v12-bakery-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Das rote Tor, das sich zwischen EARLY und DOORS öffnet und die Brote zeigt, mit Schrift, die wie auf das Blech gemalt wirkt",
+   "schwaechen": [
+    "Der Schriftzug sitzt nach dem Öffnen nicht symmetrisch: DOORS klebt fast am rechten Rand, auf dem Handy ist er zudem recht klein",
+    "Das Toastbild zeigt eher Kastenbrot mit Haferflocken als den verkauften Sauerteig und wirkt nach Stockfoto",
+    "Nach dem starken Auftakt werden Formularbereich und Schlussbild konventionell, Bristol kommt nur als Wort vor"
+   ]
+  },
+  "ohne-bakery-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Die bunte Häuserzeile, in der nur die rote Bäckerei Licht und eine offene Tür hat, ein charmanter Bezug auf Bristol und den frühen Morgen",
+   "schwaechen": [
+    "Kein echtes Brot zu sehen, die drei braunen Vektorlaibe im Schaufenster wirken wie Clipart und machen keinen Appetit",
+    "Schlagzeile links und weiße Formularkarte rechts sind ein SaaS-Standardaufbau, die Schrift ist freundlich, aber beliebig",
+    "Die Illustration ist im ersten Desktop-Bildschirm unten angeschnitten und fehlt auf dem Handy im ersten Bildschirm ganz, dazu bewegt sich beim Laden nichts"
+   ]
+  }
+ },
+ {
+  "sieger": "v12-bakery-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Rechts wird der Name zur Handlung: Rote Tore mit der Aufschrift EARLY | DOORS schieben sich beim Laden auf und geben den Blick auf bemehlte Sauerteiglaibe frei, das bleibt hängen und macht sofort Hunger. Links ist mit der bunten Bristol-Häuserzeile und dem Formular im ersten Bildschirm sympathisch und sehr direkt, zeigt das Brot aber nur als kleine braune Vektorform und weckt kaum Appetit.",
+  "ohne-bakery-1": {
+   "studio": 5.5,
+   "ki_look": 5,
+   "beste_stelle": "Die bunte Bristol-Häuserzeile, in der nur die rote Bäckerei Licht und eine offene Tür hat, direkt unter dem sofort nutzbaren Bestellformular.",
+   "schwaechen": [
+    "Kein echtes Brot zu sehen, die Laibe im Schaufenster sind simple Clipart-Formen ohne Appetitwirkung",
+    "Überschrift links und weiße Formularkarte rechts sind ein Standardaufbau wie bei einer Software-Seite",
+    "Völlig statisch, und das Schaufenster mit der offenen Tür wird am unteren Rand des ersten Desktop-Bildschirms abgeschnitten; auf dem Handy fehlt die Illustration dort ganz"
+   ]
+  },
+  "v12-bakery-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der Auftritt: Das geschlossene rote Wellblechtor mit aufgemaltem Namen teilt sich genau zwischen EARLY und DOORS und enthüllt die Brote.",
+   "schwaechen": [
+    "Der Toast mit Butter und das Haferkornbrot im Schlussbild sehen nach Stockfoto und Kastenbrot aus, nicht nach dem verkauften Sauerteig",
+    "DOORS sitzt nach dem Öffnen deutlich enger am rechten Rand als EARLY am linken, auf dem Handy wird der Name zudem recht klein",
+    "Das Bestellformular kommt erst nach dem Scrollen, und der Bestellabschnitt ist gestalterisch viel konventioneller als der Einstieg"
+   ]
+  }
+ },
+ {
+  "sieger": "v12-bakery-1",
+  "abstand": 3,
+  "entscheidend": "idee",
+  "warum": "Links macht den Namen zur Handlung: Das rote Wellblechtor mit aufgemaltem «EARLY DOORS» fährt beim Laden auf und gibt einen Stapel bemehlter Brote frei, das vergisst man nicht und bekommt sofort Hunger. Rechts ist mit der bunten Bristol-Häuserzeile und dem Formular im ersten Bildschirm sympathisch und sehr nützlich, bleibt aber eine flache Vektorillustration neben einem Standardaufbau aus Überschrift und Karte, die kein Brot begehrenswert macht.",
+  "v12-bakery-1": {
+   "studio": 7.5,
+   "ki_look": 2,
+   "beste_stelle": "Der Auftakt: Das rote Tor teilt sich zwischen EARLY und DOORS, die Schrift liegt wie lackiert auf den Rillen, dahinter liegen die Sauerteigbrote.",
+   "schwaechen": [
+    "Der Toast mit Butter im Schlussbild ist Kastenbrot mit Haferkruste, kein Sauerteig, und wirkt wie ein Stockfoto",
+    "Die Wortmarke sitzt im offenen Zustand unsymmetrisch, DOORS rückt nah an den rechten Rand und auf dem Handy wird der Name recht klein",
+    "Nach dem starken Auftakt folgt ein konventioneller Aufbau aus Foto und Formular, und Bristol kommt nur als Wort vor"
+   ]
+  },
+  "ohne-bakery-1": {
+   "studio": 5,
+   "ki_look": 5,
+   "beste_stelle": "Die farbige Bristoler Häuserzeile, in der nur die rote Bäckerei Licht und eine offene Tür hat, während alle anderen noch schlafen.",
+   "schwaechen": [
+    "Kein echtes Brot zu sehen, die drei braunen Vektorlaibe wirken wie Clipart und machen keinen Appetit",
+    "Überschrift links, weiße Formularkarte rechts auf Hellblau sieht nach Software-Vorlage aus",
+    "Die Ladenfront wird im ersten Desktop-Bildschirm unten abgeschnitten und fehlt auf dem Handy zunächst ganz, dazu gibt es beim Laden keine sichtbare Bewegung"
+   ]
+  }
+ }
+]
