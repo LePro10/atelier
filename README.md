@@ -4,7 +4,7 @@
 and Claude works like a small studio: it looks at great work first, finds one idea that only fits your subject, makes real images,
 builds, gets criticised by a stranger, and rebuilds the weakest part.
 
-![Nine pages made with Atelier, playing side by side: a bakery, a ramen bar, a joinery, a mate drink, a table lamp, a bike subscription, a hairdresser, a receipt app and a mountain hut](docs/images/hero.webp)
+![Nine pages made with Atelier, playing side by side: a bakery, a ramen bar, a joinery, a mate drink, a table lamp, a dog walker, a hairdresser, a receipt app and a mountain hut](docs/images/hero.webp)
 
 [Install](#install) · [Same prompt, with and without](#same-prompt-with-and-without) · [Gallery](#gallery) · [How it works](#how-it-works) · [Does it really help?](#does-it-really-help) · [Deutsch](README.de.md)
 
@@ -42,16 +42,17 @@ Then open Claude Code in any folder, put in what you have (photos, prices, texts
 
 Same model, same tools, same brief. Left is Claude alone, right is Claude with Atelier.
 
-| Without | With Atelier |
-|---|---|
-| ![Light blue page with drawn terraced houses and an order form](docs/images/before-bakery.webp) | ![Red corrugated doors painted with the name have slid open and show sourdough loaves](docs/images/bakery.webp) |
-| *"quick draft please: landing page for my bakery in Bristol, it's called Early Doors"* | The doors slide open when the page loads. Took 5 minutes. |
-| ![Dark page with a violet and orange gradient wave](docs/images/before-hairdresser.webp) | ![Real scissors cut the name Morgenrot in two, the second half tips over and turns red](docs/images/hairdresser.webp) |
-| *Hairdresser in Bern, named after the red morning sky. Quick draft.* | The scissors cut the name, the wall behind blushes. Took 5 minutes. |
-| ![Yellow page with a drawn receipt](docs/images/before-receipt.webp) | ![A crumpled receipt sticking out of a denim pocket](docs/images/receipt.webp) |
-| *An app that files your receipts. "Please not another typical startup page."* | Pull the receipt out of the pocket and it gets read. |
-| ![White page with drawn furniture](docs/images/before-joinery.webp) | ![A fitted wardrobe under a sloping roof, the headline follows the slope](docs/images/joinery.webp) |
-| *A joinery in Winterthur that also takes quote requests.* | The headline follows the slope of the roof. |
+<table>
+<tr><th width="50%">Without</th><th width="50%">With Atelier</th></tr>
+<tr><td><img src="docs/images/before-bakery.webp" alt="Light blue page with drawn terraced houses and an order form"></td><td><img src="docs/images/bakery.webp" alt="Red corrugated doors painted with the name have slid open and show sourdough loaves"></td></tr>
+<tr><td><em>"quick draft please: landing page for my bakery in Bristol, it's called Early Doors"</em></td><td>The doors slide open when the page loads. Took 5 minutes.</td></tr>
+<tr><td><img src="docs/images/before-hairdresser.webp" alt="Dark page with a violet and orange gradient wave"></td><td><img src="docs/images/hairdresser.webp" alt="Real scissors cut the name Morgenrot in two, the second half tips over and turns red"></td></tr>
+<tr><td><em>Hairdresser in Bern, named after the red morning sky. Quick draft.</em></td><td>The scissors cut the name, the wall behind blushes. Took 5 minutes.</td></tr>
+<tr><td><img src="docs/images/before-receipt.webp" alt="Yellow page with a drawn receipt"></td><td><img src="docs/images/receipt.webp" alt="A crumpled receipt sticking out of a denim pocket"></td></tr>
+<tr><td><em>An app that files your receipts. "Please not another typical startup page."</em></td><td>Pull the receipt out of the pocket and it gets read.</td></tr>
+<tr><td><img src="docs/images/before-joinery.webp" alt="White page with drawn furniture"></td><td><img src="docs/images/joinery.webp" alt="A fitted wardrobe under a sloping roof, the headline follows the slope"></td></tr>
+<tr><td><em>A joinery in Winterthur that also takes quote requests.</em></td><td>The headline follows the slope of the roof.</td></tr>
+</table>
 
 ## Gallery
 
@@ -65,8 +66,8 @@ Every page below came out of a single prompt, without a human touching it afterw
 | Headphones you can take apart | Table lamp, turn the glass to dim it | Honey from city rooftops |
 | ![Mountain hut](docs/images/hut.webp) | ![Agent dashboard](docs/images/agents.webp) | ![Home server dashboard](docs/images/server.webp) |
 | Mountain hut | Dashboard for AI agents | Dashboard for home servers |
-| ![Bike subscription](docs/images/bike.webp) | ![The same brief, another run](docs/images/bike-wall.webp) | ![Vocabulary app](docs/images/vocab.webp) |
-| Bike subscription | The same brief, run again | Vocabulary app |
+| ![Bike subscription](docs/images/bike.webp) | ![Dog walking in Leeds: a retriever runs between the words Good and Legs](docs/images/dogs.webp) | ![Vocabulary app](docs/images/vocab.webp) |
+| Bike subscription | Dog walker in Leeds, 6 minutes | Vocabulary app |
 
 ## How it works
 
@@ -98,7 +99,7 @@ Read that with care:
 - **The AI judges are Claude too,** and they like it louder than people do. For the bike page all three picked the bolder version, the person picked the calm one. The skill now follows the person: real photos, few colours, one idea in which picture and type belong together.
 - **It is not invisible.** Next to pages from real studios, the judges still spotted the Atelier pages as AI-made with 68 to 92 percent confidence.
 - **It costs more.** About five times the tokens and 20 to 60 minutes for a full page.
-- **The runs come from versions 1 to 12 of the skill,** tested while it was being built. Newer is not always better: for the bike brief the AI judges still prefer the page from version 6 to those from 11, 12 and 13.
+- **The runs come from versions 1 to 12 of the skill,** tested while it was being built. The newest versions are calmer because the person asked for it. The AI judges still prefer the louder older pages, and nobody has put that to a human vote yet.
 
 Method, briefs, all verdicts and the scripts: [docs/benchmark.md](docs/benchmark.md).
 

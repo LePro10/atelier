@@ -60,7 +60,7 @@ The pages show invented businesses. Most of what you see was rendered for the pa
 | Ramen bar | [Pexels 23645816](https://www.pexels.com/photo/overhead-view-of-a-ramen-bowl-23645816/) and further Pexels photos |
 | Festival | Pexels ("Conveyor 13") and Unsplash ("Concert Pictures"), two-colour print look |
 | Bike subscription | [Pexels 4828870](https://www.pexels.com/photo/4828870/) |
-| Bike subscription, second run | [Pexels 544997](https://www.pexels.com/photo/bicycle-bike-biker-black-544997/), [Pexels 35239628](https://www.pexels.com/photo/female-mechanic-repairing-bicycle-in-workshop-35239628/), [Pexels 17203990](https://www.pexels.com/photo/17203990/) |
+| Dog walker | Shopify Burst ([retriever](https://www.shopify.com/stock-photos/photos/dog-running-in-fall-leaves) and others), [WordPress Photos](https://wordpress.org/photos/photo/543630f779/) (CC0) |
 | Bakery | Loaves: [Tomascastelazo, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg), **CC BY-SA 4.0**, cropped. `bakery.webp` and the bakery tile in `hero.webp` are therefore under CC BY-SA 4.0 too. Doors and toast: Shopify Burst. Loaf: [WordPress Photos](https://wordpress.org/photos/photo/576654da75/) (CC0) |
 | Hairdresser | Shopify Burst ([scissors](https://www.shopify.com/stock-photos/photos/hand-holding-scissors), [cutting hair](https://www.shopify.com/stock-photos/photos/close-up-of-cutting-hair)) |
 | Honey | [Pexels 714522](https://www.pexels.com/photo/close-up-photography-of-honey-714522/) and further Pexels photos |

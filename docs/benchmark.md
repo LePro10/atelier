@@ -38,14 +38,18 @@ How we checked whether Atelier helps, what came out, and where the numbers are w
 
 | Task | Atelier run | Opponent | Wins | Studio | AI look |
 |---|---|---|---|---|---|
+| agenten | v11-agenten-1 | v7-agenten-1 | 0 of 3 | 6.3 vs 8.2 | 4.0 vs 2.0 |
 | bakery | v12-bakery-1 | v11-bakery-1 | 3 of 3 | 7.7 vs 6.0 | 2.3 vs 4.3 |
 | coiffeur | v13-coiffeur-1 | v12-coiffeur-1 | 0 of 3 | 6.3 vs 7.5 | 4.2 vs 2.8 |
+| lernapp | v11-lernapp-1 | v7-lernapp-1 | 0 of 3 | 6.1 vs 8.1 | 3.8 vs 2.3 |
 | veloabo | v11-veloabo-1 | v6-veloabo-1 | 0 of 3 | 5.7 vs 7.7 | 5.0 vs 2.0 |
 | veloabo | v12-veloabo-1 | v6-veloabo-1 | 0 of 3 | 6.4 vs 7.6 | 3.7 vs 2.3 |
 | veloabo | v13-veloabo-1 | v6-veloabo-1 | 0 of 3 | 6.2 vs 7.7 | 4.0 vs 2.2 |
 | veloabo | v8-veloabo-mutiger | v6-veloabo-1 | 3 of 3 | 8.0 vs 6.5 | 2.0 vs 3.0 |
 
-The bike rows are the interesting ones. `v8-veloabo-mutiger` is the page after "make it bolder". Versions 11 to 13 came after the human vote below: 11 was too tame, so 12 got the rule that picture and type have to belong together. The AI judges liked its first screen, and still preferred the page from version 6 as a whole.
+Versions 11 to 13 came after the human vote below and follow its comments: calmer, fewer colours, more real photos. The AI judges do not reward that. They prefer the older and louder dashboard, vocabulary app and bike page every time, among them the dashboard and the app the person had called too wild. We kept the calmer direction. Whether a person prefers the new pages too has not been tested yet.
+
+One change did come from the judges: version 11 was too tame for the quick drafts, so version 12 got the rule that picture and type have to belong together. `v8-veloabo-mutiger` is the page after "make it bolder".
 
 ## A person votes
 

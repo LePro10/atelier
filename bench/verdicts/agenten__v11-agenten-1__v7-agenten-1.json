@@ -1,0 +1,80 @@
+[
+ {
+  "sieger": "v7-agenten-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Rechts wächst die rosa Wartezeit direkt aus dem Zeitbalken des Heimservers und klappt zur riesigen Frage «Darf ich den Heimserver neu starten?» auf; Zeitachse, Dringlichkeit und Entscheidung werden so zu einem einzigen Bild, das man sofort Kolleginnen zeigt. Links ist mit Freigabekarte, Schraffur und Jetzt-Linie sehr sauber und ruhiger zu bedienen, bleibt mit hellgrauem Grund, weisser Karte und kleinem Balkendiagramm aber näher am gewohnten SaaS-Dashboard.",
+  "v11-agenten-1": {
+   "studio": 6.5,
+   "ki_look": 4,
+   "beste_stelle": "Die orange Schraffur, die an der Jetzt-Linie 14:32 die Wartezeit jedes Agenten zeigt und oben auf der Freigabekarte wiederkehrt; dazu die klare Gliederung Warum / Folge / Falls es schiefgeht.",
+   "schwaechen": [
+    "Hellgrauer Grund, weisse abgerundete Karte und graue Knöpfe wirken vertraut und bleiben farblich kaum in Erinnerung",
+    "Freigabekarte, Zeitachse, Fertig-Liste und Wochenlimit stehen als getrennte Module nebeneinander, ohne dass ein Moment dominiert",
+    "Wartende Aufträge erscheinen doppelt in Karte und Zeitachse, und «zählt fehlgeschlagene Anmeldun…» wird auf dem Desktop abgeschnitten"
+   ]
+  },
+  "v7-agenten-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Der rosa Trichter, der aus dem Wartesegment des Balkens in die grosse Freigabefläche übergeht, beim Laden aufklappt und auch auf dem Handy funktioniert.",
+   "schwaechen": [
+    "Die Nebentexte in den Zeilen und unter «Heute fertig» sind klein und in gedämpftem Grün auf Dunkelgrün anstrengend zu lesen",
+    "Die riesige rosa Fläche drückt die übrigen Agenten in enge Zeilen, rechts kleben Status und Laufzeit dicht an den Trennlinien",
+    "Auf dem Handy schneidet die feste Wochenlimit-Leiste den Befehl «sudo systemctl reboot» an und nimmt dauerhaft Platz weg"
+   ]
+  }
+ },
+ {
+  "sieger": "v7-agenten-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Links wächst der rosa Wartebalken aus der Zeitachse und klappt zur riesigen Frage «Darf ich den Heimserver neu starten?» auf: Zeitleiste und Entscheidung werden ein einziges Bild, das man sofort weiterzeigt. Rechts ist mit benannten Agenten, Warnschraffur und Folgen-Erklärung sehr sauber und nützlich, bleibt aber mit weisser Karte links, Tabelle rechts und kleinem Balkendiagramm auf Hellgrau ein vertrautes SaaS-Dashboard.",
+  "v7-agenten-1": {
+   "studio": 8,
+   "ki_look": 2,
+   "beste_stelle": "Das rosa Segment in der Zeile «Updates auf dem Heimserver», das sich trichterförmig zur grossen Entscheidungsfläche öffnet, auf dem Handy genauso stark wie am Desktop.",
+   "schwaechen": [
+    "Die Nebentexte in den Zeilen und rechts aussen sind klein und in gedämpftem Grün auf Dunkelgrün anstrengend zu lesen",
+    "Die offene Frage nimmt fast 40 Prozent der Höhe ein und drückt die übrigen Läufe zu engen, dichten Zeilen zusammen",
+    "Balken ohne Legende: Lücke, helles Segment und gestrichelter Rest müssen erraten werden, und auf dem Handy schneidet die fixe Limitleiste den Befehl an"
+   ]
+  },
+  "v11-agenten-1": {
+   "studio": 6,
+   "ki_look": 4,
+   "beste_stelle": "Die orange Warnschraffur, die von der Kartenkante in die Wartesegmente der Zeitleiste wandert, dazu Agentennamen wie Hafen, Prüfer und Kiesel.",
+   "schwaechen": [
+    "Kühles Hellgrau mit weisser Karte und schwarzen Knöpfen wirkt austauschbar, ohne Bild, das hängen bleibt",
+    "Die wartenden Aufträge stehen doppelt da, in der Karte unter «Warten auch» und nochmals in der Zeitleiste",
+    "Viele gleich gewichtete Blöcke und eine nötige Legende mit fünf Einträgen, dazu ein abgeschnittener Text bei «zählt fehlgeschlagene Anmeldun…»"
+   ]
+  }
+ },
+ {
+  "sieger": "v7-agenten-1",
+  "abstand": 2,
+  "entscheidend": "idee",
+  "warum": "Rechts wächst der rosa Wartebalken aus der Zeitachse heraus und wird zur riesigen Frage «Darf ich den Heimserver neu starten?»: Datenvisualisierung und Entscheidung sind eine einzige Form, die sich beim Laden aufklappt und auch auf dem Handy trägt. Links ist die Zeitachse mit Jetzt-Linie und orangen Warteschraffuren sehr sauber und nützlich, bleibt aber mit weisser Karte auf Hellgrau im vertrauten SaaS-Ton und brennt sich nicht ein.",
+  "v11-agenten-1": {
+   "studio": 6.5,
+   "ki_look": 4,
+   "beste_stelle": "Die Zeitachse mit durchgehender 14:32-Linie, an der erledigte, laufende und geplante Schritte sowie die orange schraffierte Wartezeit sofort lesbar sind; dazu die Karte mit «Warum / Folge / Falls es schiefgeht».",
+   "schwaechen": [
+    "Hellgrauer Grund, weisse abgerundete Karte und schwarze Knöpfe wirken wie ein gutes, aber austauschbares SaaS-Dashboard",
+    "Die Wartenden erscheinen doppelt, in der Karte unter «Warten auch» und nochmals rot in der Zeitachse, ohne sichtbare Verbindung zwischen Karte und Balken",
+    "Kein inszenierter Moment: Die vier Ladebilder sind fast identisch, und das Wochenlimit ist ein gewöhnliches Balkendiagramm"
+   ]
+  },
+  "v7-agenten-1": {
+   "studio": 8.5,
+   "ki_look": 2,
+   "beste_stelle": "Der rosa Balkenabschnitt, der sich trichterförmig zur grossen Entscheidungsfläche öffnet, mit markanter Slab-Schrift auf tiefem Tannengrün.",
+   "schwaechen": [
+    "Sehr kleine, dünne Zweitzeilen in blassem Grün auf Dunkelgrün, unten und rechts dicht gedrängt",
+    "Die rosa Fläche drückt die übrigen Agenten zusammen, die drei anderen Wartenden wirken daneben nebensächlich",
+    "Auf dem Handy schneidet die fixe Wochenlimit-Leiste den Befehl «sudo systemctl reboot» an, und die Frage füllt den ganzen ersten Schirm"
+   ]
+  }
+ }
+]
